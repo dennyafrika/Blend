@@ -2299,6 +2299,8 @@ html[data-halo][data-theme="dark"]{--nvl:#B9A0FF}
 .cosbadge.cbi{margin:0}
 .ernchip[data-st]{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .ernin{width:70px;padding:6px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink,#888) 25%,transparent);background:transparent;color:inherit;font:inherit;font-size:14px;margin:0 6px}
+.aic{margin:8px 0}.aicb{border:1px solid color-mix(in srgb,var(--ac,var(--ac,#6b46c1)) 40%,transparent);background:color-mix(in srgb,var(--ac,var(--ac,#6b46c1)) 10%,transparent);color:var(--ac,var(--ac,#6b46c1));border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.aico{display:flex;flex-direction:column;gap:6px;margin-top:8px}.aicp{text-align:left;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:transparent;color:inherit;border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer}.aicn{font-size:12px;opacity:.65}
 
 /* test shop photos */
 .mkth.tpph{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#f3f3f3}
@@ -10491,6 +10493,43 @@ document.addEventListener('click',async e=>{
 },true);
 setTimeout(pull,7000);setInterval(pull,120000);
 window.__STORE={open,pull};
+})();
+
+</script>
+<script>
+/* ===== AI caption helper inside Create Post ===== */
+(function(){
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MSG={daily_limit:'You have used your AI questions for today.',switched_off:'AI help is switched off for now.',session_expired:'Please sign in again.',refused:'I could not help with that one.'};
+let busy=false;
+function attach(){
+ const t=document.getElementById('newText');if(!t||document.getElementById('aicBox'))return;
+ const d=document.createElement('div');d.id='aicBox';d.className='aic';
+ d.innerHTML='<button type="button" class="aicb" data-aic="go">Write with AI</button><div class="aico" id="aicOut" aria-live="polite"></div>';
+ t.insertAdjacentElement('afterend',d);
+}
+new MutationObserver(attach).observe(document.documentElement,{childList:true,subtree:true});
+async function go(){
+ const out=document.getElementById('aicOut'),t=document.getElementById('newText');if(!out||!t||busy)return;
+ if(!window.__SB||!__SB.isIn()){__SB&&__SB.signIn();return}
+ busy=true;out.innerHTML='<span class="aicn">Thinking…</span>';
+ const topic=t.value.trim()||'a friendly everyday post';
+ try{
+  const sb=await __SB.client();
+  const r=await sb.functions.invoke('ai-chat',{body:{page:'create',messages:[{role:'user',content:'Give me exactly 3 different short social media post options (each under 200 characters) based on this idea or draft: "'+topic.slice(0,500)+'". One option per line. No numbering, no quotes, no extra text.'}]}});
+  if(r.error){let code='';try{code=(await r.error.context.json()).code}catch(e){}throw{code}}
+  const lines=((r.data&&r.data.text)||'').split('\n').map(x=>x.replace(/^[\s\-\d.)*]+/,'').trim()).filter(Boolean).slice(0,3);
+  if(!lines.length)throw{code:'refused'};
+  out.innerHTML=lines.map((l,i)=>'<button type="button" class="aicp" data-aic="use" data-i="'+i+'">'+esc(l)+'</button>').join('')+'<span class="aicn">Written by AI. Tap one to use it, then edit freely.</span>';
+  out._l=lines;
+ }catch(e){out.innerHTML='<span class="aicn">'+esc(MSG[e&&e.code]||'The AI helper is not available right now.')+'</span>'}
+ busy=false;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('[data-aic]');if(!b)return;e.stopPropagation();
+ if(b.dataset.aic==='go')go();
+ else{const o=document.getElementById('aicOut'),t=document.getElementById('newText');if(o&&t&&o._l){t.value=o._l[+b.dataset.i];t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}}
+},true);
 })();
 
 </script>
