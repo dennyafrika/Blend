@@ -2308,6 +2308,18 @@ html nav#nav button{font-weight:600}
 html .acts button svg,html article .acts svg{stroke-width:1.35!important}
 html .acts button{background:transparent!important;border:1px solid color-mix(in srgb,var(--ink,#888) 16%,transparent);box-shadow:none}
 .rtpst{flex:1}.rtpst b{color:var(--ac,inherit)}
+/* top-right icons follow the accent colour */
+html[data-halo] .topbar .icons{background:color-mix(in srgb,var(--surface,#fff) 78%,transparent)!important;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 16%,transparent)!important}
+html[data-halo] .topbar .icons>:is(.ib,.haplus,.theme){background:color-mix(in srgb,var(--accent) 8%,transparent)!important;border:1.5px solid var(--accent)!important;color:var(--accent)!important}
+html[data-halo] .topbar .icons>:is(.ib,.haplus) svg,html[data-halo] .topbar .icons>:is(.ib,.haplus) svg *{stroke:var(--accent)!important}
+html[data-halo] .topbar .icons>.theme .tk{border-color:var(--accent)!important}
+html[data-halo] .topbar .icons>.theme .kn{background:var(--accent)!important}
+html[data-halo] .topbar .icons>.theme .kn svg,html[data-halo] .topbar .icons>.theme .kn svg *{stroke:var(--accent-ink,#fff)!important}
+/* Create post: roomier, cleaner */
+textarea#newText{min-height:150px;font-size:17px;line-height:1.45;border:0;background:transparent;padding:6px 2px;outline:none}
+#goPost{position:sticky;bottom:0;margin-top:12px;box-shadow:0 -10px 16px var(--surface,#fff)}
+.fbic{gap:6px}.fbic button{border:1px solid color-mix(in srgb,currentColor 14%,transparent)!important;background:transparent!important}
+.fbic button svg{stroke-width:1.4!important}
 
 /* test shop photos */
 .mkth.tpph{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#f3f3f3}
