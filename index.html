@@ -2307,6 +2307,7 @@ html nav#nav button[aria-current="page"] svg,html nav#nav button[aria-current="p
 html nav#nav button{font-weight:600}
 html .acts button svg,html article .acts svg{stroke-width:1.35!important}
 html .acts button{background:transparent!important;border:1px solid color-mix(in srgb,var(--ink,#888) 16%,transparent);box-shadow:none}
+.rtpst{flex:1}.rtpst b{color:var(--ac,inherit)}
 
 /* test shop photos */
 .mkth.tpph{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#f3f3f3}
@@ -2524,7 +2525,31 @@ const db={doc:docRef,collection:n=>colRef(n)};
 const downloads={save:async({filename,data})=>{const b=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}};
 
 window.claude={use:async n=>n==='user'?user:n==='db'?(await ready(),db):n==='downloads'?downloads:null};
-async function upload(file,kind){await ready();if(!session)throw new Error('signin');const t=(file.type||'application/octet-stream').split(';')[0];const ext=({'image/jpeg':'jpg','video/quicktime':'mov','audio/mpeg':'mp3','audio/x-m4a':'m4a','audio/mp4':'m4a'})[t]||(t.split('/')[1]||'bin');const path=session.user.id+'/'+(kind||'f')+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext;const r=await sb.storage.from('media').upload(path,file,{contentType:t,cacheControl:'31536000'});if(r.error)throw r.error;return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
+function upBar(p,label){try{let b=document.getElementById('upbar');if(p==null){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='upbar';b.setAttribute('role','progressbar');b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;pointer-events:none;font:600 12px system-ui,-apple-system,sans-serif';b.innerHTML='<div class="upl" style="position:absolute;left:0;top:0;height:3px;width:0;background:var(--accent,#6b46c1);transition:width .15s"></div><div class="upt" style="position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:99px;background:rgba(20,20,30,.82);color:#fff"></div>';document.body.appendChild(b)}
+ b.querySelector('.upl').style.width=Math.round(p*100)+'%';b.querySelector('.upt').textContent=label+' '+Math.round(p*100)+'%'}catch(e){}}
+async function shrinkFile(file){
+ try{if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<900000||!window.createImageBitmap)return file;
+  const bm=await createImageBitmap(file,{imageOrientation:'from-image'});const sc=Math.min(1,1920/Math.max(bm.width,bm.height));
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
+  const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+  if(bl&&bl.size<file.size)return new File([bl],(file.name||'photo').replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'})}catch(e){}
+ return file}
+function xhrPut(path,file,t,label){return new Promise((res,rej)=>{
+ const x=new XMLHttpRequest();x.open('POST',CFG.url+'/storage/v1/object/media/'+path);
+ x.setRequestHeader('Authorization','Bearer '+session.access_token);x.setRequestHeader('apikey',CFG.key);x.setRequestHeader('Content-Type',t);x.setRequestHeader('cache-control','max-age=31536000');
+ x.upload.onprogress=e=>{if(e.lengthComputable)upBar(e.loaded/e.total,label)};
+ x.onload=()=>x.status>=200&&x.status<300?res():rej(new Error('Upload failed ('+x.status+')'));x.onerror=()=>rej(new Error('Network problem while uploading'));x.send(file)})}
+async function upload(file,kind){await ready();if(!session)throw new Error('signin');
+ const small=file.size<300000;let label='Uploading';
+ if(!small){upBar(0,'Preparing');file=await shrinkFile(file)}
+ const t=(file.type||'application/octet-stream').split(';')[0];const ext=({'image/jpeg':'jpg','video/quicktime':'mov','audio/mpeg':'mp3','audio/x-m4a':'m4a','audio/mp4':'m4a'})[t]||(t.split('/')[1]||'bin');
+ const path=session.user.id+'/'+(kind||'f')+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ try{
+  if(small){const r=await sb.storage.from('media').upload(path,file,{contentType:t,cacheControl:'31536000'});if(r.error)throw r.error}
+  else{try{await xhrPut(path,file,t,label)}catch(e){const r=await sb.storage.from('media').upload(path,file,{contentType:t,cacheControl:'31536000'});if(r.error)throw r.error}}
+ }finally{if(!small)upBar(null)}
+ return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
 async function fn(name,body){await ready();if(!session)throw new Error('signin');const r=await sb.functions.invoke(name,{body});if(r.error){let m=r.error.message||'failed';try{const j=await r.error.context.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}return r.data}
 function newPassUI(recovery){
  if(document.getElementById('sbNew'))return;
@@ -10545,6 +10570,29 @@ document.addEventListener('click',e=>{
  if(b.dataset.aic==='go')go();
  else{const o=document.getElementById('aicOut'),t=document.getElementById('newText');if(o&&t&&o._l){t.value=o._l[+b.dataset.i];t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}}
 },true);
+})();
+
+</script>
+<script>
+/* ===== Creator average rating on profiles (average of star ratings on their photos and videos) ===== */
+(function(){
+const meId=()=>{try{return __BK.api.uid()}catch(e){return ''}};
+function stat(uid){
+ const l=(window.__RT&&__RT.list?__RT.list():[]).filter(r=>r.o===uid&&uid);
+ if(!l.length)return '<div class="rtpst"><b>New</b><small>Rating</small></div>';
+ const avg=l.reduce((s,r)=>s+r.v,0)/l.length;
+ return '<div class="rtpst"><b>'+avg.toFixed(1)+' ★</b><small>'+l.length+(l.length===1?' rating':' ratings')+'</small></div>';
+}
+function scan(){
+ document.querySelectorAll('.prof .stats:not([data-rtp]), .xpst:not([data-rtp])').forEach(s=>{
+  let uid='';
+  if(s.closest('.prof'))uid=meId();
+  else{const f=document.getElementById('xpFol');const u=f&&f.dataset.u;uid=u==='me'?meId():String(u||'').indexOf('r_')===0?u.slice(2):''}
+  s.dataset.rtp='1';s.insertAdjacentHTML('beforeend',stat(uid));
+ });
+}
+let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,150)}).observe(document.documentElement,{childList:true,subtree:true});
+window.__RTP={scan};
 })();
 
 </script>
