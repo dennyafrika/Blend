@@ -2298,6 +2298,7 @@ html[data-halo][data-theme="dark"]{--nvl:#B9A0FF}
 .cosbadge{display:inline-block;margin:8px 0 0 14px;padding:2px 9px;border-radius:99px;font-size:11.5px;color:var(--cb,#888);background:color-mix(in srgb,var(--cb,#888) 14%,var(--surface))}
 .cosbadge.cbi{margin:0}
 .ernchip[data-st]{border:0;cursor:pointer;font:inherit;font-size:12.5px}
+.ernin{width:70px;padding:6px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink,#888) 25%,transparent);background:transparent;color:inherit;font:inherit;font-size:14px;margin:0 6px}
 
 /* test shop photos */
 .mkth.tpph{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#f3f3f3}
@@ -10025,6 +10026,18 @@ async function wallet(){
   <p class="ernp">When you send a gift, the creator receives ${100-fee}% of its value and Blend keeps ${fee}%. Coins have no cash value to the sender.</p>`);
 }
 
+
+async function sstore(){
+ let it=[];try{it=await SB().rpc('owner_list_items')||[]}catch(e){sheet(back()+'<h3>Premium store items</h3><p class="ernp">Not set up yet. Run mon6.sql first.</p>');return}
+ sheet(back()+'<h3>Premium store items</h3><p class="ernp">Change a price in coins, or hide an item. Hidden items disappear from the store but people who own them keep them.</p><div class="erncard">'+
+  it.map(i=>'<div class="ernrow"><span class="ernt">'+esc(i.label)+'<small>'+(i.active?'Showing':'Hidden')+'</small></span><input class="ernin" data-sp="'+esc(i.code)+'" type="number" min="1" value="'+i.coins+'" aria-label="Price in coins"><button class="ernchip" data-e="sitem" data-ea="'+esc(i.code)+'|'+(i.active?1:0)+'|save">Save</button><button class="ernchip" data-e="sitem" data-ea="'+esc(i.code)+'|'+(i.active?1:0)+'|tog">'+(i.active?'Hide':'Show')+'</button></div>').join('')+'</div>');
+}
+async function sai(){
+ let r;try{r=((await SB().rpc('owner_get_ai'))||[])[0]}catch(e){sheet(back()+'<h3>AI assistant limits</h3><p class="ernp">Not set up yet. Run mon7.sql first.</p>');return}
+ if(!r){sheet(back()+'<h3>AI assistant limits</h3><p class="ernp">No data yet.</p>');return}
+ sheet(back()+'<h3>AI assistant limits</h3><div class="ernbig"><small>Questions asked today</small><b>'+Number(r.questions_today).toLocaleString('en-ZA')+'</b></div><p class="ernp">From '+Number(r.people_today)+' people today. Every question costs real money, so keep the daily limit low.</p><div class="erncard"><div class="ernrow"><span class="ernt">Assistant is<small>'+(r.enabled?'On':'Off')+'</small></span><button class="ernchip" data-e="aiset" data-ea="'+(r.enabled?1:0)+'|'+r.daily_limit+'|tog">'+(r.enabled?'Switch off':'Switch on')+'</button></div><div class="ernrow"><span class="ernt">Questions per person per day</span><input class="ernin" data-ail type="number" min="0" value="'+r.daily_limit+'" aria-label="Daily limit"><button class="ernchip" data-e="aiset" data-ea="'+(r.enabled?1:0)+'|'+r.daily_limit+'|save">Save</button></div></div>');
+}
+
 /* ---------- Owner links (plain web addresses, no secrets) ---------- */
 const P='https://supabase.com/dashboard/project/huarbxmwpnvpwnolyzxm';
 const LINKS=[
@@ -10059,6 +10072,8 @@ async function owner_(view,arg){
  if(view==='test')return test();
  if(view==='log')return log();
  if(view==='links')return links(true);
+ if(view==='sstore')return sstore();
+ if(view==='sai')return sai();
  if(view==='confirm')return confirm_(arg);
  if(view==='confirmg')return confirmG(arg);
  const on=D.products.filter(p=>p.status==='active').length;
@@ -10070,7 +10085,7 @@ async function owner_(view,arg){
  for(const k of ['social','commerce','business']){
   h+=`<div class="ernsec">${ECO[k]}</div><div class="erncard">`+D.products.filter(p=>p.ecosystem===k).map(p=>`<button class="ernrow" data-e="prod" data-ea="${esc(p.code)}"><span class="ernt">${esc(p.label)}</span><span class="ernchip ${p.status}">${ST[p.status]||esc(p.status)}</span></button>`).join('')+'</div>';
  }
- h+=`<div class="ernsec">Tools</div><div class="erncard"><button class="ernrow" data-e="view" data-ea="links"><span class="ernt">Owner links</span><span class="ernchev">›</span></button><button class="ernrow" data-e="view" data-ea="fees"><span class="ernt">Fees and commissions</span><span class="ernchev">›</span></button><button class="ernrow" data-e="view" data-ea="test"><span class="ernt">Try it with fake money</span><span class="ernchev">›</span></button><button class="ernrow" data-e="view" data-ea="log"><span class="ernt">Recent activity</span><span class="ernchev">›</span></button></div>`;
+ h+=`<div class="ernsec">Tools</div><div class="erncard"><button class="ernrow" data-e="view" data-ea="links"><span class="ernt">Owner links</span><span class="ernchev">›</span></button><button class="ernrow" data-e="view" data-ea="sstore"><span class="ernt">Premium store items</span><span class="ernchev">›</span></button><button class="ernrow" data-e="view" data-ea="sai"><span class="ernt">AI assistant limits</span><span class="ernchev">›</span></button><button class="ernrow" data-e="view" data-ea="fees"><span class="ernt">Fees and commissions</span><span class="ernchev">›</span></button><button class="ernrow" data-e="view" data-ea="test"><span class="ernt">Try it with fake money</span><span class="ernchev">›</span></button><button class="ernrow" data-e="view" data-ea="log"><span class="ernt">Recent activity</span><span class="ernchev">›</span></button></div>`;
  sheet(h);
 }
 function back(){return '<button class="ernback" data-e="view" data-ea="home">‹ Back</button>'}
@@ -10120,6 +10135,8 @@ document.addEventListener('click',e=>{
  if(k==='view')owner_(a==='home'?undefined:a);
  else if(k==='prod')owner_('product',a);
  else if(k==='tcoins'){const u=window.__BK&&__BK.api&&__BK.api.uid&&__BK.api.uid();act('owner_give_test_coins',{p_user:u,p_coins:Number(a)},'500 test coins added',['test'])}
+ else if(k==='sitem'){const[c,ac,w]=a.split('|');const i=document.querySelector('.ern [data-sp="'+c+'"]');act('owner_set_item',{p_code:c,p_coins:Number(i.value),p_active:w==='tog'?ac!=='1':ac==='1'},'Saved',['sstore'])}
+ else if(k==='aiset'){const[en,lm,w]=a.split('|');const i=document.querySelector('.ern [data-ail]');act('owner_set_ai',{p_enabled:w==='tog'?en!=='1':en==='1',p_limit:w==='save'?Number(i.value):Number(lm)},'Saved',['sai'])}
  else if(k==='adm'){window.__ADM&&__ADM.open(a)}
  else if(k==='ask')owner_('confirm',a);
  else if(k==='gask')owner_('confirmg',a);
