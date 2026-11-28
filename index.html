@@ -2301,6 +2301,12 @@ html[data-halo][data-theme="dark"]{--nvl:#B9A0FF}
 .ernin{width:70px;padding:6px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink,#888) 25%,transparent);background:transparent;color:inherit;font:inherit;font-size:14px;margin:0 6px}
 .aic{margin:8px 0}.aicb{border:1px solid color-mix(in srgb,var(--ac,var(--ac,#6b46c1)) 40%,transparent);background:color-mix(in srgb,var(--ac,var(--ac,#6b46c1)) 10%,transparent);color:var(--ac,var(--ac,#6b46c1));border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
 .aico{display:flex;flex-direction:column;gap:6px;margin-top:8px}.aicp{text-align:left;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:transparent;color:inherit;border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer}.aicn{font-size:12px;opacity:.65}
+/* thin-outline look: bottom bar + post action buttons */
+html nav#nav button svg,html nav#nav svg.nvs{stroke-width:1.4!important}
+html nav#nav button[aria-current="page"] svg,html nav#nav button[aria-current="page"] svg.nvs{stroke-width:1.7!important}
+html nav#nav button{font-weight:600}
+html .acts button svg,html article .acts svg{stroke-width:1.35!important}
+html .acts button{background:transparent!important;border:1px solid color-mix(in srgb,var(--ink,#888) 16%,transparent);box-shadow:none}
 
 /* test shop photos */
 .mkth.tpph{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#f3f3f3}
@@ -6831,6 +6837,8 @@ function vMore(){
  const ld=lowData();
  return `<div class="bkpad"><div class="bkcard"><b>@${esc(me.h)}</b><small>${esc(me.n)}${isMin()?' · Under 18: extra protections on':''}</small></div>
  <button class="bksw" role="switch" aria-checked="${ld}" data-bk="lowdata"><span class="t"><b>Low-data mode</b><small>Stops autoplay and animation, loads video only when you tap</small></span><span class="k"></span></button>
+ <button class="bksw" role="switch" aria-checked="${apOn()}" data-bk="autoplay"><span class="t"><b>Autoplay videos</b><small>Videos in your feed start by themselves. Turn off to tap each one</small></span><span class="k"></span></button>
+ <button class="bksw" role="switch" aria-checked="${apSound()}" data-bk="apsound"><span class="t"><b>Autoplay with sound</b><small>When your phone allows it. Turn off to start muted</small></span><span class="k"></span></button>
  <button class="bksw" role="switch" aria-checked="${!(me&&me.hideFol)}" data-bk="folvis"><span class="t"><b>Show my followers and following</b><small>On by default. Turn off to keep these lists private</small></span><span class="k"></span></button>
  <button class="bkrow bkbtnrow" data-bk="legal" data-k="terms"><span class="t"><b>Terms of use</b></span></button>
  <button class="bkrow bkbtnrow" data-bk="legal" data-k="privacy"><span class="t"><b>Privacy notice</b><small>How your information is used</small></span></button>
@@ -6839,6 +6847,8 @@ function vMore(){
  <button class="bkrow bkbtnrow" data-bk="blocked"><span class="t"><b>Blocked people</b><small>${st.blocks.size} blocked</small></span></button>
  <button class="bkrow bkbtnrow danger" data-bk="delacct"><span class="t"><b>Delete my account and data</b></span></button></div>`
 }
+const apOn=()=>{try{return localStorage.getItem('blend-autoplay')!=='0'}catch(e){return true}};
+const apSound=()=>{try{return localStorage.getItem('blend-apsound')!=='0'}catch(e){return true}};
 const lowData=()=>{try{return localStorage.getItem('blend-low')==='1'}catch(e){return false}};
 function applyLow(){const on=lowData();document.documentElement.classList.toggle('lowdata',on);document.querySelectorAll('video').forEach(v=>{v.preload=on?'none':'metadata';if(on)v.autoplay=false})}
 const LEGAL={
@@ -6953,6 +6963,8 @@ document.addEventListener('click',async e=>{
  else if(k==='unblock'){await guard(()=>col('data/users/'+uid+'/blocks').doc(d.u).delete());closeSheet()}
  else if(k==='folvis'){const nv=!me.hideFol;me.hideFol=nv;await guard(()=>col('users').doc(uid).update({hideFol:nv}));paint()}
  else if(k==='flist')folList(d.w,d.id);
+ else if(k==='autoplay'){try{localStorage.setItem('blend-autoplay',apOn()?'0':'1')}catch(e){}paint()}
+ else if(k==='apsound'){try{localStorage.setItem('blend-apsound',apSound()?'0':'1')}catch(e){}paint()}
  else if(k==='lowdata'){try{localStorage.setItem('blend-low',lowData()?'0':'1')}catch(e){}applyLow();paint()}
  else if(k==='legal')legal(d.k);else if(k==='export')exportData();
  else if(k==='delacct')delAcct();else if(k==='delgo')delGo();
@@ -9726,10 +9738,13 @@ function hint(v,on){
  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();mark(v);v.muted=false;delete v.dataset.nosound;hint(v,false);v.play().catch(()=>{})});
  h.appendChild(b);
 }
+const apOff=()=>{try{return localStorage.getItem('blend-autoplay')==='0'}catch(e){return false}};
+const apMute=()=>{try{return localStorage.getItem('blend-apsound')==='0'}catch(e){return false}};
 function start(v){
+ if(apOff())return;
  if(cur&&cur!==v&&!cur.paused){cur.__sp=true;cur.pause()}
  cur=v;v.loop=true;v.playsInline=true;
- mark(v);v.muted=!!v.dataset.nosound;
+ mark(v);v.muted=!!v.dataset.nosound||apMute();
  const p=v.play();
  const mutedPlay=()=>{mark(v);v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{});if(!v.dataset.nosound)hint(v,true)};
  if(p&&p.catch)p.catch(mutedPlay);
