@@ -129,6 +129,18 @@ html body .icons>[data-a="notif"] .dot[hidden]{display:none!important}
 html[data-theme="dark"] body .icons>[data-a="notif"] .dot{box-shadow:0 0 0 1.5px #2a2838,0 2px 5px rgba(229,37,60,.5)!important}
 @keyframes bdpop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
 html body .icons:not(#x)>button:not(#y) svg{width:21px!important;height:21px!important}
+/* v6: smoother, crisper icons (same size and shape) */
+html body .icons:not(#x)>button:not(#y) svg,html body nav#nav:not(#x) button:not(#y) svg{shape-rendering:geometricPrecision;overflow:visible;transition:transform .22s cubic-bezier(.3,1.4,.5,1),filter .22s,opacity .2s}
+html body .icons:not(#x)>button:not(#y) svg *,html body nav#nav:not(#x) button:not(#y) svg *{stroke-linecap:round!important;stroke-linejoin:round!important;vector-effect:none;transition:stroke .2s,fill .2s}
+html body .icons:not(#x)>button:not(#y) svg,html body nav#nav:not(#x) button:not(#y) svg{filter:drop-shadow(0 .5px .5px rgba(60,30,140,.18))!important}
+html body nav#nav:not(#x) button:not(#y) svg,html body nav#nav:not(#x) button:not(#y) svg *{stroke-width:1.8}
+html body nav#nav:not(#x) button[aria-current="page"]:not(#y) svg{transform:scale(1.07);filter:drop-shadow(0 0 5px rgba(106,59,224,.4))!important}
+html body .icons:not(#x)>button:not(#y):active svg,html body nav#nav:not(#x) button:not(#y):active svg{transform:scale(.88)}
+html body nav#nav:not(#x) button:not(#y),html body .icons:not(#x)>button:not(#y){-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .15s}
+html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{transition:transform .25s cubic-bezier(.3,1.6,.5,1);animation:navdot .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes navdot{0%{transform:scale(0)}100%{transform:scale(1)}}
+html[data-theme="dark"] body nav#nav:not(#x) button:not(#y) svg,html[data-theme="dark"] body .icons:not(#x)>button:not(#y) svg{filter:drop-shadow(0 .5px .5px rgba(0,0,0,.35))!important}
+html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y) svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.35))!important}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
