@@ -88,6 +88,33 @@ html body .topbar .icons:not(#x),html body .icons:not(#x){padding:3px 5px!import
 html body .icons:not(#x)>button:not(#y){width:36px!important;height:36px!important}
 html body .icons:not(#x)>button:not(#y) svg{width:23px!important;height:23px!important}
 html body .icons>[data-a="notif"] .dot{top:4px!important;right:4px!important;width:9px!important;height:9px!important;max-width:9px!important}
+/* ===== v3: top pill smaller; bottom bar + new-post button share the top pill's water-drop glass; follows theme ===== */
+html body .topbar .icons:not(#x),html body .icons:not(#x){padding:2px 4px!important}
+html body .icons:not(#x)>button:not(#y){width:32px!important;height:32px!important}
+html body .icons:not(#x)>button:not(#y) svg{width:20px!important;height:20px!important}
+html body .icons>[data-a="notif"] .dot{top:3px!important;right:3px!important;width:8px!important;height:8px!important;max-width:8px!important}
+/* bottom bar – light theme */
+html body nav#nav:not(#x){background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(214,208,236,.62) 55%,rgba(196,188,226,.55) 100%)!important;-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(90,80,135,.7)!important;box-shadow:inset 2px 3px 4px rgba(255,255,255,.95),inset -2px -4px 6px rgba(100,88,160,.38),0 10px 20px rgba(60,40,120,.30),0 2px 4px rgba(60,40,120,.2)!important;color:#6a3be0}
+html body nav#nav:not(#x) button:not(#y){color:#6a3be0!important}
+html body nav#nav:not(#x) button:not(#y) svg,html body nav#nav:not(#x) button:not(#y) svg *{stroke:#6a3be0!important;stroke-width:1.9}
+html body nav#nav:not(#x) button[aria-current="page"]:not(#y) svg{filter:drop-shadow(0 0 5px rgba(106,59,224,.45))}
+html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{background:#6a3be0}
+html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::before{background:#8b5cf6;box-shadow:0 0 16px 4px rgba(124,100,240,.6)}
+/* bottom bar – dark theme */
+html[data-theme="dark"] body nav#nav:not(#x){background:linear-gradient(180deg,rgba(96,92,118,.78),rgba(52,50,70,.7))!important;border-color:rgba(255,255,255,.28)!important;box-shadow:inset 2px 3px 4px rgba(255,255,255,.22),inset -2px -4px 6px rgba(0,0,0,.35),0 10px 20px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] body nav#nav:not(#x) button:not(#y){color:#c3adff!important}
+html[data-theme="dark"] body nav#nav:not(#x) button:not(#y) svg,html[data-theme="dark"] body nav#nav:not(#x) button:not(#y) svg *{stroke:#c3adff!important}
+html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y) svg,html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y) svg *{stroke:#fff!important}
+html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{background:#fff}
+html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y)::before{background:#a99bf0;box-shadow:0 0 18px 4px rgba(169,155,240,.55)}
+/* new-post floating button (same 51px size) */
+html body #mkfab:not(#x){background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(214,208,236,.62) 55%,rgba(196,188,226,.55) 100%)!important;-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(90,80,135,.7)!important;box-shadow:inset 2px 3px 4px rgba(255,255,255,.95),inset -2px -4px 6px rgba(100,88,160,.38),0 10px 20px rgba(60,40,120,.30),0 2px 4px rgba(60,40,120,.2)!important;color:#6a3be0!important}
+html body #mkfab:not(#x) svg,html body #mkfab:not(#x) svg *{stroke:#6a3be0!important;stroke-width:2.2}
+html[data-theme="dark"] body #mkfab:not(#x){background:linear-gradient(180deg,rgba(96,92,118,.78),rgba(52,50,70,.7))!important;border-color:rgba(255,255,255,.28)!important;box-shadow:inset 2px 3px 4px rgba(255,255,255,.22),inset -2px -4px 6px rgba(0,0,0,.35),0 10px 20px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] body #mkfab:not(#x) svg,html[data-theme="dark"] body #mkfab:not(#x) svg *{stroke:#c3adff!important}
+html body .icons:not(#x)::before,html body .icons:not(#x)::after{display:none!important}
+html body #mkfab:not(#x)::before,html body #mkfab:not(#x)::after{background:linear-gradient(180deg,#8b5cf6,#5b2fd0)!important;box-shadow:none!important}
+html[data-theme="dark"] body #mkfab:not(#x)::before,html[data-theme="dark"] body #mkfab:not(#x)::after{background:#c3adff!important}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
