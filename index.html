@@ -156,6 +156,13 @@ html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y)
 html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y)::before{background:#a99bf0;box-shadow:0 0 18px 4px rgba(169,155,240,.55)}
 html body #mkfab:not(#x)::before,html body #mkfab:not(#x)::after{background:linear-gradient(135deg,#fff,#c3c4ce 45%,#7a7b88)!important;border:.6px solid #62636f;box-shadow:0 1px 2px rgba(40,30,90,.45)!important;border-radius:4px!important}
 html[data-theme="dark"] body #mkfab:not(#x)::before,html[data-theme="dark"] body #mkfab:not(#x)::after{background:linear-gradient(135deg,#fff,#c3c4ce 45%,#7a7b88)!important}
+
+/* v7: real 3D depth - extruded edge + soft cast shadow + press-down */
+html body .icons>button:not(#y) svg[data-fx],html body nav#nav svg[data-fx]{filter:drop-shadow(0 1px 0 #9b9caa) drop-shadow(0 2px 0 #6f7080) drop-shadow(0 4px 2.4px rgba(35,25,80,.42))!important;transition:transform .15s,filter .15s}
+html[data-theme="dark"] body .icons>button:not(#y) svg[data-fx],html[data-theme="dark"] body nav#nav svg[data-fx]{filter:drop-shadow(0 1px 0 #7d7e8c) drop-shadow(0 2px 0 #4c4d5a) drop-shadow(0 4px 2.6px rgba(0,0,0,.65))!important}
+html body .icons>button:not(#y):active svg[data-fx],html body nav#nav button:not(#y):active svg[data-fx]{transform:translateY(2px) scale(.94)!important;filter:drop-shadow(0 .5px 0 #8a8b99) drop-shadow(0 1px 1px rgba(35,25,80,.4))!important}
+html body nav#nav button[aria-current="page"]:not(#y) svg[data-fx]{filter:drop-shadow(0 1px 0 #9b9caa) drop-shadow(0 2px 0 #6f7080) drop-shadow(0 0 6px rgba(124,100,240,.65)) drop-shadow(0 4px 2.4px rgba(35,25,80,.42))!important}
+html body #mkfab:not(#x)::before,html body #mkfab:not(#x)::after{background:linear-gradient(135deg,#fff,#eceef4 22%,#b2b3c1 50%,#868795 78%,#cfd0da)!important;box-shadow:0 1px 0 #9b9caa,0 2px 0 #6f7080,0 4px 3px rgba(35,25,80,.45)!important}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -10835,11 +10842,11 @@ setTimeout(boot,1500);
 })();
 </script><script>(function(){
 var NS='<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
-+'<linearGradient id="fxS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#c3c4ce"/><stop offset="1" stop-color="#7a7b88"/></linearGradient>'
++'<linearGradient id="fxS" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#eceef4"/><stop offset=".5" stop-color="#b2b3c1"/><stop offset=".78" stop-color="#868795"/><stop offset="1" stop-color="#cfd0da"/></linearGradient>'
 +'<radialGradient id="fxD" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9a9ba7"/><stop offset="1" stop-color="#4b4c58"/></radialGradient>'
 +'<radialGradient id="fxG" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d6e6f4"/><stop offset="1" stop-color="#8fb0cc"/></radialGradient>'
 +'<linearGradient id="fxH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6c78"/><stop offset="1" stop-color="#2a2a33"/></linearGradient>'
-+'<linearGradient id="fxT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#c3c4ce"/><stop offset="1" stop-color="#7a7b88"/></linearGradient>'
++'<linearGradient id="fxT" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#eceef4"/><stop offset=".5" stop-color="#b2b3c1"/><stop offset=".78" stop-color="#868795"/><stop offset="1" stop-color="#cfd0da"/></linearGradient>'
 +'<radialGradient id="fxTD" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9a9ba7"/><stop offset="1" stop-color="#4b4c58"/></radialGradient>'
 +'</defs></svg>';
 var A='viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" data-fx="1" style="overflow:visible"';
