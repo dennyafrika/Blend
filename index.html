@@ -26,6 +26,13 @@ html body nav#nav button[aria-current="page"]::before{content:"";position:absolu
 html body .icons [data-a="msgs"]:not(#navMsg),html body .topbar [data-a="msgs"]:not(#navMsg){display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;position:absolute!important}
 html body nav#nav #navMsg .ei{position:relative;display:inline-flex}
 html body nav#nav #navMsg .nbdot{position:absolute;top:-2px;right:-4px;min-width:8px;height:8px;border-radius:8px;background:#ff4d6d}
+html body .icons #themeSw{display:none!important}
+.hmthm{display:flex;align-items:center;gap:12px;margin:6px 0 10px;padding:12px 14px;border-radius:16px;background:var(--surface2,rgba(139,92,246,.08));cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hmthm .hmt{flex:1;font-weight:700}
+.hmthm .tsw{position:relative;width:46px;height:28px;border-radius:28px;background:rgba(120,110,150,.35);transition:background .2s;flex:none}
+.hmthm .tsw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
+.hmthm[aria-checked="true"] .tsw{background:linear-gradient(135deg,#8b5cf6,#5b21d6)}
+.hmthm[aria-checked="true"] .tsw i{transform:translateX(18px)}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -10679,5 +10686,16 @@ function boot(){ensure();const nav=document.getElementById('nav');if(nav)new Mut
  const t=document.querySelector('.icons [data-a="msgs"] .cnt');if(t)new MutationObserver(sync).observe(t,{attributes:true});}
 if(document.readyState!=='loading')setTimeout(boot,1500);else addEventListener('DOMContentLoaded',()=>setTimeout(boot,1500));
 setTimeout(ensure,4000);setTimeout(ensure,8000);
+})();
+</script><script>(function(){
+function dark(){return document.documentElement.getAttribute('data-theme')==='dark'}
+function add(){const m=document.querySelector('.hamenu');if(!m||m.querySelector('.hmthm'))return;const h=m.querySelector('.hmhead');if(!h)return;
+ const r=document.createElement('div');r.className='hmthm';r.setAttribute('role','switch');r.tabIndex=0;r.setAttribute('aria-label','Dark mode');
+ r.innerHTML='<span class="hmt">Dark mode</span><span class="tsw"><i></i></span>';
+ const set=()=>r.setAttribute('aria-checked',dark()?'true':'false');set();
+ const go=e=>{e.stopPropagation();const t=document.getElementById('themeSw');if(t)t.click();setTimeout(set,60)};
+ r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}});
+ h.insertAdjacentElement('afterend',r)}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
 })();
 </script></body></html>
