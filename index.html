@@ -23,6 +23,9 @@ html body nav#nav button[aria-current="page"]{color:#fff!important}
 html body nav#nav button[aria-current="page"] svg{filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
 html body nav#nav button[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:6px;height:6px;margin-left:-3px;right:auto;top:auto;border-radius:50%;background:#fff;box-shadow:none}
 html body nav#nav button[aria-current="page"]::before{content:"";position:absolute;left:50%;bottom:-9px;width:46%;height:5px;margin-left:-23%;border-radius:0 0 8px 8px;background:#8b78f0;box-shadow:0 0 18px 4px rgba(124,100,240,.7);display:block;top:auto}
+html body .icons [data-a="msgs"]:not(#navMsg),html body .topbar [data-a="msgs"]:not(#navMsg){display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;position:absolute!important}
+html body nav#nav #navMsg .ei{position:relative;display:inline-flex}
+html body nav#nav #navMsg .nbdot{position:absolute;top:-2px;right:-4px;min-width:8px;height:8px;border-radius:8px;background:#ff4d6d}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -10662,4 +10665,19 @@ setInterval(paint,350);
 })();
 
 </script>
-</body></html>
+<script>(function(){
+function ensure(){const nav=document.getElementById('nav');if(!nav)return;
+ if(nav.querySelector('#navMsg'))return;
+ const src=document.querySelector('.icons [data-a="msgs"] svg');if(!src)return;
+ const b=document.createElement('button');b.id='navMsg';b.setAttribute('data-a','msgs');b.setAttribute('aria-label','Messages');
+ b.innerHTML='<span class="ei"><span class="nic"></span><span class="nbdot" hidden></span></span><span class="lb">Messages</span>';
+ b.querySelector('.nic').appendChild(src.cloneNode(true));
+ const s=b.querySelector('svg');s.setAttribute('width','28');s.setAttribute('height','28');
+ nav.appendChild(b);sync()}
+function sync(){const d=document.querySelector('.icons [data-a="msgs"] .cnt'),n=document.querySelector('#navMsg .nbdot');if(n)n.hidden=!(d&&!d.hidden)}
+function boot(){ensure();const nav=document.getElementById('nav');if(nav)new MutationObserver(ensure).observe(nav,{childList:true});
+ const t=document.querySelector('.icons [data-a="msgs"] .cnt');if(t)new MutationObserver(sync).observe(t,{attributes:true});}
+if(document.readyState!=='loading')setTimeout(boot,1500);else addEventListener('DOMContentLoaded',()=>setTimeout(boot,1500));
+setTimeout(ensure,4000);setTimeout(ensure,8000);
+})();
+</script></body></html>
