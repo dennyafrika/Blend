@@ -141,6 +141,10 @@ html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{transition:
 @keyframes navdot{0%{transform:scale(0)}100%{transform:scale(1)}}
 html[data-theme="dark"] body nav#nav:not(#x) button:not(#y) svg,html[data-theme="dark"] body .icons:not(#x)>button:not(#y) svg{filter:drop-shadow(0 .5px .5px rgba(0,0,0,.35))!important}
 html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y) svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.35))!important}
+/* 3D metallic top icons: keep the app's flat-icon colour rules off them */
+html body .icons svg[data-fx] *{stroke-width:inherit}
+html body .icons>button:not(#y) svg[data-fx]{width:21px!important;height:21px!important;filter:drop-shadow(0 1px 1.2px rgba(40,30,90,.45))!important}
+html[data-theme="dark"] body .icons>button:not(#y) svg[data-fx]{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.6))!important}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -10819,9 +10823,26 @@ function boot(){var d=document.querySelector('.icons [data-a="notif"] .cnt');if(
 setTimeout(boot,1500);
 })();
 </script><script>(function(){
-var G='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
-function put(){var b=document.getElementById('haPlus');if(!b||b.dataset.gear)return;
- b.innerHTML=G;b.dataset.gear='1';b.setAttribute('aria-label','Settings: colours, background and community')}
-put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+var NS='<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
++'<linearGradient id="fxS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#c3c4ce"/><stop offset="1" stop-color="#7a7b88"/></linearGradient>'
++'<radialGradient id="fxD" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9a9ba7"/><stop offset="1" stop-color="#4b4c58"/></radialGradient>'
++'<radialGradient id="fxG" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d6e6f4"/><stop offset="1" stop-color="#8fb0cc"/></radialGradient>'
++'<linearGradient id="fxH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6c78"/><stop offset="1" stop-color="#2a2a33"/></linearGradient>'
++'</defs></svg>';
+var A='viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" data-fx="1" style="overflow:visible"';
+var ST='stroke:#62636f!important;stroke-width:.7!important;stroke-linejoin:round!important';
+var SV={
+search:'<svg '+A+'><path d="M15.2 15.2L20.6 20.6" style="fill:none!important;stroke:#2b2b33!important;stroke-width:4!important;stroke-linecap:round"/><path d="M15.3 14.6L20 19.3" style="fill:none!important;stroke:#8d8e9a!important;stroke-width:1!important;stroke-linecap:round"/><circle cx="10" cy="10" r="6.4" style="fill:url(#fxG)!important;stroke:url(#fxS)!important;stroke-width:2.3!important"/><circle cx="10" cy="10" r="7.6" style="fill:none!important;stroke:#62636f!important;stroke-width:.6!important"/><ellipse cx="7.9" cy="7.4" rx="2.6" ry="1.5" transform="rotate(-35 7.9 7.4)" style="fill:#fff!important;stroke:none!important;opacity:.85"/></svg>',
+gear:'<svg '+A+'><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" style="fill:url(#fxS)!important;'+ST+'"/><circle cx="12" cy="12" r="3.6" style="fill:url(#fxD)!important;stroke:#4d4e5a!important;stroke-width:.7!important"/><circle cx="12" cy="12" r="1.5" style="fill:#2f303a!important;stroke:none!important"/><path d="M8.2 5.2A8 8 0 0 1 12 4" style="fill:none!important;stroke:#fff!important;stroke-width:1.1!important;stroke-linecap:round;opacity:.8"/></svg>',
+bell:'<svg '+A+'><path d="M12 2.6c-3.2 0-5.7 2.5-5.7 5.8v3.9L4.5 15.6c-.3.6.1 1.3.8 1.3h13.4c.7 0 1.1-.7.8-1.3l-1.8-3.3V8.4c0-3.3-2.5-5.8-5.7-5.8z" style="fill:url(#fxS)!important;'+ST+'"/><path d="M9.6 18.1a2.5 2.5 0 0 0 4.8 0z" style="fill:url(#fxD)!important;stroke:#4d4e5a!important;stroke-width:.6!important"/><path d="M8.3 8.2c.2-1.9 1.6-3.1 3.1-3.3" style="fill:none!important;stroke:#fff!important;stroke-width:1.2!important;stroke-linecap:round;opacity:.85"/><circle cx="12" cy="2.4" r="1" style="fill:#8b8c98!important;stroke:none!important"/></svg>'
+};
+function swap(host,key){if(!host)return;var s=host.querySelector('svg');if(!s||s.getAttribute('data-fx'))return;
+ var t=document.createElement('div');t.innerHTML=SV[key];s.replaceWith(t.firstChild)}
+function put(){
+ if(!document.getElementById('fxDefs')){var d=document.createElement('div');d.id='fxDefs';d.innerHTML=NS;document.body.appendChild(d)}
+ var g=document.getElementById('haPlus');if(g){swap(g,'gear');g.setAttribute('aria-label','Settings: colours, background and community')}
+ swap(document.querySelector('.icons .srchbtn'),'search');
+ swap(document.querySelector('.icons [data-a="notif"] #ic-bell')||document.querySelector('.icons [data-a="notif"]'),'bell')}
+put();new MutationObserver(function(){put()}).observe(document.body,{childList:true,subtree:true});
 })();
 </script></body></html>
