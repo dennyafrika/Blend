@@ -168,6 +168,12 @@ html body #mkfab:not(#x)::before,html body #mkfab:not(#x)::after{background:line
 html body .post .stamp[data-fx]{border:0!important;padding:0!important;margin-left:6px!important;display:inline-flex;vertical-align:-4px;background:transparent!important;line-height:0;font-size:0}
 html body .post .stamp[data-fx] svg{width:18px;height:18px;filter:drop-shadow(0 .8px 0 #9b9caa) drop-shadow(0 1.6px 0 #6f7080) drop-shadow(0 3px 1.8px rgba(35,25,80,.4))}
 html[data-theme="dark"] body .post .stamp[data-fx] svg{filter:drop-shadow(0 .8px 0 #7d7e8c) drop-shadow(0 1.6px 0 #4c4d5a) drop-shadow(0 3px 2px rgba(0,0,0,.6))}
+/* "Trending in #…" line: same colour as the "Visible for about…" line */
+html body .post .why:not(#x),html body .post .why:not(#x) span,html body .post .why:not(#x) *{color:var(--muted)!important;opacity:1!important;text-shadow:none!important;mix-blend-mode:normal!important}
+html body .post .why:not(#x) svg,html body .post .why:not(#x) svg *{stroke:var(--muted)!important;filter:none!important}
+/* "Trending in #…" line: same colour as "Visible for about …" */
+html body .post .why:not(#x),html body .why:not(#x) *{color:var(--muted)!important;opacity:1!important;text-shadow:none!important}
+html body .why:not(#x) svg,html body .why:not(#x) svg *{stroke:var(--muted)!important}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
