@@ -208,6 +208,13 @@ html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{background:
 html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::before{background:var(--ac,#8b5cf6);box-shadow:0 0 16px 4px color-mix(in srgb,var(--ac,#7a4df0) 60%,transparent)}
 html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{background:#fff}
 html body #mkfab:not(#x) svg[data-fx],html[data-theme="dark"] body #mkfab:not(#x) svg[data-fx]{filter:none!important}
+
+/* v13: no outlines on bars (they grow by the old line thickness); new-post button matches the bars */
+html body .topbar .icons:not(#x),html body .icons:not(#x){border:0!important;padding:4px 7px!important}
+html body nav#nav:not(#x){border:0!important;height:52px!important;min-height:52px!important}
+html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{bottom:0!important}
+html body #mkfab:not(#x){background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(214,208,236,.62) 55%,rgba(196,188,226,.55) 100%)!important;-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);border:0!important;box-shadow:inset 2px 3px 4px rgba(255,255,255,.95),inset -2px -4px 6px rgba(100,88,160,.38),0 10px 20px rgba(60,40,120,.30),0 2px 4px rgba(60,40,120,.2)!important}
+html[data-theme="dark"] body #mkfab:not(#x){background:linear-gradient(180deg,rgba(96,92,118,.78),rgba(52,50,70,.7))!important;box-shadow:inset 2px 3px 4px rgba(255,255,255,.22),inset -2px -4px 6px rgba(0,0,0,.35),0 10px 20px rgba(0,0,0,.45)!important}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -10938,7 +10945,7 @@ function stamps(){document.querySelectorAll('.post .stamp:not([data-fx])').forEa
  e.setAttribute('data-fx','1');e.setAttribute('aria-label',t);e.setAttribute('title',t);e.setAttribute('role','img');
  e.innerHTML=SI[k]})}
 
-var PLUS='<svg '+A+'><path d="M4.6 12h14.8M12 4.6v14.8" style="fill:none!important;stroke:url(#fxT)!important;stroke-width:5.4!important;stroke-linecap:round!important;stroke-linejoin:round!important"/></svg>';
+var PLUS='<svg '+A+'><path d="M4.6 12h14.8M12 4.6v14.8" style="fill:none!important;stroke:url(#fxA)!important;stroke-width:5.4!important;stroke-linecap:round!important;stroke-linejoin:round!important"/></svg>';
 function fab(){var f=document.getElementById('mkfab');if(!f)return;var s=f.querySelector('svg');if(s&&!s.getAttribute('data-fx')){var t=document.createElement('div');t.innerHTML=PLUS;s.replaceWith(t.firstChild)}}
 function swap(host,key){if(!host)return;var s=host.querySelector('svg');if(!s||s.getAttribute('data-fx'))return;
  var t=document.createElement('div');t.innerHTML=SV[key];s.replaceWith(t.firstChild)}
