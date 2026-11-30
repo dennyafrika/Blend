@@ -184,7 +184,7 @@ html body nav#nav:not(#x){height:52px!important;min-height:52px!important}
 html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{bottom:0!important}
 
 /* v9: darker bars, bigger bottom icons, borderless bigger FAB with a true "+" */
-html body .topbar .icons:not(#x),html body .icons:not(#x),html[data-theme="dark"] body .icons:not(#x),html body nav#nav:not(#x),html[data-theme="dark"] body nav#nav:not(#x){background:linear-gradient(180deg,rgba(78,72,108,.64),rgba(38,34,60,.7))!important;box-shadow:inset 1.5px 2px 3px rgba(255,255,255,.28),inset -2px -3px 5px rgba(0,0,0,.4),0 10px 20px rgba(20,10,50,.38)!important}
+html body .topbar .icons:not(#x),html body .icons:not(#x),html[data-theme="dark"] body .icons:not(#x),html body nav#nav:not(#x),html[data-theme="dark"] body nav#nav:not(#x){background:linear-gradient(180deg,rgba(78,72,108,.54),rgba(38,34,60,.6))!important;box-shadow:inset 1.5px 2px 3px rgba(255,255,255,.28),inset -2px -3px 5px rgba(0,0,0,.4),0 10px 20px rgba(20,10,50,.38)!important}
 html body nav#nav svg[data-fx]{width:30px!important;height:30px!important}
 html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after,html[data-theme="dark"] body nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{background:#fff}
 html body nav#nav:not(#x) button[aria-current="page"]:not(#y)::before{background:#b9a8ff;box-shadow:0 0 16px 4px rgba(169,155,240,.6)}
@@ -192,7 +192,7 @@ html body #mkfab:not(#x){border:0!important;width:53px!important;height:53px!imp
 html body #mkfab:not(#x)::before,html body #mkfab:not(#x)::after,html[data-theme="dark"] body #mkfab:not(#x)::before,html[data-theme="dark"] body #mkfab:not(#x)::after{display:none!important;content:none!important}
 html body #mkfab:not(#x) svg[data-fx]{display:block!important;position:absolute;left:50%;top:50%;margin:-15px 0 0 -15px;width:30px!important;height:30px!important;filter:drop-shadow(0 1px 0 #9b9caa) drop-shadow(0 2px 0 #6f7080) drop-shadow(0 4px 2.4px rgba(35,25,80,.42))!important}
 html[data-theme="dark"] body #mkfab:not(#x) svg[data-fx]{filter:drop-shadow(0 1px 0 #7d7e8c) drop-shadow(0 2px 0 #4c4d5a) drop-shadow(0 4px 2.6px rgba(0,0,0,.65))!important}
-html body #mkfab:not(#x),html[data-theme="dark"] body #mkfab:not(#x){background:linear-gradient(180deg,rgba(78,72,108,.64),rgba(38,34,60,.7))!important;box-shadow:inset 1.5px 2px 3px rgba(255,255,255,.28),inset -2px -3px 5px rgba(0,0,0,.4),0 10px 20px rgba(20,10,50,.38)!important}
+html body #mkfab:not(#x),html[data-theme="dark"] body #mkfab:not(#x){background:linear-gradient(180deg,rgba(78,72,108,.54),rgba(38,34,60,.6))!important;box-shadow:inset 1.5px 2px 3px rgba(255,255,255,.28),inset -2px -3px 5px rgba(0,0,0,.4),0 10px 20px rgba(20,10,50,.38)!important}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -10933,5 +10933,60 @@ function put(){swapNav();fab();stamps();
  swap(document.querySelector('.icons [data-a="notif"] #ic-bell')||document.querySelector('.icons [data-a="notif"]'),'bell')}
 swapNav();var _q=0,_n=0,_t0=Date.now();function sched(){if(_q)return;_q=setTimeout(function(){_q=0;if(Date.now()-_t0>10000){_t0=Date.now();_n=0}if(++_n>60)return;put()},80)}
 put();new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+})();
+</script><script>/* Text guard: whatever the colour theme or light/dark mode, text must stay readable.
+   If text is too close to the colour behind it, nudge it lighter (on dark) or darker (on light), keeping its hue. */
+(function(){
+var MIN=3.6,AIM=4.8,busy=false,timer=0,seen=new WeakSet();
+function parse(c){var m=(c||'').match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[ ,\/]+/).map(parseFloat);return {r:p[0],g:p[1],b:p[2],a:p.length>3&&!isNaN(p[3])?p[3]:1}}
+function lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)}
+function cr(a,b){var x=lum(a),y=lum(b);if(x<y){var t=x;x=y;y=t}return(x+.05)/(y+.05)}
+function over(fg,bg){var a=fg.a;return {r:fg.r*a+bg.r*(1-a),g:fg.g*a+bg.g*(1-a),b:fg.b*a+bg.b*(1-a),a:1}}
+function backdrop(el){ /* effective colour behind el, or null if an image/gradient/photo is behind */
+ var stack=[],n=el;
+ while(n&&n.nodeType===1){var cs=getComputedStyle(n);
+  if(cs.backgroundImage&&cs.backgroundImage!=='none')return null;
+  var c=parse(cs.backgroundColor);if(c&&c.a>0){stack.push(c);if(c.a>=.97)break}
+  n=n.parentElement}
+ var base={r:255,g:255,b:255,a:1};
+ for(var i=stack.length-1;i>=0;i--)base=over(stack[i],base);
+ return base}
+function fix(fg,bg){ /* keep hue, move toward white or black until readable */
+ var dark=lum(bg)<.4,t=dark?255:0,k=0,c=fg;
+ for(k=1;k<=20;k++){var f=k/20;c={r:fg.r+(t-fg.r)*f,g:fg.g+(t-fg.g)*f,b:fg.b+(t-fg.b)*f,a:1};if(cr(c,bg)>=AIM)return c}
+ return dark?{r:244,g:241,b:255,a:1}:{r:22,g:18,b:31,a:1}}
+function inView(el){var r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>-150&&r.top<innerHeight+150}
+function pass(){
+ if(busy||window.__TGoff)return;busy=true;
+ try{
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.nodeValue.trim()?1:2}}),n,els=[],set=new Set();
+  while((n=w.nextNode())){var e=n.parentElement;if(!e||set.has(e))continue;set.add(e);
+   if(e.closest('svg,script,style,[data-cgskip],input,textarea,select,option'))continue;
+   if(e.id==='fxDefs')continue;els.push(e)}
+  for(var i=0;i<els.length&&i<900;i++){var el=els[i];
+   if(el.dataset.cg){el.style.removeProperty('color');delete el.dataset.cg}
+   if(!inView(el))continue;
+   var cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||parseFloat(cs.opacity)===0)continue;
+   var fg=parse(cs.color);if(!fg||fg.a===0)continue;
+   var bg=backdrop(el);if(!bg)continue;
+   var f2=over(fg,bg);
+   if(cr(f2,bg)<MIN){var c=fix(f2,bg);el.style.setProperty('color','rgb('+Math.round(c.r)+','+Math.round(c.g)+','+Math.round(c.b)+')','important');el.dataset.cg='1'}
+  }
+ }catch(e){}
+ busy=false}
+function sched(){if(timer)return;timer=setTimeout(function(){timer=0;pass()},350)}
+function start(){pass();
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});
+ new MutationObserver(function(){sched();setTimeout(pass,120)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-acc','data-pal','style','class']});
+ addEventListener('scroll',sched,{passive:true,capture:true});addEventListener('resize',sched);
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sched)}catch(e){}}
+if(document.readyState==='complete')setTimeout(start,1800);else addEventListener('load',function(){setTimeout(start,1800)});
+function check(){var out=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,set=new Set();
+ while((n=w.nextNode())){if(!n.nodeValue.trim())continue;var e=n.parentElement;if(!e||set.has(e))continue;set.add(e);
+  if(e.closest('svg,script,style,[data-cgskip],input,textarea,select,option'))continue;if(!inView(e))continue;
+  var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none'||parseFloat(cs.opacity)===0)continue;
+  var fg=parse(cs.color),bg=backdrop(e);if(!fg||!bg)continue;var r=cr(over(fg,bg),bg);if(r<3.2)out.push((e.className||e.tagName)+' | '+n.nodeValue.trim().slice(0,24)+' | '+r.toFixed(2))}
+ return out}
+window.__TG={pass:pass,check:check};
 })();
 </script></body></html>
