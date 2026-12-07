@@ -11301,4 +11301,62 @@ function ensureBtn(){return;const n=$('#nav');if(!n||n.querySelector('#navExp'))
 window.__XPL={open:openX,close:closeX,state:X,host:hostForm};
 })();
 </script>
+<style id="navbackcss">
+#app.hidebar nav#nav,#app.hidebar #mkfab,#app.hidebar #fabProxy{display:none!important}
+#hback{position:absolute;left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);display:none;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#app.hidebar:not(.xon) #hback{display:grid}
+#app.hasov #hback{display:none!important}
+</style>
+<script id="navbackjs">
+(function(){
+const $=s=>document.querySelector(s);
+const vis=s=>{const e=$(s);return !!e&&!e.hidden&&getComputedStyle(e).display!=='none'&&e.innerHTML.trim()!==''};
+function overlay(){
+ if(vis('#scrim'))return '#scrim';
+ if(vis('#bkp'))return '#bkp';
+ if(vis('#aip'))return '#aip';
+ if(vis('#panel'))return '#panel';
+ if(vis('#story'))return '#story';
+ return '';
+}
+function sync(){
+ const app=$('#app');if(!app)return;
+ const x=window.__XPL&&window.__XPL.state&&window.__XPL.state.open;
+ const home=(typeof S!=='undefined'&&S.tab==='home');
+ const ov=overlay();
+ app.classList.toggle('hidebar',!home||!!x||!!ov);
+ app.classList.toggle('hasov',!!ov);
+}
+function ensureBack(){const app=$('#app');if(!app||$('#hback'))return;
+ const b=document.createElement('button');b.id='hback';b.setAttribute('aria-label','Back to Home');
+ b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();appBack()});app.appendChild(b)}
+let last=0;
+function appBack(){
+ const t=Date.now();if(t-last<350)return false;last=t;
+ const ov=overlay();
+ if(ov==='#scrim'){try{closeSheet()}catch(e){$('#scrim').hidden=true;$('#scrim').innerHTML=''}return true}
+ if(ov){const root=$(ov);const b=root.querySelector('button[aria-label="Back"],button[aria-label="Close"],button[data-bk="close"],[data-a="closePanel"],[data-a="storyclose"]');
+  if(b){b.click();return true}
+  if(ov==='#aip'&&window.__AI){window.__AI.close();return true}
+  if(ov==='#panel'){try{closePanel()}catch(e){}return true}
+  return false}
+ if(window.__XPL&&window.__XPL.state.open){window.__XPL.close();return true}
+ if(typeof S!=='undefined'&&S.tab!=='home'){try{setTab('home')}catch(e){}return true}
+ return false}
+/* swipe from left to right = back */
+let sx=0,sy=0,st=0,ok=false;
+function hscroll(el){while(el&&el.nodeType===1&&el!==document.body){const c=getComputedStyle(el);if((c.overflowX==='auto'||c.overflowX==='scroll')&&el.scrollWidth>el.clientWidth+4)return true;if(/^(INPUT|TEXTAREA|VIDEO|SELECT)$/.test(el.tagName))return true;el=el.parentElement}return false}
+document.addEventListener('touchstart',e=>{const t=e.touches[0];if(!t||e.touches.length>1){ok=false;return}sx=t.clientX;sy=t.clientY;st=Date.now();ok=sx<=Math.max(90,innerWidth*.28)&&!hscroll(e.target)},{passive:true});
+document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0];if(!t)return;const dx=t.clientX-sx,dy=t.clientY-sy;
+ if(dx>70&&Math.abs(dy)<Math.abs(dx)*.5&&Date.now()-st<900){appBack();setTimeout(sync,30)}},{passive:true});
+document.addEventListener('touchcancel',()=>{ok=false},{passive:true});
+/* the phone's own back gesture stays inside the app */
+try{history.replaceState({blend:0},'');history.pushState({blend:1},'');
+ window.addEventListener('popstate',()=>{appBack();try{history.pushState({blend:1},'')}catch(e){};setTimeout(sync,30)})}catch(e){}
+ensureBack();sync();setInterval(sync,200);
+document.addEventListener('click',()=>setTimeout(sync,60),true);
+window.__NBK={back:appBack,sync};
+})();
+</script>
 </body></html>
