@@ -11359,4 +11359,59 @@ document.addEventListener('click',()=>setTimeout(sync,60),true);
 window.__NBK={back:appBack,sync};
 })();
 </script>
+<style id="cxglasscss">
+/* comments: black see-through panel; the post stays visible above it */
+html body #scrim .sheet.cxsheet{background:rgba(8,8,12,.80)!important;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border-top:1px solid rgba(255,255,255,.14);color:#fff!important}
+html body #scrim .sheet.cxsheet .grab{background:rgba(255,255,255,.35)!important}
+html body #scrim .sheet.cxsheet .cxdock{background:rgba(8,8,12,.92)!important;border-top:1px solid rgba(255,255,255,.14)!important}
+html body #scrim .sheet.cxsheet .cxh{border-bottom:1px solid rgba(255,255,255,.14)!important}
+html body #scrim .sheet.cxsheet .cxh button{background:rgba(255,255,255,.12)!important;color:#fff!important}
+html body #scrim .sheet.cxsheet .cxh button[aria-pressed=true]{color:#ff7aa8!important}
+html body #scrim .sheet.cxsheet .cxh svg{stroke:currentColor}
+html body #scrim .sheet.cxsheet .cxtitle,html body #scrim .sheet.cxsheet .cxtxt,html body #scrim .sheet.cxsheet .cxwho b{color:#fff!important}
+html body #scrim .sheet.cxsheet .cxwho small,html body #scrim .sheet.cxsheet .cxa,html body #scrim .sheet.cxsheet .cxa button,html body #scrim .sheet.cxsheet .empty{color:rgba(255,255,255,.72)!important}
+html body #scrim .sheet.cxsheet .cxbub{background:rgba(255,255,255,.14)!important;color:#fff!important}
+html body #scrim .sheet.cxsheet .cxbub b,html body #scrim .sheet.cxsheet .cxbub p{color:#fff!important}
+html body #scrim .sheet.cxsheet .cxbub a,html body #scrim .sheet.cxsheet .cxbub .tag{color:#c9b3ff!important}
+html body #scrim .sheet.cxsheet .cxf input{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}
+html body #scrim .sheet.cxsheet .cxf input::placeholder{color:rgba(255,255,255,.62)}
+html body #scrim .sheet.cxsheet .cxreply,html body #scrim .sheet.cxsheet .cxsug{color:#fff!important;background:rgba(255,255,255,.1)!important}
+/* half-height mode: feed stays visible and scrollable above */
+html body #scrim.cxp{background:transparent!important;pointer-events:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #scrim.cxp .sheet.cxsheet{pointer-events:auto;height:var(--cxh,56%)!important;max-height:var(--cxh,56%)!important}
+#app.cxpad .scroll{padding-bottom:calc(var(--cxhpx,420px) + 24px)!important}
+</style>
+<script id="cxglassjs">
+(function(){
+const $=s=>document.querySelector(s);
+let pid=null;
+function fit(){
+ const sh=$('#scrim .sheet.cxsheet');if(!sh||!$('#scrim').classList.contains('cxp'))return;
+ const top=sh.getBoundingClientRect().top;
+ const el=pid?document.querySelector('.post[data-pid="'+pid+'"],article[data-pid="'+pid+'"]'):null;if(!el)return;
+ const sc=el.closest('.scroll')||$('#homeScroll');if(!sc)return;
+ const r=el.getBoundingClientRect(),limit=top-8,min=64;
+ if(r.bottom>limit){
+  if(r.height>limit-min){sc.scrollBy({top:r.top-min,behavior:'smooth'})}
+  else sc.scrollBy({top:r.bottom-limit,behavior:'smooth'})}
+}
+function apply(id){
+ const sc=$('#scrim'),sh=$('#scrim .sheet.cxsheet');if(!sc||!sh)return;
+ pid=id;
+ const h=Math.round((window.visualViewport?visualViewport.height:innerHeight)*0.52);
+ document.documentElement.style.setProperty('--cxh',h+'px');
+ const app=$('#app');app&&app.style.setProperty('--cxhpx',h+'px');
+ sc.classList.add('cxp');app&&app.classList.add('cxpad');
+ setTimeout(fit,60);setTimeout(fit,380);
+}
+function clear(){const sc=$('#scrim');if(sc&&sc.classList.contains('cxp'))sc.classList.remove('cxp');const a=$('#app');if(a&&a.classList.contains('cxpad'))a.classList.remove('cxpad');pid=null}
+const sc0=$('#scrim');
+if(sc0)new MutationObserver(()=>{if(sc0.hidden||!sc0.querySelector('.sheet.cxsheet'))clear()}).observe(sc0,{attributes:true,childList:true});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{setTimeout(fit,80)});
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='cxin')setTimeout(fit,350)});
+const oc=window.openComments;
+if(typeof oc==='function'){window.openComments=function(id){const r=oc.apply(this,arguments);try{apply(id)}catch(e){}return r}}
+window.__CXP={apply,fit,clear};
+})();
+</script>
 </body></html>
