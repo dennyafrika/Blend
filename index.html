@@ -11369,6 +11369,8 @@ window.__NBK={back:appBack,sync};
 <style id="cxglasscss">
 /* comments: black see-through panel; the post stays visible above it */
 html body #scrim .sheet.cxsheet{background:rgba(8,8,12,.52)!important;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border-top:1px solid rgba(255,255,255,.14);color:#fff!important}
+html body #scrim .sheet.cxsheet{width:calc(100% - 28px)!important;max-width:calc(100% - 28px)!important;margin:0 14px calc(10px + env(safe-area-inset-bottom,0px))!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.16)!important;overflow:hidden}
+html body #scrim .sheet.cxsheet .cxdock{border-radius:0 0 24px 24px}
 html body #scrim .sheet.cxsheet .grab{background:rgba(255,255,255,.35)!important}
 html body #scrim .sheet.cxsheet .cxdock{background:rgba(8,8,12,.45)!important;border-top:1px solid rgba(255,255,255,.14)!important}
 html body #scrim .sheet.cxsheet .cxh{border-bottom:1px solid rgba(255,255,255,.14)!important}
