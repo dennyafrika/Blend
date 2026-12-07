@@ -11294,13 +11294,10 @@ document.addEventListener('click',e=>{
 },true);
 /* the bottom bar compass button */
 const ICON='<svg class="hn" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" data-fx="1" style="overflow:visible"><circle cx="12" cy="12" r="9.1" style="fill:none!important;stroke:var(--fxa1)!important;stroke-width:1.55!important;stroke-linecap:round!important;stroke-linejoin:round!important"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z" style="fill:none!important;stroke:var(--fxa1)!important;stroke-width:1.55!important;stroke-linecap:round!important;stroke-linejoin:round!important"/></svg>';
-function ensureBtn(){const n=$('#nav');if(!n||n.querySelector('#navExp'))return;const v=n.querySelector('[data-k="videos"]');if(!v)return;
+function ensureBtn(){return;const n=$('#nav');if(!n||n.querySelector('#navExp'))return;const v=n.querySelector('[data-k="videos"]');if(!v)return;
  const b=document.createElement('button');b.id='navExp';b.setAttribute('aria-label','Explore');b.setAttribute('data-xk','exp');
  b.innerHTML='<span class="ei" data-env="1"><span class="nic">'+ICON+'</span></span><span class="lb">Explore</span>';
  v.after(b);if(X.open)mark(true)}
-ensureBtn();
-const nv=$('#nav');if(nv)new MutationObserver(ensureBtn).observe(nv,{childList:true});
-setTimeout(ensureBtn,1500);setTimeout(ensureBtn,4000);
 window.__XPL={open:openX,close:closeX,state:X,host:hostForm};
 })();
 </script>
