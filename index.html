@@ -248,6 +248,10 @@ html body svg[data-fx] path[style*="#8d8e9a"],html body svg[data-fx] ellipse,htm
 html body:not(#fz) nav#nav:not(#x) button[aria-current="page"]:not(#y)::after,html[data-theme="dark"] body:not(#fz) nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{background:transparent!important;border:1.8px solid var(--fxa1)!important;box-sizing:border-box!important;width:8px!important;height:8px!important;margin-left:-4px!important;bottom:3px!important}
 html body:not(#fz) nav#nav:not(#x) button:not(#y) svg[data-fx],html body:not(#fz) nav#nav:not(#x) button[aria-current="page"]:not(#y) svg[data-fx]{transform:translateY(-4px)!important}
 
+/* b170: taps always land on the button itself */
+html body nav#nav button svg,html body nav#nav button .ei,html body nav#nav button .nic,html body nav#nav button .lb{pointer-events:none!important}
+html body nav#nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+
 /* b169: smaller bottom icons, outline-style new-post plus */
 html body:not(#fz) nav#nav svg[data-fx]{width:26px!important;height:26px!important}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
@@ -11071,4 +11075,233 @@ function check(){var out=[],w=document.createTreeWalker(document.body,NodeFilter
  return out}
 window.__TG={pass:pass,check:check};
 })();
-</script></body></html>
+</script><style id="xplcss">
+#xpl{position:absolute;inset:0;z-index:16;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 130px}
+#xpl[hidden]{display:none}
+#app.xon .topbar,#app.xon #mkfab,#app.xon #fabProxy{visibility:hidden!important;pointer-events:none!important}
+#xpl .xtop{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
+#xpl .xtop h1{flex:1;margin:0;font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+#xpl .xbk{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;flex:none}
+#xpl .xarea{position:relative;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;max-width:55%}
+#xpl .xarea select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+#xpl .xarea span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xpl .xtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+#xpl .xtabs::-webkit-scrollbar{display:none}
+#xpl .xtab{flex:none;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:700}
+#xpl .xtab[aria-selected="true"]{background:var(--ac,#7A35F0);border-color:var(--ac,#7A35F0);color:#fff}
+#xpl .xsr{display:flex;gap:8px;margin-bottom:12px}
+#xpl .xsb{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+#xpl .xsb input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:16px;outline:0}
+#xpl .xhost{flex:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ac,#7A35F0);color:#fff;font-weight:700;font-size:15px}
+#xpl .xchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+#xpl .xchips::-webkit-scrollbar{display:none}
+#xpl .xchip{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:13px;font-weight:600}
+#xpl .xchip[aria-pressed="true"]{background:color-mix(in srgb,var(--ac,#7A35F0) 16%,var(--surface));border-color:var(--ac,#7A35F0);color:var(--ink)}
+#xpl .xban{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);margin-bottom:14px}
+#xpl .xban b{display:block;font-size:15px;color:var(--ink)}
+#xpl .xban small{color:var(--muted);font-size:13px}
+#xpl .xgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#xpl .xc{position:relative;text-align:left;border-radius:18px;border:1px solid var(--line);background:var(--surface);padding:6px 6px 10px;cursor:pointer;color:var(--ink)}
+#xpl .xcov{position:relative;border-radius:13px;aspect-ratio:1/0.92;overflow:hidden;margin-bottom:8px}
+#xpl .xcov svg.g{position:absolute;left:50%;top:52%;width:58%;height:58%;transform:translate(-50%,-50%);fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+#xpl .xcov i{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+#xpl .xpr{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:999px;background:#fff;color:#111;font-size:12px;font-weight:700}
+#xpl .xhr{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
+#xpl .xhr[aria-pressed="true"]{background:#fff;color:#e0245e}
+#xpl .xhr[aria-pressed="true"] svg{fill:#e0245e}
+#xpl .xc b{display:block;font-size:15px;line-height:1.2;padding:0 4px;color:var(--ink)}
+#xpl .xc small{display:block;padding:2px 4px 0;font-size:12.5px;color:var(--muted)}
+#xpl .xtag{position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:8px;background:#ffb3a6;color:#5a1500;font-size:11px;font-weight:800;letter-spacing:.3px}
+#xpl .xtr{margin:2px 0 14px}
+#xpl .xtrh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#xpl .xtrh b{font-size:16px;color:var(--ink)}
+#xpl .xtrh button{border:0;background:transparent;color:var(--ac,#7A35F0);font-weight:700;font-size:13px}
+#xpl .xtrl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+#xpl .xtrl::-webkit-scrollbar{display:none}
+#xpl .xtrc{flex:none;text-align:left;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+#xpl .xtrc b{display:block;font-size:14px;color:var(--ink)}
+#xpl .xtrc small{display:block;font-size:12px;color:var(--muted)}
+#xpl .xnote{font-size:12.5px;color:var(--muted);margin:14px 2px 0;line-height:1.4}
+#xpl .xempty{padding:30px 12px;text-align:center;color:var(--muted)}
+#scrim .xd{padding:6px 16px 22px;color:var(--ink)}
+#scrim .xd h2{margin:6px 0 4px;font-size:22px;color:var(--ink)}
+#scrim .xd p,#scrim .xd label,#scrim .xd small{color:color-mix(in srgb,var(--ink) 72%,var(--surface))}
+#scrim .xd .xrow{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:var(--ink);font-size:15px}
+#scrim .xd .xrow svg{flex:none;margin-top:2px;color:var(--ac,#7A35F0)}
+#scrim .xd .xbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#scrim .xd button.xb{flex:1;min-width:110px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:15px}
+#scrim .xd button.xb.p{background:var(--ac,#7A35F0);border-color:var(--ac,#7A35F0);color:#fff}
+#scrim .xd button.xb.d{color:#b3261e}
+#scrim .xd input,#scrim .xd select,#scrim .xd textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 12px;font-size:16px;margin:4px 0 10px}
+#scrim .xd .xtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#scrim .xd .xkinds{display:flex;gap:8px;margin:6px 0 10px}
+#scrim .xd .xkinds button{flex:1;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:14px}
+#scrim .xd .xkinds button[aria-pressed="true"]{background:var(--ac,#7A35F0);border-color:var(--ac,#7A35F0);color:#fff}
+#scrim .xd .xsafe{font-size:12.5px;line-height:1.4;padding:10px 12px;border-radius:12px;background:var(--surface2);color:var(--ink)}
+html body nav#nav #navExp .ei{position:relative;display:inline-flex}
+</style>
+<script id="xpljs">
+(function(){
+const $=s=>document.querySelector(s);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KINDS=[['event','Events'],['hangout','Hangouts'],['festival','Festivals']];
+const CATS=['Music','Food','Outdoor','Sport','Art','Market','Party','Talk','Other'];
+const HUE={Music:275,Food:22,Outdoor:140,Sport:205,Art:330,Market:40,Party:300,Talk:230,Other:255};
+const G={Music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',Food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',Outdoor:'<path d="M3 20l6-11 4 6 3-4 5 9z"/>',Sport:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',Art:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2 0-2.5 1.5-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/>',Market:'<path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8"/>',Party:'<path d="M4 20l5-14 9 9z"/><path d="M14 4v2M19 8h2M17 3l1 1"/>',Talk:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',Other:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
+const ic=(p,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const PIN='<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
+const HEART='<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>';
+const CAL='<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>';
+const X={open:false,tab:'event',q:'',chip:'All',area:'All areas',rows:[],sample:false,uid:null,sb:null,going:{},cnt:{},loaded:false};
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const at=(n,h,m)=>{const d=day(n);d.setHours(h,m||0,0,0);return d.toISOString()};
+const SAMPLES=()=>[
+ {id:'s1',kind:'event',title:'Sunday Food Market',area:'Maboneng',venue:'Rooftop lot',starts_at:at(1,10),category:'Market',price_text:'Free',details:'Street food, fresh bread and live acoustic music. Sample listing.'},
+ {id:'s2',kind:'event',title:'Live Jazz Night',area:'Melville',venue:'The Corner Room',starts_at:at(2,19,30),category:'Music',price_text:'R150',details:'Three local acts. Pay at the door. Sample listing.',tag:'SELLING FAST'},
+ {id:'s3',kind:'hangout',title:'Sunrise walk and coffee',area:'Sandton',venue:'Nelson Mandela Square',starts_at:at(0,18,30),category:'Outdoor',price_text:'Free',details:'Easy 5 km, all paces. Meet at the fountain. Sample listing.'},
+ {id:'s4',kind:'hangout',title:'Board games meetup',area:'Soweto',venue:'Vilakazi Street cafe',starts_at:at(3,16),category:'Party',price_text:'Free',details:'Bring a game or just come along. Sample listing.'},
+ {id:'s5',kind:'festival',title:'Joburg Art Weekend',area:'Maboneng',venue:'Various galleries',starts_at:at(5,11),category:'Art',price_text:'Free',details:'Open studios and street murals across the district. Sample listing.'},
+ {id:'s6',kind:'festival',title:'Township Food and Music Fest',area:'Soweto',venue:'Orlando Stadium grounds',starts_at:at(6,12),category:'Music',price_text:'R80',details:'Two stages, forty food stalls. Sample listing.'},
+ {id:'s7',kind:'hangout',title:'Football in the park',area:'Melville',venue:'Melville Koppies',starts_at:at(1,17),category:'Sport',price_text:'Free',details:'Casual 5-a-side. Sample listing.'},
+ {id:'s8',kind:'event',title:'Open mic poetry',area:'Maboneng',venue:'Book cafe',starts_at:at(4,19),category:'Talk',price_text:'Free',details:'Sign up on the night. Sample listing.'}
+];
+const places=()=>{const a=(typeof PLACES!=='undefined'?PLACES.slice():[]);X.rows.forEach(r=>{if(a.indexOf(r.area)<0)a.push(r.area)});return a};
+const free=r=>!r.price_text||/^free/i.test(r.price_text);
+const fmt=iso=>{const d=new Date(iso),n=new Date(),sd=(a,b)=>a.toDateString()===b.toDateString();const t=d.toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit',hour12:false});if(sd(d,n))return 'Today '+t;const tm=new Date(n);tm.setDate(n.getDate()+1);if(sd(d,tm))return 'Tomorrow '+t;return d.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'})+' '+t};
+function weekend(iso){const d=new Date(iso),n=new Date();const lim=new Date(n);lim.setDate(n.getDate()+7);const w=d.getDay();return d<=lim&&(w===6||w===0||(w===5&&d.getHours()>=16))}
+function filtered(){
+ const q=X.q.trim().toLowerCase();
+ return X.rows.filter(r=>r.kind===X.tab).filter(r=>X.area==='All areas'||r.area===X.area).filter(r=>!q||(r.title+' '+r.area+' '+(r.venue||'')+' '+r.category).toLowerCase().includes(q)).filter(r=>{
+  const c=X.chip;if(c==='All')return true;
+  if(c==='Today')return new Date(r.starts_at).toDateString()===new Date().toDateString();
+  if(c==='This Weekend')return weekend(r.starts_at);
+  if(c==='Free')return free(r);
+  return r.category===c}).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
+}
+function cover(r){const h=HUE[r.category]||255;const dots=[[70,-18,70],[-14,62,56],[40,40,26]].map(d=>`<i style="width:${d[2]}%;height:${d[2]}%;right:${d[0]}%;top:${d[1]}%"></i>`).join('');
+ return `<div class="xcov" style="background:linear-gradient(135deg,hsl(${h} 72% 58%),hsl(${(h+35)%360} 66% 36%))">${dots}<svg class="g" viewBox="0 0 24 24" aria-hidden="true">${G[r.category]||G.Other}</svg>`}
+function trendStrip(){let t=[];try{t=(typeof TRENDS!=='undefined'?TRENDS:[]).slice(0,6)}catch(e){}if(!t.length)return '';return `<div class="xtr"><div class="xtrh"><b>Trending now</b><button data-xo="more">See all</button></div><div class="xtrl">${t.map(x=>`<button class="xtrc" data-xo="more"><b>${E(x[0])}</b><small>${E(x[1])}</small></button>`).join('')}</div></div>`}
+function paintList(){
+ const el=$('#xlist');if(!el)return;const l=filtered();
+ const ar=X.area==='All areas'?'coming up':'in '+X.area;
+ const lab=(KINDS.find(k=>k[0]===X.tab)||[0,'happenings'])[1].toLowerCase();
+ el.innerHTML=trendStrip()+`<div class="xban">${ic(PIN,22)}<div><b>${l.length} ${E(lab)} ${E(ar)}</b><small>${X.sample?'Sample listings until real ones are posted':'Posted by people near you'}</small></div></div>`+
+ (l.length?`<div class="xgrid">${l.map(r=>`<div class="xc" role="button" tabindex="0" data-xo="card" data-id="${E(r.id)}">${cover(r)}<span class="xpr">${E(free(r)?'Free':r.price_text)}</span><button class="xhr" data-a="going" data-xo="going" data-id="${E(r.id)}" aria-pressed="${!!X.going[r.id]}" aria-label="I am going">${ic(HEART,17)}</button>${r.tag?`<span class="xtag">${E(r.tag)}</span>`:''}</div><b>${E(r.title)}</b><small>${E(r.venue?r.venue+' · ':'')}${E(r.area)}</small><small>${E(fmt(r.starts_at))}${X.cnt[r.id]?' · '+X.cnt[r.id]+' going':''}</small></div>`).join('')}</div>`:`<div class="xempty">Nothing here yet. Tap Host to post the first one.</div>`)+
+ `<p class="xnote">Meet in public places and tell a friend where you are going. If you are under 18, bring an adult. Listings are posted by people, not checked by us. Report anything that feels wrong.</p>`;
+}
+function shell(){
+ const p=$('#xpl');if(!p)return;
+ const chips=['All','Today','This Weekend','Free','Outdoor','Music','Food','Sport','Art'];
+ p.innerHTML=`<div class="xtop"><button class="xbk" data-xo="close" aria-label="Back">${ic('<path d="M15 5l-7 7 7 7"/>',20)}</button><h1>Explore</h1><label class="xarea">${ic(PIN,16)}<span>${E(X.area)}</span><select id="xarea" aria-label="Choose your area"><option>All areas</option>${places().map(a=>`<option ${a===X.area?'selected':''}>${E(a)}</option>`).join('')}</select></label></div>
+ <div class="xtabs" role="tablist">${KINDS.map(k=>`<button class="xtab" role="tab" data-xo="tab" data-k="${k[0]}" aria-selected="${X.tab===k[0]}">${k[1]}</button>`).join('')}<button class="xtab" role="tab" data-xo="more" aria-selected="false">Trending &amp; people</button></div>
+ <div class="xsr"><label class="xsb">${ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',18)}<input id="xq" placeholder="Search events or meetups" autocomplete="off" aria-label="Search events or meetups" value="${E(X.q)}"></label><button class="xhost" data-a="create" data-xo="host">${ic('<path d="M12 5v14M5 12h14"/>',18)}Host</button></div>
+ <div class="xchips">${chips.map(c=>`<button class="xchip" data-xo="chip" data-c="${c}" aria-pressed="${X.chip===c}">${c}</button>`).join('')}</div><div id="xlist"></div>`;
+ paintList();
+}
+async function client(){if(X.sb)return X.sb;try{X.sb=await window.__SB.client()}catch(e){X.sb=null}return X.sb}
+async function load(){
+ const sb=await client();let rows=[];
+ try{
+  if(sb){const s=await sb.auth.getSession();X.uid=s&&s.data&&s.data.session?s.data.session.user.id:null;
+   if(X.uid){const since=new Date(Date.now()-3*3600e3).toISOString();
+    const r=await sb.from('events').select('*').gte('starts_at',since).order('starts_at').limit(200);if(!r.error)rows=r.data||[];
+    const c=await sb.rpc('events_going_counts');X.cnt={};X.going={};if(!c.error)(c.data||[]).forEach(x=>{X.cnt[x.event_id]=Number(x.n);if(x.mine)X.going[x.event_id]=true})}}
+ }catch(e){}
+ X.sample=!rows.length;X.rows=rows.length?rows:SAMPLES();X.loaded=true;
+ if(X.open){const a=$('#xarea');if(a){shell()}else paintList()}
+}
+function openX(){
+ let p=$('#xpl');if(!p){p=document.createElement('div');p.id='xpl';p.setAttribute('aria-label','Explore');($('#app')||document.body).appendChild(p)}
+ p.hidden=false;X.open=true;($('#app')||document.body).classList.add('xon');if(!X.rows.length){X.rows=SAMPLES();X.sample=true}
+ shell();mark(true);setTimeout(()=>{if(X.open)mark(true)},60);setTimeout(()=>{if(X.open)mark(true)},400);load();
+}
+function closeX(){const p=$('#xpl');if(p)p.hidden=true;X.open=false;($('#app')||document.body).classList.remove('xon');mark(false);try{renderNav()}catch(e){}}
+function mark(on){const n=$('#nav');if(!n)return;const b=n.querySelector('#navExp');
+ if(on){n.querySelectorAll('button[aria-current]').forEach(x=>x.removeAttribute('aria-current'));if(b)b.setAttribute('aria-current','page')}else if(b)b.removeAttribute('aria-current')}
+function find(id){return X.rows.find(r=>String(r.id)===String(id))}
+function hostName(r){try{const u=window.__BK&&window.__BK.st&&window.__BK.st.users&&window.__BK.st.users[r.host];if(u&&u.n)return u.n}catch(e){}return r.host?'A neighbour':'Sample host'}
+function detail(r){
+ const mine=X.uid&&r.host===X.uid,on=!!X.going[r.id],n=X.cnt[r.id]||0;
+ openSheet(`<div class="xd"><h2>${E(r.title)}</h2><p style="margin:0 0 6px">${E((KINDS.find(k=>k[0]===r.kind)||[0,'Event'])[1].replace(/s$/,''))} · ${E(r.category)}</p>
+ <div class="xrow">${ic(CAL)}<span>${E(fmt(r.starts_at))}</span></div>
+ <div class="xrow">${ic(PIN)}<span>${E(r.venue?r.venue+', ':'')}${E(r.area)}</span></div>
+ <div class="xrow">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5C9.5 8.4 10.6 8 12 8s2.5.6 2.5 1.6c0 2.4-5 1.2-5 3.8 0 1 1.1 1.6 2.5 1.6s2.5-.5 2.5-1.6"/>')}<span>${E(free(r)?'Free':r.price_text+' (pay at the door)')}</span></div>
+ ${r.details?`<p style="font-size:15px;line-height:1.45;color:var(--ink)">${E(r.details)}</p>`:''}
+ <p style="font-size:13px">Hosted by ${E(hostName(r))}${n?' · '+n+' going':''}</p>
+ <div class="xsafe">Meet in public places and tell a friend where you are going. If you are under 18, bring an adult.</div>
+ <div class="xbtns"><button class="xb p" data-a="going" data-xo="going2" data-id="${E(r.id)}">${on?'You are going':'I am going'}</button>${mine?`<button class="xb d" data-xo="del" data-id="${E(r.id)}">Delete</button>`:`<button class="xb" data-xo="rep" data-id="${E(r.id)}">Report</button>`}</div></div>`);
+ const s=document.querySelector('#scrim .sheet');if(s)s.setAttribute('data-cgskip','1');
+}
+function hostForm(){
+ const d=day(1),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ X.fk=X.fk||'hangout';
+ openSheet(`<div class="xd"><h2>Host something</h2><p style="margin:0 0 4px">Free listings only for now. No tickets or payments.</p>
+ <div class="xkinds">${KINDS.map(k=>`<button data-xo="fkind" data-k="${k[0]}" aria-pressed="${X.fk===k[0]}">${k[1].replace(/s$/,'')}</button>`).join('')}</div>
+ <label>Title</label><input id="xf-t" maxlength="80" placeholder="e.g. Sunday football in the park" autocomplete="off">
+ <div class="xtwo"><div><label>Area</label><input id="xf-a" maxlength="40" list="xf-al" placeholder="Melville" autocomplete="off"><datalist id="xf-al">${places().map(a=>`<option value="${E(a)}">`).join('')}</datalist></div><div><label>Place</label><input id="xf-v" maxlength="80" placeholder="Venue (optional)" autocomplete="off"></div></div>
+ <div class="xtwo"><div><label>Date</label><input id="xf-d" type="date" value="${ds}"></div><div><label>Time</label><input id="xf-h" type="time" value="18:00"></div></div>
+ <div class="xtwo"><div><label>Type</label><select id="xf-c">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>Cost</label><input id="xf-p" maxlength="30" value="Free" autocomplete="off"></div></div>
+ <label>Details</label><textarea id="xf-x" maxlength="500" rows="3" placeholder="What should people know?"></textarea>
+ <div class="xsafe">Do not share a home address. Pick a public place.</div>
+ <div class="xbtns"><button class="xb" data-xo="fcancel">Cancel</button><button class="xb p" data-xo="fsave">Post it</button></div></div>`);
+ const s=document.querySelector('#scrim .sheet');if(s)s.setAttribute('data-cgskip','1');
+}
+async function save(){
+ const v=id=>(document.getElementById(id)||{}).value||'';
+ const t=v('xf-t').trim(),a=v('xf-a').trim();
+ if(t.length<3)return toast('Add a title');if(a.length<2)return toast('Add the area');
+ if(!v('xf-d')||!v('xf-h'))return toast('Pick a date and time');
+ const sb=await client();if(!sb||!X.uid)return toast('Sign in to host');
+ const row={host:X.uid,kind:X.fk,title:t,area:a,venue:v('xf-v').trim()||null,starts_at:new Date(v('xf-d')+'T'+v('xf-h')).toISOString(),category:v('xf-c'),price_text:v('xf-p').trim()||'Free',details:v('xf-x').trim()||null};
+ const r=await sb.from('events').insert(row).select().single();
+ if(r.error)return toast(r.error.message||'Could not post');
+ if(X.sample){X.rows=[];X.sample=false}X.rows.push(r.data);X.tab=r.data.kind;closeSheet();shell();toast('Posted');
+}
+async function toggleGoing(id){
+ const r=find(id);if(!r)return;
+ if(String(id).startsWith('s')){X.going[id]=!X.going[id];X.cnt[id]=Math.max(0,(X.cnt[id]||0)+(X.going[id]?1:-1));paintList();return}
+ const sb=await client();if(!sb||!X.uid)return;const on=!X.going[id];
+ X.going[id]=on;X.cnt[id]=Math.max(0,(X.cnt[id]||0)+(on?1:-1));paintList();
+ const q=on?await sb.from('event_going').insert({event_id:id,user_id:X.uid}):await sb.from('event_going').delete().eq('event_id',id).eq('user_id',X.uid);
+ if(q.error){X.going[id]=!on;X.cnt[id]=Math.max(0,(X.cnt[id]||0)+(on?-1:1));paintList();toast('Could not save that')}
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-xo]');
+ if(!b){const c=e.target.closest('[data-nv=explore],#navExp');if(c){/* handled below */}return}
+ const o=b.dataset.xo;e.preventDefault();e.stopImmediatePropagation();
+ if(o==='close')closeX();
+ else if(o==='tab'){X.tab=b.dataset.k;shell()}
+ else if(o==='more'){closeX();try{setTab('explore')}catch(_){}}
+ else if(o==='chip'){X.chip=b.dataset.c;document.querySelectorAll('#xpl .xchip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.c===X.chip));paintList()}
+ else if(o==='card'){const r=find(b.dataset.id);if(r)detail(r)}
+ else if(o==='going'){toggleGoing(b.dataset.id)}
+ else if(o==='going2'){await toggleGoing(b.dataset.id);const r=find(b.dataset.id);closeSheet();if(r)detail(r)}
+ else if(o==='host'){if(String(X.sample)==='true'&&!X.uid){try{const sb=await client();const s=sb&&await sb.auth.getSession();if(!(s&&s.data&&s.data.session))return}catch(_){return}}hostForm()}
+ else if(o==='fkind'){X.fk=b.dataset.k;document.querySelectorAll('#scrim .xkinds button').forEach(k=>k.setAttribute('aria-pressed',k.dataset.k===X.fk))}
+ else if(o==='fcancel')closeSheet();
+ else if(o==='fsave')save();
+ else if(o==='del'){const sb=await client();const id=b.dataset.id;if(sb){const r=await sb.from('events').delete().eq('id',id);if(r.error)return toast('Could not delete')}X.rows=X.rows.filter(x=>String(x.id)!==String(id));closeSheet();paintList();toast('Deleted')}
+ else if(o==='rep'){const id=b.dataset.id;if(id.startsWith('s')){closeSheet();return toast('That one is a sample')}const sb=await client();if(sb&&X.uid){const r=await sb.from('event_reports').insert({event_id:id,reporter:X.uid,reason:'reported'});closeSheet();toast(r.error&&/duplicate/i.test(r.error.message)?'You already reported this':'Thanks. We will review it')}}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('#xpl .xc')){e.target.click()}if(e.key==='Escape'&&X.open&&!document.querySelector('#scrim:not([hidden])'))closeX()});
+document.addEventListener('input',e=>{if(e.target.id==='xq'){X.q=e.target.value;paintList()}});
+document.addEventListener('change',e=>{if(e.target.id==='xarea'){X.area=e.target.value;const s=document.querySelector('#xpl .xarea span');if(s)s.textContent=X.area;paintList()}});
+/* open from the home Explore chip and from the bottom bar */
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-nv=explore],#navExp');
+ if(c){e.preventDefault();e.stopImmediatePropagation();X.open?closeX():openX();return}
+ if(X.open&&e.target.closest('#nav button')&&!e.target.closest('#navExp'))closeX();
+},true);
+/* the bottom bar compass button */
+const ICON='<svg class="hn" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" data-fx="1" style="overflow:visible"><circle cx="12" cy="12" r="9.1" style="fill:none!important;stroke:var(--fxa1)!important;stroke-width:1.55!important;stroke-linecap:round!important;stroke-linejoin:round!important"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z" style="fill:none!important;stroke:var(--fxa1)!important;stroke-width:1.55!important;stroke-linecap:round!important;stroke-linejoin:round!important"/></svg>';
+function ensureBtn(){const n=$('#nav');if(!n||n.querySelector('#navExp'))return;const v=n.querySelector('[data-k="videos"]');if(!v)return;
+ const b=document.createElement('button');b.id='navExp';b.setAttribute('aria-label','Explore');b.setAttribute('data-xk','exp');
+ b.innerHTML='<span class="ei" data-env="1"><span class="nic">'+ICON+'</span></span><span class="lb">Explore</span>';
+ v.after(b);if(X.open)mark(true)}
+ensureBtn();
+const nv=$('#nav');if(nv)new MutationObserver(ensureBtn).observe(nv,{childList:true});
+setTimeout(ensureBtn,1500);setTimeout(ensureBtn,4000);
+window.__XPL={open:openX,close:closeX,state:X,host:hostForm};
+})();
+</script>
+</body></html>
