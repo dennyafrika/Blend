@@ -2528,6 +2528,7 @@ html[data-halo][data-theme="dark"]{--nvl:#B9A0FF}
 .cosbadge.cic svg{width:17px;height:17px;display:block;fill:currentColor;flex:none}
 .cosbadge.cic.only{padding:4px 7px}
 .cosbadge.cic.only svg{width:19px;height:19px}
+.cosstar{display:inline-block;vertical-align:-3px;margin-right:5px;color:var(--cb,#e0a800);line-height:0}.cosstar svg{width:18px;height:18px;display:block;fill:currentColor}
 .cosbadge.cic b{font-weight:600;font-size:13px;color:var(--ink)}
 
 .ernchip[data-st]{border:0;cursor:pointer;font:inherit;font-size:12.5px}
@@ -10759,7 +10760,7 @@ const item=c=>items.find(x=>x.code===c);
 if(typeof postHTML==='function'){
  const _ph=postHTML;
  postHTML=function(p){const h=_ph.apply(this,arguments);if(!p)return h;const it=item(worn[uidOf(p)]);
-  return it?h.replace(/(<article[^>]*>)/,'$1<div class="cosbadge cic only" role="img" aria-label="'+esc(it.label)+' badge" title="'+esc(it.label)+'" style="--cb:'+esc(it.color)+'">'+COSI(it.code)+'</div>'):h};
+  return it?h.replace(/(<div class="who"[^>]*>\s*<b[^>]*>)/,'$1<span class="cosstar" role="img" aria-label="'+esc(it.label)+' badge" title="'+esc(it.label)+'" style="--cb:'+esc(it.color)+'">'+COSI(it.code)+'</span>'):h};
 }
 async function open(){
  if(!SB().isIn()){SB().signIn();return}
