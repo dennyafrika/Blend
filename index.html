@@ -2516,6 +2516,20 @@ html[data-halo][data-theme="dark"]{--nvl:#B9A0FF}
 .ern .anabig{font-size:20px;margin:4px 0;color:var(--ink)}
 .cosbadge{display:inline-block;margin:8px 0 0 14px;padding:2px 9px;border-radius:99px;font-size:11.5px;color:var(--cb,#888);background:color-mix(in srgb,var(--cb,#888) 14%,var(--surface))}
 .cosbadge.cbi{margin:0}
+/* b163: readable text in owner, wallet and store panels; badge icons */
+.ern .ernp,.ern .ernsec,.ern .ernt small,.ern .ernchip,.ern .ernchev,.ern .ernrow small{color:color-mix(in srgb,var(--ink) 72%,var(--surface))}
+.ern .ernchip.on,.ern .ernchip.active{color:#fff}
+.ern .ernchip.ready{color:var(--accent)}
+.ern .ernchip.requires_attention,.ern .ernchip.waiting_external{color:#222}
+.ern .ernchip.paused{color:#fff}
+.ern .erntest{opacity:1}
+.ern .ernbad{color:#b3261e}
+.cosbadge.cic{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px}
+.cosbadge.cic svg{width:17px;height:17px;display:block;fill:currentColor;flex:none}
+.cosbadge.cic.only{padding:4px 7px}
+.cosbadge.cic.only svg{width:19px;height:19px}
+.cosbadge.cic b{font-weight:600;font-size:13px;color:var(--ink)}
+
 .ernchip[data-st]{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .ernin{width:70px;padding:6px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink,#888) 25%,transparent);background:transparent;color:inherit;font:inherit;font-size:14px;margin:0 6px}
 .aic{margin:8px 0}.aicb{border:1px solid color-mix(in srgb,var(--ac,var(--ac,#6b46c1)) 40%,transparent);background:color-mix(in srgb,var(--ac,var(--ac,#6b46c1)) 10%,transparent);color:var(--ac,var(--ac,#6b46c1));border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
@@ -3077,9 +3091,9 @@ function closePanel(){
  if(S.tab==='videos'&&S.vmode==='watch'){const sc=document.querySelector('#s-videos .scroll'),y=sc?sc.scrollTop:0;renderWatchList();const n=document.querySelector('#s-videos .scroll');if(n)n.scrollTop=y}
  else if(S.tab==='me'&&S.pt==='lib')renderMe();
 }
-function openSheet(html){const s=$('#scrim');s.hidden=false;s.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`}
+function openSheet(html){const s=$('#scrim');s.hidden=false;s.innerHTML=`<div class="sheet"${String(html).indexOf('<div class="ern"')===0?' data-cgskip="1"':''} role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`}
 function closeSheet(){$('#scrim').hidden=true;$('#scrim').innerHTML=''}
-let toastT;function toast(m){document.querySelector('.toast')?.remove();const e=document.createElement('div');e.className='toast';e.textContent=m;$('#app').appendChild(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),1800)}
+let toastT;function toast(m){document.querySelector('.toast')?.remove();const e=document.createElement('div');e.className='toast';e.textContent=m;$('#app').appendChild(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),3600)}
 
 function commentsHTML(it){
  return (it.comments.length?it.comments.map(c=>`<div class="cm">${av(c.u,34)}<div><small>@${esc(P[c.u].h)}</small><p>${esc(c.t)}</p></div></div>`).join(''):'<div class="empty" style="padding:24px">Be the first to comment.</div>');
@@ -10732,11 +10746,20 @@ async function pull(){
   if(!c.error&&c.data){const w={};c.data.forEach(r=>{if(r.data&&r.data.badge)w[r.id]=r.data.badge});const s=JSON.stringify(w);if(s!==JSON.stringify(worn)){worn=w;try{if(typeof renderHome==='function'&&document.querySelector('#homeBody'))renderHome()}catch(e){}}}
  }catch(e){}
 }
+const COSP={
+ b_star:'<path d="M12 2.5l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.3 5.9 20.7l1.5-6.7L2.3 9.4l6.8-.7z"/>',
+ b_flame:'<path d="M12.5 2c.4 3-1.2 4.6-2.6 6.3C8.5 10 7 11.7 7 14.5 7 18 9.2 21 12.2 21c3.2 0 5.3-2.6 5.3-5.8 0-2.3-1-3.9-2.2-5.4-.4 1.2-1.1 2-2 2.3.5-3.3-.1-6.7-.8-10.1z"/>',
+ b_crown:'<path d="M3 8l4.5 4 4.5-7 4.5 7L21 8l-2 11H5z"/><rect x="5" y="20" width="14" height="1.8" rx=".9"/>',
+ b_gem:'<path d="M6.5 3h11l4 5.5L12 21 2.5 8.5z"/>',
+ b_og:'<path d="M7 3h10v4.5a5 5 0 0 1-3.7 4.8V15h2.7v2H8v-2h2.7v-2.7A5 5 0 0 1 7 7.5z"/><path d="M7 5H3.5v1.2A3.3 3.3 0 0 0 7 9.5V8a1.8 1.8 0 0 1-2-1.8V6.5H7zM17 5h3.5v1.2A3.3 3.3 0 0 1 17 9.5V8a1.8 1.8 0 0 0 2-1.8V6.5h-2z"/><rect x="7" y="18.5" width="10" height="2.5" rx="1"/>'
+};
+const COSI=c=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(COSP[c]||COSP.b_star)+'</svg>';
+window.__COSI=COSI;
 const item=c=>items.find(x=>x.code===c);
 if(typeof postHTML==='function'){
  const _ph=postHTML;
  postHTML=function(p){const h=_ph.apply(this,arguments);if(!p)return h;const it=item(worn[uidOf(p)]);
-  return it?h.replace(/(<article[^>]*>)/,'$1<div class="cosbadge" style="--cb:'+esc(it.color)+'">'+esc(it.label)+'</div>'):h};
+  return it?h.replace(/(<article[^>]*>)/,'$1<div class="cosbadge cic only" role="img" aria-label="'+esc(it.label)+' badge" title="'+esc(it.label)+'" style="--cb:'+esc(it.color)+'">'+COSI(it.code)+'</div>'):h};
 }
 async function open(){
  if(!SB().isIn()){SB().signIn();return}
@@ -10754,7 +10777,7 @@ function draw(coins,test){
  '<p class="ernp">Badges show next to your name on your posts, for everyone to see.</p><div class="ernsec">Badges</div><div class="erncard">'+
  (items.length?items.map(i=>{const own=mine.has(i.code),on=wearing===i.code;
   const btn=own?(on?'<button class="ernchip" data-st="wear" data-sv="">Take off</button>':'<button class="ernchip" data-st="wear" data-sv="'+esc(i.code)+'">Wear</button>'):'<button class="ernchip" data-st="buy" data-sv="'+esc(i.code)+'">'+i.coins+' coins</button>';
-  return '<div class="ernrow"><span class="ernt"><span class="cosbadge cbi" style="--cb:'+esc(i.color)+'">'+esc(i.label)+'</span><small>'+(own?(on?'Worn now':'Owned'):'Not owned')+'</small></span>'+btn+'</div>'}).join(''):'<div class="ernrow"><span class="ernt">Nothing in the store yet</span></div>')+'</div>');
+  return '<div class="ernrow"><span class="ernt"><span class="cosbadge cbi cic" style="--cb:'+esc(i.color)+'">'+COSI(i.code)+'<b>'+esc(i.label)+'</b></span><small>'+(own?(on?'Worn now':'Owned'):'Not owned')+'</small></span>'+btn+'</div>'}).join(''):'<div class="ernrow"><span class="ernt">Nothing in the store yet</span></div>')+'</div>');
 }
 document.addEventListener('click',async e=>{
  const b=e.target.closest&&e.target.closest('[data-st]');if(!b)return;e.stopPropagation();
