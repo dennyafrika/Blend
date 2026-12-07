@@ -7953,9 +7953,10 @@ function richText(a,t){
 }
 function likeCount(a,cid){return a.st.clikes.filter(x=>x.c===cid).length}
 function iLiked(a,cid){return a.st.clikes.some(x=>x.c===cid&&x.u===a.uid())}
+function cmedia(c){const m=c&&c.media&&c.media[0];if(!m||!m.u)return '';return m.k==='video'?`<video class="cxmv" src="${esc(m.u)}#t=0.1" controls playsinline preload="metadata"></video>`:`<img class="cxmv" src="${esc(m.u)}" alt="Photo in a comment" loading="lazy">`}
 function oneComment(a,c,isReply){
  const L=iLiked(a,c.id),n=likeCount(a,c.id),mine=c.uid===a.uid();
- return `<div class="cxc ${isReply?'rep':''}" data-cid="${c.id}">${avFor(a,c.uid)}<div class="cxb"><div class="cxbub"><b data-xp="person" data-u="${a.pe(c.uid)}" role="button" tabindex="0">${esc(a.nameOf(c.uid))}</b><p>${richText(a,c.text)}</p></div>
+ return `<div class="cxc ${isReply?'rep':''}" data-cid="${c.id}">${avFor(a,c.uid)}<div class="cxb"><div class="cxbub"><b data-xp="person" data-u="${a.pe(c.uid)}" role="button" tabindex="0">${esc(a.nameOf(c.uid))}</b>${c.text?`<p>${richText(a,c.text)}</p>`:''}${cmedia(c)}</div>
  <div class="cxa"><span>${a.rel(c.ts)}</span><button data-cx="clike" data-cid="${c.id}" aria-pressed="${L}">${L?'Liked':'Like'}${n?' · '+n:''}</button><button data-cx="reply" data-cid="${c.id}" data-h="${esc(a.hOf(c.uid))}">Reply</button>${mine?`<button data-cx="cdel" data-cid="${c.id}">Delete</button>`:`<button data-cx="crep" data-cid="${c.id}">Report</button>`}</div></div></div>`;
 }
 function listHTML(a,it){
@@ -7992,7 +7993,7 @@ function open(id,full){
  const body=full?`${who}${it.text||it.cap?`<div class="cxtxt">${tagify(it.text||it.cap)}</div>`:''}${mediaHTML(it)}`:'';
  openSheet(`<div class="cxs"><div class="cxscroll" id="cxscroll">${body}<div id="cxhead">${head(it)}</div><h3 class="cxtitle">Comments</h3><div id="cxl">${listHTML(a,it)}</div></div>
  <div class="cxdock"><div class="cxreply" id="cxreply" hidden></div><div class="cxsug" id="cxsug" hidden></div>
- <form class="cxf" data-cx="form">${av('me',34)}<input id="cxin" placeholder="Write a comment. Use @ to tag someone" autocomplete="off" autocapitalize="sentences" aria-label="Write a comment"><button class="send" aria-label="Post comment">${I('send',18)}</button></form></div></div>`);
+ <div class="cxpv" id="cxpv" hidden></div><form class="cxf" data-cx="form">${av('me',34)}<button type="button" class="cxatt" data-cx="attach" aria-label="Add a photo or video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.6"/><path d="M3.5 17l5-4.5 4 3.5 3-2.5 5 4"/></svg></button><input type="file" id="cxfile" accept="image/*,video/*" hidden><input id="cxin" placeholder="Write a comment. Use @ to tag someone" autocomplete="off" autocapitalize="sentences" aria-label="Write a comment"><button class="send" aria-label="Post comment">${I('send',18)}</button></form></div></div>`);
  const sh=q('#scrim .sheet');if(sh)sh.classList.add('cxsheet');
 }
 window.openComments=function(id){open(id,false)};
@@ -8032,10 +8033,16 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('submit',async e=>{
  const f=e.target.closest('[data-cx=form]');if(!f)return;e.preventDefault();e.stopPropagation();
- const a=A(),i=q('#cxin'),v=i.value.trim();if(!a||!v||!cur)return;
+ const a=A(),i=q('#cxin'),v=i.value.trim(),M=window.__CXM||{};if(!a||(!v&&!M.file)||!cur)return;
  const it=find(cur.id),pid=pidOf(it),hm=handleMap(a);
  const men=[...new Set((v.match(/@([a-z0-9_.]{3,20})/gi)||[]).map(x=>hm[x.slice(1).toLowerCase()]).filter(Boolean))];
  const doc={pid,uid:a.uid(),text:v.slice(0,1000),ts:a.now(),parent:replyTo?replyTo.cid:null,men};
+ let media=null;
+ if(M.file){if(!window.__SB||!__SB.upload){toast('Photos and videos are not available here.');return}
+  const sb=f.querySelector('.send');if(sb)sb.disabled=true;toast('Uploading…');
+  try{media=[{k:M.k,u:await __SB.upload(M.file,'cmt')}]}catch(err){if(sb)sb.disabled=false;toast('Could not upload: '+((err&&(err.message||err.error))||'unknown error').toString().slice(0,80));return}
+  if(sb)sb.disabled=false;window.__CXM={};const pv=q('#cxpv');if(pv){pv.hidden=true;pv.innerHTML=''}}
+ if(media)doc.media=media;
  i.value='';const rt=replyTo;replyTo=null;q('#cxreply').hidden=true;q('#cxsug').hidden=true;
  const ref=a.col('comments').doc();doc.id=ref.id;a.st.comments.push(doc);paint();setTimeout(()=>{const l=q('#cxscroll');l&&(l.scrollTop=l.scrollHeight)},30);
  const ok=await a.guard(async()=>{const d={...doc};delete d.id;await ref.set(d);return true});
@@ -11361,9 +11368,9 @@ window.__NBK={back:appBack,sync};
 </script>
 <style id="cxglasscss">
 /* comments: black see-through panel; the post stays visible above it */
-html body #scrim .sheet.cxsheet{background:rgba(8,8,12,.80)!important;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border-top:1px solid rgba(255,255,255,.14);color:#fff!important}
+html body #scrim .sheet.cxsheet{background:rgba(8,8,12,.52)!important;-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border-top:1px solid rgba(255,255,255,.14);color:#fff!important}
 html body #scrim .sheet.cxsheet .grab{background:rgba(255,255,255,.35)!important}
-html body #scrim .sheet.cxsheet .cxdock{background:rgba(8,8,12,.92)!important;border-top:1px solid rgba(255,255,255,.14)!important}
+html body #scrim .sheet.cxsheet .cxdock{background:rgba(8,8,12,.45)!important;border-top:1px solid rgba(255,255,255,.14)!important}
 html body #scrim .sheet.cxsheet .cxh{border-bottom:1px solid rgba(255,255,255,.14)!important}
 html body #scrim .sheet.cxsheet .cxh button{background:rgba(255,255,255,.12)!important;color:#fff!important}
 html body #scrim .sheet.cxsheet .cxh button[aria-pressed=true]{color:#ff7aa8!important}
@@ -11376,6 +11383,12 @@ html body #scrim .sheet.cxsheet .cxbub a,html body #scrim .sheet.cxsheet .cxbub 
 html body #scrim .sheet.cxsheet .cxf input{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}
 html body #scrim .sheet.cxsheet .cxf input::placeholder{color:rgba(255,255,255,.62)}
 html body #scrim .sheet.cxsheet .cxreply,html body #scrim .sheet.cxsheet .cxsug{color:#fff!important;background:rgba(255,255,255,.1)!important}
+html body #scrim .sheet.cxsheet .cxatt{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+html body #scrim .sheet.cxsheet .cxpv{display:flex;align-items:center;gap:10px;padding:6px 14px 8px}
+html body #scrim .sheet.cxsheet .cxpv[hidden]{display:none}
+html body #scrim .sheet.cxsheet .cxpv img,html body #scrim .sheet.cxsheet .cxpv video{width:60px;height:60px;object-fit:cover;border-radius:12px;background:#000}
+html body #scrim .sheet.cxsheet .cxpv button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:99px;height:34px;padding:0 14px;font-weight:700}
+html body #scrim .sheet.cxsheet .cxmv{display:block;margin-top:8px;max-width:100%;max-height:220px;border-radius:14px;background:#000}
 /* half-height mode: feed stays visible and scrollable above */
 html body #scrim.cxp{background:transparent!important;pointer-events:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #scrim.cxp .sheet.cxsheet{pointer-events:auto;height:var(--cxh,56%)!important;max-height:var(--cxh,56%)!important}
@@ -11387,30 +11400,47 @@ const $=s=>document.querySelector(s);
 let pid=null;
 function fit(){
  const sh=$('#scrim .sheet.cxsheet');if(!sh||!$('#scrim').classList.contains('cxp'))return;
- const top=sh.getBoundingClientRect().top;
  const el=pid?document.querySelector('.post[data-pid="'+pid+'"],article[data-pid="'+pid+'"]'):null;if(!el)return;
  const sc=el.closest('.scroll')||$('#homeScroll');if(!sc)return;
- const r=el.getBoundingClientRect(),limit=top-8,min=64;
- if(r.bottom>limit){
-  if(r.height>limit-min){sc.scrollBy({top:r.top-min,behavior:'smooth'})}
-  else sc.scrollBy({top:r.bottom-limit,behavior:'smooth'})}
+ const r=el.getBoundingClientRect(),min=64;
+ if(Math.abs(r.top-min)>6)sc.scrollBy({top:r.top-min,behavior:'smooth'});
 }
 function apply(id){
  const sc=$('#scrim'),sh=$('#scrim .sheet.cxsheet');if(!sc||!sh)return;
  pid=id;
- const h=Math.round((window.visualViewport?visualViewport.height:innerHeight)*0.52);
+ const vh=window.visualViewport?visualViewport.height:innerHeight;
+ const el=document.querySelector('.post[data-pid="'+id+'"],article[data-pid="'+id+'"]');
+ let h=vh*0.45;
+ if(el){const hp=el.getBoundingClientRect().height;h=Math.max(vh*0.38,Math.min(vh*0.62,vh-(64+hp+10)))}
+ h=Math.round(h);
  document.documentElement.style.setProperty('--cxh',h+'px');
  const app=$('#app');app&&app.style.setProperty('--cxhpx',h+'px');
  sc.classList.add('cxp');app&&app.classList.add('cxpad');
  setTimeout(fit,60);setTimeout(fit,380);
 }
-function clear(){const sc=$('#scrim');if(sc&&sc.classList.contains('cxp'))sc.classList.remove('cxp');const a=$('#app');if(a&&a.classList.contains('cxpad'))a.classList.remove('cxpad');pid=null}
+function clear(){const sc=$('#scrim');if(sc&&sc.classList.contains('cxp'))sc.classList.remove('cxp');const a=$('#app');if(a&&a.classList.contains('cxpad'))a.classList.remove('cxpad');pid=null;window.__CXM={}}
 const sc0=$('#scrim');
 if(sc0)new MutationObserver(()=>{if(sc0.hidden||!sc0.querySelector('.sheet.cxsheet'))clear()}).observe(sc0,{attributes:true,childList:true});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{setTimeout(fit,80)});
 document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='cxin')setTimeout(fit,350)});
 const oc=window.openComments;
 if(typeof oc==='function'){window.openComments=function(id){const r=oc.apply(this,arguments);try{apply(id)}catch(e){}return r}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-cx=attach],[data-cx=unattach]');if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(b.dataset.cx==='attach'){const f=$('#cxfile');if(f)f.click();return}
+ window.__CXM={};const pv=$('#cxpv');if(pv){pv.hidden=true;pv.innerHTML=''}const f=$('#cxfile');if(f)f.value='';
+},true);
+document.addEventListener('change',e=>{
+ if(!e.target||e.target.id!=='cxfile')return;
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const k=/^video\//.test(f.type)?'video':/^image\//.test(f.type)?'image':'';
+ if(!k){toast('Pick a photo or a video');e.target.value='';return}
+ if(f.size>(k==='video'?40:12)*1048576){toast(k==='video'?'That video is too big. Keep it under 40 MB.':'That photo is too big. Keep it under 12 MB.');e.target.value='';return}
+ window.__CXM={file:f,k};
+ const u=URL.createObjectURL(f),pv=$('#cxpv');
+ if(pv){pv.innerHTML=(k==='video'?'<video src="'+u+'#t=0.1" muted playsinline></video>':'<img src="'+u+'" alt="">')+'<span style="flex:1;font-size:13px;color:rgba(255,255,255,.8)">'+(k==='video'?'Video':'Photo')+' ready to send</span><button type="button" data-cx="unattach">Remove</button>';pv.hidden=false}
+});
 window.__CXP={apply,fit,clear};
 })();
 </script>
