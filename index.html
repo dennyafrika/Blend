@@ -245,8 +245,11 @@ html body:not(#fz) .icons>button:not(#y):active svg[data-fx],html body:not(#fz) 
 html body svg[data-fx] path[style*="#8d8e9a"],html body svg[data-fx] ellipse,html body svg[data-fx] [style*="stroke:#fff"]{display:none!important}
 
 /* b167: outline icons; active dot is a ring */
-html body:not(#fz) nav#nav:not(#x) button[aria-current="page"]:not(#y)::after,html[data-theme="dark"] body:not(#fz) nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{background:transparent!important;border:1.8px solid var(--fxa1)!important;box-sizing:border-box!important;width:8px!important;height:8px!important;margin-left:-4px!important;bottom:-1px!important}
+html body:not(#fz) nav#nav:not(#x) button[aria-current="page"]:not(#y)::after,html[data-theme="dark"] body:not(#fz) nav#nav:not(#x) button[aria-current="page"]:not(#y)::after{background:transparent!important;border:1.8px solid var(--fxa1)!important;box-sizing:border-box!important;width:8px!important;height:8px!important;margin-left:-4px!important;bottom:3px!important}
 html body:not(#fz) nav#nav:not(#x) button:not(#y) svg[data-fx],html body:not(#fz) nav#nav:not(#x) button[aria-current="page"]:not(#y) svg[data-fx]{transform:translateY(-4px)!important}
+
+/* b169: smaller bottom icons, outline-style new-post plus */
+html body:not(#fz) nav#nav svg[data-fx]{width:26px!important;height:26px!important}
 </style></head><body><div id="splash" aria-hidden="true"><div class="spstars"></div><div class="springs"><i></i><i></i><i></i></div><div class="spbits"><i style="--a:0.0deg;--d:120px;--s:5px"></i><i style="--a:22.5deg;--d:160px;--s:7px"></i><i style="--a:45.0deg;--d:200px;--s:4px"></i><i style="--a:67.5deg;--d:140px;--s:6px"></i><i style="--a:90.0deg;--d:120px;--s:5px"></i><i style="--a:112.5deg;--d:160px;--s:7px"></i><i style="--a:135.0deg;--d:200px;--s:4px"></i><i style="--a:157.5deg;--d:140px;--s:6px"></i><i style="--a:180.0deg;--d:120px;--s:5px"></i><i style="--a:202.5deg;--d:160px;--s:7px"></i><i style="--a:225.0deg;--d:200px;--s:4px"></i><i style="--a:247.5deg;--d:140px;--s:6px"></i><i style="--a:270.0deg;--d:120px;--s:5px"></i><i style="--a:292.5deg;--d:160px;--s:7px"></i><i style="--a:315.0deg;--d:200px;--s:4px"></i><i style="--a:337.5deg;--d:140px;--s:6px"></i></div><div class="splogo">Blend<i>.</i></div></div><script>window.__SPT=Date.now()</script><title>Blend Mono</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -11001,7 +11004,7 @@ function stamps(){document.querySelectorAll('.post .stamp:not([data-fx])').forEa
  e.setAttribute('data-fx','1');e.setAttribute('aria-label',t);e.setAttribute('title',t);e.setAttribute('role','img');
  e.innerHTML=SI[k]})}
 
-var PLUS='<svg '+A+'><path d="M4.6 12h14.8M12 4.6v14.8" style="fill:none!important;stroke:url(#fxA)!important;stroke-width:5.4!important;stroke-linecap:round!important;stroke-linejoin:round!important"/></svg>';
+var PLUS='<svg '+A+'><path d="M4.8 12h14.4M12 4.8v14.4" style="fill:none!important;stroke:var(--fxa1)!important;stroke-width:2.1!important;stroke-linecap:round!important;stroke-linejoin:round!important"/></svg>';
 function fab(){var f=document.getElementById('mkfab');if(!f)return;var s=f.querySelector('svg');if(s&&!s.getAttribute('data-fx')){var t=document.createElement('div');t.innerHTML=PLUS;s.replaceWith(t.firstChild)}}
 function swap(host,key){if(!host)return;var s=host.querySelector('svg');if(!s||s.getAttribute('data-fx'))return;
  var t=document.createElement('div');t.innerHTML=SV[key];s.replaceWith(t.firstChild)}
