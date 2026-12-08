@@ -11422,6 +11422,7 @@ let actEl=null,actSc=null,onScroll=null;
 const SEL=id=>'.post[data-pid="'+id+'"],article[data-pid="'+id+'"]';
 function limits(){const sh=$('#scrim .sheet.cxsheet');return {min:64,limit:(sh?sh.getBoundingClientRect().top:innerHeight*.55)-8}}
 function clampNow(){
+ return;/* build 182: scrolling the post now dismisses comments instead of being locked */
  if(!actEl||!actSc)return;
  const {min,limit}=limits(),r=actEl.getBoundingClientRect();
  let d=0;
@@ -11615,4 +11616,19 @@ html body #scrim .sheet.cxsheet .grab{width:48px;height:5px;border-radius:99px;m
 html body #scrim .sheet.cxsheet .grab::after{content:"";position:absolute;left:-30px;right:-30px;top:-12px;bottom:-14px}
 html body #scrim .sheet.cxsheet.cxfull{background:linear-gradient(to bottom,rgba(8,8,12,.86),rgba(8,8,12,.97))!important}
 </style>
+
+<script id="cxdismissjs">
+(function(){
+ let y0=null,x0=null,t0=0;
+ const open=()=>{const sc=document.getElementById('scrim');return sc&&!sc.hidden&&sc.classList.contains('cxp')&&sc.querySelector('.sheet.cxsheet')};
+ const shut=()=>{try{closeSheet()}catch(e){const sc=document.getElementById('scrim');if(sc){sc.hidden=true;sc.innerHTML=''}}};
+ document.addEventListener('touchstart',e=>{if(!open()||e.target.closest('#scrim')||e.touches.length>1){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;t0=Date.now()},{passive:true});
+ document.addEventListener('touchmove',e=>{
+  if(y0===null||!open())return;
+  const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;
+  if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){y0=null;shut()}
+ },{passive:true});
+ document.addEventListener('wheel',e=>{if(open()&&!e.target.closest('#scrim')&&Math.abs(e.deltaY)>6)shut()},{passive:true});
+})();
+</script>
 </body></html>
