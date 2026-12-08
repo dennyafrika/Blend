@@ -7955,19 +7955,23 @@ function richText(a,t){
  const hm=handleMap(a);
  return esc(t).replace(/@([a-z0-9_.]{3,20})/gi,(m,h)=>{const u=hm[h.toLowerCase()];return u?`<a class="cxm" data-xp="person" data-u="${a.pe(u)}">@${h}</a>`:m}).replace(/#(\w+)/g,'<span class="tag">#$1</span>')
 }
-function likeCount(a,cid){return a.st.clikes.filter(x=>x.c===cid).length}
-function iLiked(a,cid){return a.st.clikes.some(x=>x.c===cid&&x.u===a.uid())}
+function likeCount(a,cid){return a.st.clikes.filter(x=>x.c===cid&&!x.d).length}
+function iLiked(a,cid){return a.st.clikes.some(x=>x.c===cid&&x.u===a.uid()&&!x.d)}
+function iDis(a,cid){return a.st.clikes.some(x=>x.c===cid&&x.u===a.uid()&&x.d)}
+const TH_UP='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1.2 2.3 2.8L13 9h5.4a2 2 0 0 1 2 2.4l-1.3 6.6a2.4 2.4 0 0 1-2.4 2H7"/></svg>';
+const TH_DN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13V4H4v9zM7 13l4 8c1.7 0 2.6-1.2 2.3-2.8L13 15h5.4a2 2 0 0 0 2-2.4L19.1 6a2.4 2.4 0 0 0-2.4-2H7"/></svg>';
 function cmedia(c){const m=c&&c.media&&c.media[0];if(!m||!m.u)return '';return m.k==='video'?`<video class="cxmv" src="${esc(m.u)}#t=0.1" controls playsinline preload="metadata"></video>`:`<img class="cxmv" src="${esc(m.u)}" alt="Photo in a comment" loading="lazy">`}
 function oneComment(a,c,isReply){
- const L=iLiked(a,c.id),n=likeCount(a,c.id),mine=c.uid===a.uid();
+ const L=iLiked(a,c.id),D=iDis(a,c.id),n=likeCount(a,c.id),mine=c.uid===a.uid();
  return `<div class="cxc ${isReply?'rep':''}" data-cid="${c.id}">${avFor(a,c.uid)}<div class="cxb"><div class="cxbub"><b data-xp="person" data-u="${a.pe(c.uid)}" role="button" tabindex="0">${esc(a.nameOf(c.uid))}</b>${c.text?`<p>${richText(a,c.text)}</p>`:''}${cmedia(c)}</div>
- <div class="cxa"><span>${a.rel(c.ts)}</span><button data-cx="clike" data-cid="${c.id}" aria-pressed="${L}">${L?'Liked':'Like'}${n?' · '+n:''}</button><button data-cx="reply" data-cid="${c.id}" data-h="${esc(a.hOf(c.uid))}">Reply</button>${mine?`<button data-cx="cdel" data-cid="${c.id}">Delete</button>`:`<button data-cx="crep" data-cid="${c.id}">Report</button>`}</div></div></div>`;
+ <div class="cxa"><span>${a.rel(c.ts)}</span><button data-cx="reply" data-cid="${c.id}" data-h="${esc(a.hOf(c.uid))}">Reply</button>${mine?`<button data-cx="cdel" data-cid="${c.id}">Delete</button>`:`<button data-cx="crep" data-cid="${c.id}">Report</button>`}<span class="cxthw"><button class="cxth" data-cx="clike" data-cid="${c.id}" aria-pressed="${L}" aria-label="Like">${TH_UP}${n?'<em>'+n+'</em>':''}</button><button class="cxth" data-cx="cdis" data-cid="${c.id}" aria-pressed="${D}" aria-label="Dislike">${TH_DN}</button></span></div></div></div>`;
 }
 function listHTML(a,it){
  const pid=pidOf(it),all=a.st.comments.filter(c=>c.pid===pid&&!a.st.blocks.has(c.uid)&&!a.st.ban.has(c.uid)).sort((x,y)=>x.ts-y.ts);
  const top=all.filter(c=>!c.parent||!all.some(x=>x.id===c.parent)),by={};all.forEach(c=>{if(c.parent)(by[c.parent]=by[c.parent]||[]).push(c)});
  const demo=(!it.remote&&it.comments&&it.comments.length&&!/^r_/.test(it.id))?it.comments.filter(c=>P[c.u]).map(c=>`<div class="cxc">${av(c.u,34)}<div class="cxb"><div class="cxbub"><b data-xp="person" data-u="${c.u}" role="button" tabindex="0">${esc(P[c.u].n)}</b><p>${esc(c.t)}</p></div></div></div>`).join(''):'';
- const real=top.map(c=>oneComment(a,c,false)+(by[c.id]||[]).map(r=>oneComment(a,r,true)).join('')).join('');
+ const V=window.__CXV=window.__CXV||new Set();
+ const real=top.map(c=>{const rs=by[c.id]||[];const open=V.has(c.id);return oneComment(a,c,false)+(rs.length?(open?rs.map(r=>oneComment(a,r,true)).join('')+`<button class="cxvr" data-cx="vr" data-cid="${c.id}">Hide repl${rs.length===1?'y':'ies'}</button>`:`<button class="cxvr" data-cx="vr" data-cid="${c.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg> View ${rs.length} repl${rs.length===1?'y':'ies'}</button>`):'')}).join('');
  return (demo+real)||'<div class="empty" style="padding:24px">Be the first to comment.</div>';
 }
 function head(it){
@@ -7997,7 +8001,7 @@ function open(id,full){
  const body=full?`${who}${it.text||it.cap?`<div class="cxtxt">${tagify(it.text||it.cap)}</div>`:''}${mediaHTML(it)}`:'';
  openSheet(`<div class="cxs"><div class="cxscroll" id="cxscroll">${body}<div id="cxhead">${head(it)}</div><h3 class="cxtitle">Comments</h3><div id="cxl">${listHTML(a,it)}</div></div>
  <div class="cxdock"><div class="cxreply" id="cxreply" hidden></div><div class="cxsug" id="cxsug" hidden></div>
- <div class="cxpv" id="cxpv" hidden></div><form class="cxf" data-cx="form">${av('me',34)}<button type="button" class="cxatt" data-cx="attach" aria-label="Add a photo or video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.6"/><path d="M3.5 17l5-4.5 4 3.5 3-2.5 5 4"/></svg></button><input type="file" id="cxfile" accept="image/*,video/*" hidden><input id="cxin" placeholder="Write a comment. Use @ to tag someone" autocomplete="off" autocapitalize="sentences" aria-label="Write a comment"><button class="send" aria-label="Post comment">${I('send',18)}</button></form></div></div>`);
+ <div class="cxemo" id="cxemo">${['❤️','🙌','🔥','👏','😢','😍','😮','😂'].map(e=>`<button type="button" data-cx="emo" data-e="${e}" aria-label="Add ${e}">${e}</button>`).join('')}</div><div class="cxpv" id="cxpv" hidden></div><form class="cxf" data-cx="form">${av('me',34)}<div class="cxpill"><input id="cxin" data-noem="1" placeholder="Comment as ${esc(a.nameOf(a.uid())||'you')}" autocomplete="off" autocapitalize="sentences" aria-label="Write a comment"><button type="button" class="cxatt" data-cx="camera" aria-label="Take a photo or video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 6.4l1.3-2.3h5l1.3 2.3"/><rect x="2.8" y="6.4" width="18.4" height="13.4" rx="3.4"/><circle cx="12" cy="13.2" r="3.9"/></svg></button><button type="button" class="cxatt" data-cx="attach" aria-label="Add a photo or video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg></button></div><input type="file" id="cxfile" accept="image/*,video/*" hidden><input type="file" id="cxcam" accept="image/*,video/*" capture hidden><button class="send" aria-label="Post comment">${I('send',18)}</button></form></div></div>`);
  const sh=q('#scrim .sheet');if(sh)sh.classList.add('cxsheet');
 }
 window.openComments=function(id){open(id,false)};
@@ -8014,9 +8018,14 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-cx]');if(!b)return;const a=A();if(!a)return;
  const k=b.dataset.cx,cid=b.dataset.cid;
  if(k==='focus'){const i=q('#cxin');i&&i.focus();return}
- if(k==='clike'){const key=cid+'_'+a.uid(),had=iLiked(a,cid),c=a.st.comments.find(x=>x.id===cid);
+ if(k==='vr'){const V=window.__CXV=window.__CXV||new Set();V.has(cid)?V.delete(cid):V.add(cid);paint();return}
+  if(k==='emo'){const i=q('#cxin');if(!i)return;const p=(i.selectionStart==null?i.value.length:i.selectionStart),e2=(i.selectionEnd==null?p:i.selectionEnd);i.value=i.value.slice(0,p)+b.dataset.e+i.value.slice(e2);const np=p+b.dataset.e.length;i.focus();try{i.setSelectionRange(np,np)}catch(_){}return}
+  if(k==='cdis'){const key=cid+'_'+a.uid(),had=iDis(a,cid);
+   if(had){a.st.clikes=a.st.clikes.filter(x=>!(x.c===cid&&x.u===a.uid()));paint();await a.guard(()=>a.col('clikes').doc(key).delete())}
+   else{a.st.clikes=a.st.clikes.filter(x=>!(x.c===cid&&x.u===a.uid()));a.st.clikes.push({c:cid,u:a.uid(),ts:a.now(),d:1});paint();await a.guard(()=>a.col('clikes').doc(key).set({c:cid,u:a.uid(),ts:a.now(),d:1}))}return}
+  if(k==='clike'){const key=cid+'_'+a.uid(),had=iLiked(a,cid),c=a.st.comments.find(x=>x.id===cid);
   if(had){a.st.clikes=a.st.clikes.filter(x=>!(x.c===cid&&x.u===a.uid()));paint();await a.guard(()=>a.col('clikes').doc(key).delete())}
-  else{a.st.clikes.push({c:cid,u:a.uid(),ts:a.now()});paint();await a.guard(()=>a.col('clikes').doc(key).set({c:cid,u:a.uid(),ts:a.now()}));if(c&&c.uid!==a.uid())a.notify(c.uid,'like',c.pid)}return}
+  else{a.st.clikes=a.st.clikes.filter(x=>!(x.c===cid&&x.u===a.uid()));a.st.clikes.push({c:cid,u:a.uid(),ts:a.now()});paint();await a.guard(()=>a.col('clikes').doc(key).set({c:cid,u:a.uid(),ts:a.now()}));if(c&&c.uid!==a.uid())a.notify(c.uid,'like',c.pid)}return}
  if(k==='reply'){replyTo={cid,h:b.dataset.h};const r=q('#cxreply');r.hidden=false;r.innerHTML=`Replying to <b>@${esc(b.dataset.h)}</b> <button data-cx="noreply" aria-label="Cancel reply">${I('close',14)}</button>`;const i=q('#cxin');i.value='@'+b.dataset.h+' ';i.focus();return}
  if(k==='noreply'){replyTo=null;q('#cxreply').hidden=true;return}
  if(k==='cdel'){await a.guard(()=>a.col('comments').doc(cid).delete());a.st.comments=a.st.comments.filter(x=>x.id!==cid);paint();a.toast('Comment deleted');return}
@@ -8047,7 +8056,7 @@ document.addEventListener('submit',async e=>{
   try{media=[{k:M.k,u:await __SB.upload(M.file,'cmt')}]}catch(err){if(sb)sb.disabled=false;toast('Could not upload: '+((err&&(err.message||err.error))||'unknown error').toString().slice(0,80));return}
   if(sb)sb.disabled=false;window.__CXM={};const pv=q('#cxpv');if(pv){pv.hidden=true;pv.innerHTML=''}}
  if(media)doc.media=media;
- i.value='';const rt=replyTo;replyTo=null;q('#cxreply').hidden=true;q('#cxsug').hidden=true;
+ i.value='';const rt=replyTo;if(rt){const V=window.__CXV=window.__CXV||new Set();V.add(rt.cid);const pc0=a.st.comments.find(x=>x.id===rt.cid);if(pc0&&pc0.parent)V.add(pc0.parent)}replyTo=null;q('#cxreply').hidden=true;q('#cxsug').hidden=true;
  const ref=a.col('comments').doc();doc.id=ref.id;a.st.comments.push(doc);paint();setTimeout(()=>{const l=q('#cxscroll');l&&(l.scrollTop=l.scrollHeight)},30);
  const ok=await a.guard(async()=>{const d={...doc};delete d.id;await ref.set(d);return true});
  if(!ok){a.st.comments=a.st.comments.filter(x=>x.id!==doc.id);paint();return}
@@ -9960,6 +9969,7 @@ function bind(ov,it){
 document.addEventListener('click',e=>{
  if(e.target.closest('.cxadj')){const sv=document.querySelector('#cxst video');if(sv){sv.__user=true;sv.pause()}}
  const b=e.target.closest('[data-cx]');if(!b)return;
+ if(b.closest('.cxs'))return;/* comment buttons belong to the comments code */
  e.preventDefault();e.stopPropagation();
  const it=PT.items[PT.cur];if(!it)return;const k=b.dataset.cx;
  if(k==='font'){PT.ts.f=b.dataset.k;try{A.draw()}catch(_){}refresh()}
@@ -11435,13 +11445,14 @@ document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='cxin')setTim
 const oc=window.openComments;
 if(typeof oc==='function'){window.openComments=function(id){const r=oc.apply(this,arguments);try{apply(id)}catch(e){}return r}}
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-cx=attach],[data-cx=unattach]');if(!b)return;
+ const b=e.target.closest('[data-cx=attach],[data-cx=unattach],[data-cx=camera]');if(!b)return;
  e.preventDefault();e.stopImmediatePropagation();
  if(b.dataset.cx==='attach'){const f=$('#cxfile');if(f)f.click();return}
+ if(b.dataset.cx==='camera'){const f=$('#cxcam');if(f)f.click();return}
  window.__CXM={};const pv=$('#cxpv');if(pv){pv.hidden=true;pv.innerHTML=''}const f=$('#cxfile');if(f)f.value='';
 },true);
 document.addEventListener('change',e=>{
- if(!e.target||e.target.id!=='cxfile')return;
+ if(!e.target||(e.target.id!=='cxfile'&&e.target.id!=='cxcam'))return;
  const f=e.target.files&&e.target.files[0];if(!f)return;
  const k=/^video\//.test(f.type)?'video':/^image\//.test(f.type)?'image':'';
  if(!k){toast('Pick a photo or a video');e.target.value='';return}
@@ -11490,4 +11501,21 @@ document.addEventListener('input',e=>{
  const m=document.getElementById('bkmn');if(m)m.hidden=n>0||!q;
 });
 </script>
+
+<style id="cxextracss">
+html body #scrim .sheet.cxsheet .cxemo{display:flex;justify-content:space-between;padding:6px 12px 2px}
+html body #scrim .sheet.cxsheet .cxemo button{background:none;border:0;font-size:25px;line-height:1;padding:4px;color:#fff}
+html body #scrim .sheet.cxsheet .cxpill{flex:1;min-width:0;display:flex;align-items:center;gap:2px;height:44px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:0 6px 0 14px}
+html body #scrim .sheet.cxsheet .cxpill input:focus{outline:0!important;box-shadow:none!important}
+html body #scrim .sheet.cxsheet .cxpill input{flex:1;min-width:0;height:100%;border:0!important;background:transparent!important;padding:0!important;margin:0}
+html body #scrim .sheet.cxsheet .cxpill .cxatt{width:36px;height:36px;background:transparent!important}
+html body #scrim .sheet.cxsheet .cxa{align-items:center}
+html body #scrim .sheet.cxsheet .cxthw{margin-left:auto;display:flex;align-items:center;gap:2px}
+html body #scrim .sheet.cxsheet .cxth{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;background:none;border:0;color:rgba(255,255,255,.78)!important}
+html body #scrim .sheet.cxsheet .cxth em{font-style:normal;font-size:12.5px}
+html body #scrim .sheet.cxsheet .cxth[aria-pressed="true"]{color:#8ab4ff!important}
+html body #scrim .sheet.cxsheet .cxth[aria-pressed="true"] svg{fill:currentColor;fill-opacity:.25}
+html body #scrim .sheet.cxsheet .cxvr{display:flex;align-items:center;gap:6px;margin:2px 0 8px 46px;padding:6px 4px;background:none;border:0;color:rgba(255,255,255,.78)!important;font-weight:700;font-size:13.5px}
+</style>
+<style id="noejb">body:has(#scrim .sheet.cxsheet) #ejb,body:has(#scrim .sheet.cxsheet) #ejp{display:none!important}</style>
 </body></html>
