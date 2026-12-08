@@ -8784,8 +8784,11 @@ window.__CL.openClips=openClips;
 document.addEventListener('click',e=>{
  const pv=e.target.closest&&e.target.closest('.pvid,.pms');if(!pv||pv.closest('.sheet,.aip,#bkp'))return;
  /* only the "Clips" button opens Clips; taps on the video itself belong to the video player (pause, 10 s, sound) */
- if(!e.target.closest('.avclp'))return;
+ if(e.target.closest('button,a,input,.avsnd,.rtrow,[data-a],[data-xp]'))return;
  const v=pv.querySelector('video'),id=v&&v.dataset.pv;if(!id||!REELS.some(r=>r.id===id))return;
+ /* leave the player's own controls alone: the centre cluster (10 s back, pause, 10 s forward) and the bottom bar */
+ {const r=v.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=Math.abs(e.clientX-cx),dy=Math.abs(e.clientY-cy);
+  if(dx<125&&dy<60)return;if(e.clientY>r.bottom-64)return;}
  e.preventDefault();e.stopPropagation();openClips(id);
 },true);
 })();
@@ -10086,6 +10089,7 @@ function setup(v){
  ctl(v);spin(v);still(v);
 }
 function ctl(v){
+ return;/* build 184: no Clips badge; tapping the video opens Clips */
  const h=v.parentElement;if(!h||h.querySelector('.avclp')||h.closest('.sheet,.aip,#bkp'))return;
  if(getComputedStyle(h).position==='static')h.style.position='relative';
  const b=document.createElement('button');b.type='button';b.className='avclp';b.setAttribute('aria-label','Open in Clips');b.textContent='⤢ Clips';
@@ -11375,6 +11379,12 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];if(!t||e.touches
 document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0];if(!t)return;const dx=t.clientX-sx,dy=t.clientY-sy;
  if(dx>70&&Math.abs(dy)<Math.abs(dx)*.5&&Date.now()-st<900){appBack();setTimeout(sync,30)}},{passive:true});
 document.addEventListener('touchcancel',()=>{ok=false},{passive:true});
+/* Clips page: a swipe to the right anywhere goes back to Home */
+let cx0=0,cy0=0,ct=0,cok=false;
+const inClips=()=>typeof S!=='undefined'&&S.tab==='videos'&&S.vmode==='clips'&&!overlay();
+document.addEventListener('touchstart',e=>{const t=e.touches[0];cok=!!t&&e.touches.length===1&&inClips();if(cok){cx0=t.clientX;cy0=t.clientY;ct=Date.now()}},{passive:true,capture:true});
+document.addEventListener('touchend',e=>{if(!cok)return;cok=false;const t=e.changedTouches[0];if(!t||!inClips())return;const dx=t.clientX-cx0,dy=t.clientY-cy0;
+ if(dx>80&&Math.abs(dy)<Math.abs(dx)*.6&&Date.now()-ct<900){try{S.fromHome=false;setTab('home')}catch(_){}setTimeout(sync,30)}},{passive:true,capture:true});
 /* the phone's own back gesture stays inside the app */
 try{history.replaceState({blend:0},'');history.pushState({blend:1},'');
  window.addEventListener('popstate',()=>{appBack();try{history.pushState({blend:1},'')}catch(e){};setTimeout(sync,30)})}catch(e){}
@@ -11450,7 +11460,7 @@ function lockReel(id){
 }
 function apply(id){
  const sc=$('#scrim'),sh=$('#scrim .sheet.cxsheet');if(!sc||!sh)return;
- pid=id;
+ pid=id;window.__cxPid=id;
  if(window.__cxTick)clearInterval(window.__cxTick);
  window.__cxTick=setInterval(()=>{const e=document.querySelector(SEL(id));if(e&&!e.classList.contains('cxactive')){document.querySelectorAll('.cxactive').forEach(x=>x.classList.remove('cxactive'));e.classList.add('cxactive');actEl=e}},400);
  const vh=window.visualViewport?visualViewport.height:innerHeight;
@@ -11465,6 +11475,7 @@ function apply(id){
  else lockReel(id);
 }
 function clear(){
+ window.__cxPid=null;
  if(window.__cxTick){clearInterval(window.__cxTick);window.__cxTick=null}
  document.querySelectorAll('.cxactive').forEach(x=>x.classList.remove('cxactive'));
  const sc=$('#scrim');if(sc&&sc.classList.contains('cxp'))sc.classList.remove('cxp');
@@ -11513,19 +11524,21 @@ const oldClamp=clampNow;
 clampNow=function(){if(expanded)return;return oldClamp()};
 let g=null;
 document.addEventListener('touchstart',e=>{
- const sh=sheetEl();if(!sh||!$('#scrim').classList.contains('cxp')||!sh.contains(e.target)){g=null;return}
+ const sh=sheetEl();if(!sh||!sh.contains(e.target)){g=null;return}
+ const fullv=!$('#scrim').classList.contains('cxp');
  if(e.touches.length>1){g=null;return}
  const t=e.touches[0],r=sh.getBoundingClientRect(),inHandle=(t.clientY-r.top)<72;
  const sc=sh.querySelector('.cxscroll'),atTop=!sc||sc.scrollTop<=1;
  if(e.target.closest('input,textarea,video,audio,.cxemo')){g=null;return}
  if(!h0){h0=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cxh'))||sh.offsetHeight}
- g={y0:t.clientY,x0:t.clientX,t0:Date.now(),startH:sh.offsetHeight,inHandle,atTop,mode:null,d:0,sh,grab:!!e.target.closest('.grab')};
+ g={y0:t.clientY,x0:t.clientX,t0:Date.now(),startH:sh.offsetHeight,inHandle,atTop,mode:null,d:0,sh,fullv,grab:!!e.target.closest('.grab')};
 },{passive:true});
 document.addEventListener('touchmove',e=>{
  if(!g)return;const t=e.touches[0],d=t.clientY-g.y0,dx=Math.abs(t.clientX-g.x0);
  if(!g.mode){
   if(Math.abs(d)<8||dx>Math.abs(d))return;
-  if(d<0){if(g.inHandle&&!expanded)g.mode='grow';else{g=null;return}}
+  if(g.fullv){const sc2=g.sh.querySelector('.cxscroll');if(d>0&&(!sc2||sc2.scrollTop<=1))g.mode='close';else{g=null;return}}
+  else if(d<0){if(g.inHandle&&!expanded)g.mode='grow';else{g=null;return}}
   else{if(g.inHandle||g.atTop)g.mode=expanded?'shrink':'close';else{g=null;return}}
   g.sh.style.transition='none';
  }
@@ -11635,4 +11648,18 @@ html body #scrim .sheet.cxsheet.cxfull{background:linear-gradient(to bottom,rgba
 })();
 </script>
 <style id="cxnodim">#app.cxlock .post:not(.cxactive){opacity:1!important;pointer-events:auto!important}</style>
+<style id="b184css">
+.avclp,.clback{display:none!important}
+.post.cxactive{box-shadow:0 0 0 2.5px var(--ac,#7A35F0),0 12px 30px rgba(0,0,0,.25)!important;border-radius:var(--r,18px)}
+</style>
+<script id="b184js">
+(function(){
+ const root=document.getElementById('app')||document.body;let busy=false;
+ new MutationObserver(()=>{
+  const id=window.__cxPid;if(!id||busy)return;
+  const e=document.querySelector('.post[data-pid="'+id+'"],article[data-pid="'+id+'"]');
+  if(e&&!e.classList.contains('cxactive')){busy=true;e.classList.add('cxactive');busy=false}
+ }).observe(root,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
