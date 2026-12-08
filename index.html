@@ -11662,4 +11662,31 @@ html body #scrim .sheet.cxsheet.cxfull{background:linear-gradient(to bottom,rgba
  }).observe(root,{childList:true,subtree:true});
 })();
 </script>
+<script id="b185js">
+/* while comments are open, a feed refresh keeps the commented post's own element (no blink, video keeps playing) */
+(function(){
+ if(typeof renderHome!=='function')return;
+ const _r=renderHome;
+ renderHome=function(){
+  const id=window.__cxPid;
+  if(!id)return _r.apply(this,arguments);
+  const sel='.post[data-pid="'+id+'"]',old=document.querySelector(sel);
+  if(!old)return _r.apply(this,arguments);
+  const sc=old.closest('.scroll')||document.getElementById('homeScroll'),top=sc?sc.scrollTop:0;
+  const ph=document.createComment('cx');old.replaceWith(ph);
+  let res;
+  try{res=_r.apply(this,arguments)}finally{
+   const nw=document.querySelector(sel);
+   if(nw){
+    const a1=old.querySelector('.acts'),a2=nw.querySelector('.acts');
+    if(a1&&a2&&a1.innerHTML!==a2.innerHTML)a1.innerHTML=a2.innerHTML;
+    nw.replaceWith(old);
+   }else if(document.contains(ph)){ph.replaceWith(old)}
+   if(ph.parentNode)ph.remove();
+   if(sc)sc.scrollTop=top;
+  }
+  return res;
+ };
+})();
+</script>
 </body></html>
