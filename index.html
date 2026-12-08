@@ -11436,8 +11436,7 @@ function lockOn(el,id){
  const sc=el.closest('.scroll')||$('#homeScroll');if(!sc)return;
  actEl=el;actSc=sc;
  el.classList.add('cxactive');
- const app=$('#app');app&&app.classList.add('cxlock');
- try{sc.style.overscrollBehavior='contain'}catch(e){}
+ try{sc.style.overscrollBehavior=''}catch(e){}
  clampNow();
  onScroll=()=>clampNow();sc.addEventListener('scroll',onScroll,{passive:true});
  const nm=el.querySelector('.who b'),t=$('#scrim .cxtitle');
@@ -11452,6 +11451,8 @@ function lockReel(id){
 function apply(id){
  const sc=$('#scrim'),sh=$('#scrim .sheet.cxsheet');if(!sc||!sh)return;
  pid=id;
+ if(window.__cxTick)clearInterval(window.__cxTick);
+ window.__cxTick=setInterval(()=>{const e=document.querySelector(SEL(id));if(e&&!e.classList.contains('cxactive')){document.querySelectorAll('.cxactive').forEach(x=>x.classList.remove('cxactive'));e.classList.add('cxactive');actEl=e}},400);
  const vh=window.visualViewport?visualViewport.height:innerHeight;
  const el=document.querySelector(SEL(id));
  let h=vh*0.45;
@@ -11464,6 +11465,8 @@ function apply(id){
  else lockReel(id);
 }
 function clear(){
+ if(window.__cxTick){clearInterval(window.__cxTick);window.__cxTick=null}
+ document.querySelectorAll('.cxactive').forEach(x=>x.classList.remove('cxactive'));
  const sc=$('#scrim');if(sc&&sc.classList.contains('cxp'))sc.classList.remove('cxp');
  const a=$('#app');if(a){['cxpad','cxlock','cxlockreel'].forEach(c=>{if(a.classList.contains(c))a.classList.remove(c)})}
  if(actEl){actEl.classList.remove('cxactive')}
@@ -11631,4 +11634,5 @@ html body #scrim .sheet.cxsheet.cxfull{background:linear-gradient(to bottom,rgba
  document.addEventListener('wheel',e=>{if(open()&&!e.target.closest('#scrim')&&Math.abs(e.deltaY)>6)shut()},{passive:true});
 })();
 </script>
+<style id="cxnodim">#app.cxlock .post:not(.cxactive){opacity:1!important;pointer-events:auto!important}</style>
 </body></html>
