@@ -11417,27 +11417,57 @@ html body #scrim.cxp .sheet.cxsheet{pointer-events:auto;height:var(--cxh,56%)!im
 (function(){
 const $=s=>document.querySelector(s);
 let pid=null;
-function fit(){
- const sh=$('#scrim .sheet.cxsheet');if(!sh||!$('#scrim').classList.contains('cxp'))return;
- const el=pid?document.querySelector('.post[data-pid="'+pid+'"],article[data-pid="'+pid+'"]'):null;if(!el)return;
+let actEl=null,actSc=null,onScroll=null;
+const SEL=id=>'.post[data-pid="'+id+'"],article[data-pid="'+id+'"]';
+function limits(){const sh=$('#scrim .sheet.cxsheet');return {min:64,limit:(sh?sh.getBoundingClientRect().top:innerHeight*.55)-8}}
+function clampNow(){
+ if(!actEl||!actSc)return;
+ const {min,limit}=limits(),r=actEl.getBoundingClientRect();
+ let d=0;
+ if(r.height<=limit-min)d=r.top-min;               /* short post: pin it */
+ else if(r.top>min)d=r.top-min;                     /* tall post: stay between its top and bottom */
+ else if(r.bottom<limit)d=r.bottom-limit;
+ if(Math.abs(d)>1)actSc.scrollTop+=d;
+}
+function fit(){clampNow()}
+function lockOn(el,id){
  const sc=el.closest('.scroll')||$('#homeScroll');if(!sc)return;
- const r=el.getBoundingClientRect(),min=64;
- if(Math.abs(r.top-min)>6)sc.scrollBy({top:r.top-min,behavior:'smooth'});
+ actEl=el;actSc=sc;
+ el.classList.add('cxactive');
+ const app=$('#app');app&&app.classList.add('cxlock');
+ try{sc.style.overscrollBehavior='contain'}catch(e){}
+ clampNow();
+ onScroll=()=>clampNow();sc.addEventListener('scroll',onScroll,{passive:true});
+ const nm=el.querySelector('.who b'),t=$('#scrim .cxtitle');
+ if(t&&nm)t.textContent='Comments on '+nm.textContent.trim()+'\u2019s post';
+}
+function lockReel(id){
+ const r=document.querySelector('[data-rid="'+id+'"]');if(!r)return;
+ const sc=r.closest('.scroll,#s-videos')||r.parentElement;if(!sc)return;
+ actSc=sc;actEl=null;sc.dataset.cxo=sc.style.overflowY||'';sc.style.overflowY='hidden';
+ const app=$('#app');app&&app.classList.add('cxlockreel');
 }
 function apply(id){
  const sc=$('#scrim'),sh=$('#scrim .sheet.cxsheet');if(!sc||!sh)return;
  pid=id;
  const vh=window.visualViewport?visualViewport.height:innerHeight;
- const el=document.querySelector('.post[data-pid="'+id+'"],article[data-pid="'+id+'"]');
+ const el=document.querySelector(SEL(id));
  let h=vh*0.45;
  if(el){const hp=el.getBoundingClientRect().height;h=Math.max(vh*0.38,Math.min(vh*0.62,vh-(64+hp+10)))}
  h=Math.round(h);
  document.documentElement.style.setProperty('--cxh',h+'px');
  const app=$('#app');app&&app.style.setProperty('--cxhpx',h+'px');
  sc.classList.add('cxp');app&&app.classList.add('cxpad');
- setTimeout(fit,60);setTimeout(fit,380);
+ if(el){const r=el.getBoundingClientRect();(el.closest('.scroll')||$('#homeScroll')).scrollTop+=r.top-64;setTimeout(()=>lockOn(el,id),30)}
+ else lockReel(id);
 }
-function clear(){const sc=$('#scrim');if(sc&&sc.classList.contains('cxp'))sc.classList.remove('cxp');const a=$('#app');if(a&&a.classList.contains('cxpad'))a.classList.remove('cxpad');pid=null;window.__CXM={}}
+function clear(){
+ const sc=$('#scrim');if(sc&&sc.classList.contains('cxp'))sc.classList.remove('cxp');
+ const a=$('#app');if(a){['cxpad','cxlock','cxlockreel'].forEach(c=>{if(a.classList.contains(c))a.classList.remove(c)})}
+ if(actEl){actEl.classList.remove('cxactive')}
+ if(actSc){if(onScroll)actSc.removeEventListener('scroll',onScroll);if(actSc.dataset&&actSc.dataset.cxo!==undefined){actSc.style.overflowY=actSc.dataset.cxo;delete actSc.dataset.cxo}try{actSc.style.overscrollBehavior=''}catch(e){}}
+ actEl=null;actSc=null;onScroll=null;pid=null;window.__CXM={};
+}
 const sc0=$('#scrim');
 if(sc0)new MutationObserver(()=>{if(sc0.hidden||!sc0.querySelector('.sheet.cxsheet'))clear()}).observe(sc0,{attributes:true,childList:true});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{setTimeout(fit,80)});
@@ -11461,6 +11491,13 @@ document.addEventListener('change',e=>{
  const u=URL.createObjectURL(f),pv=$('#cxpv');
  if(pv){pv.innerHTML=(k==='video'?'<video src="'+u+'#t=0.1" muted playsinline></video>':'<img src="'+u+'" alt="">')+'<span style="flex:1;font-size:13px;color:rgba(255,255,255,.8)">'+(k==='video'?'Video':'Photo')+' ready to send</span><button type="button" data-cx="unattach">Remove</button>';pv.hidden=false}
 });
+document.addEventListener('click',e=>{
+ const sc=$('#scrim');if(!sc||!sc.classList.contains('cxp'))return;
+ if(e.target.closest('#scrim .sheet,.xtop,[data-cx],#nav,#hback,.toast'))return;
+ if(actEl&&e.target.closest('.cxactive')&&e.target.closest('button,a,[data-a],[data-xp],input,textarea,video,.tag'))return;
+ if(actEl&&e.target.closest('.cxactive'))return;
+ try{closeSheet()}catch(_){}
+},true);
 window.__CXP={apply,fit,clear};
 })();
 </script>
@@ -11518,4 +11555,10 @@ html body #scrim .sheet.cxsheet .cxth[aria-pressed="true"] svg{fill:currentColor
 html body #scrim .sheet.cxsheet .cxvr{display:flex;align-items:center;gap:6px;margin:2px 0 8px 46px;padding:6px 4px;background:none;border:0;color:rgba(255,255,255,.78)!important;font-weight:700;font-size:13.5px}
 </style>
 <style id="noejb">body:has(#scrim .sheet.cxsheet) #ejb,body:has(#scrim .sheet.cxsheet) #ejp{display:none!important}</style>
+
+<style id="cxlockcss">
+#app.cxlock .post:not(.cxactive){opacity:.14;pointer-events:none;transition:opacity .2s}
+#app.cxlock .post.cxactive{box-shadow:0 0 0 2.5px var(--ac,#7A35F0),0 12px 30px rgba(0,0,0,.25)}
+#app.cxlock .scroll{overscroll-behavior:contain}
+</style>
 </body></html>
