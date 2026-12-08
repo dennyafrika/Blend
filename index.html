@@ -8010,6 +8010,7 @@ window.openPost=function(id){open(id,true)};
 document.addEventListener('click',e=>{
  const t=e.target.closest('.post .art,.post .ptext,.post .cxtap,.post img');
  if(!t||e.target.closest('button,a,[data-a],[data-xp],.tag'))return;
+ if(document.querySelector('#scrim.cxp'))return;/* comments are open on this post: do not open the full view */
  const art=t.closest('.post');if(!art)return;
  const it=find(art.dataset.pid);if(!it||it.type==='video'||it.type==='capsule'||it.type==='group')return;
  e.stopPropagation();open(it.id,true);
@@ -10249,7 +10250,7 @@ setInterval(envFix,500);envFix();
   const t=e.touches[0];y0=t.clientY;x0=t.clientX;t0=Date.now();dy=0;on=false;
   const tg=e.target;sk=!!(tg.closest&&tg.closest('input[type="range"],input[type="color"],textarea,[data-nodrag]'));
   const r=sh.getBoundingClientRect();const top=(t.clientY-r.top)<64;
-  const s=scroller(tg);sk=sk||(!top&&s&&s.scrollTop>1)},{passive:true});
+  const s=scroller(tg);sk=sk||(!top&&s&&s.scrollTop>1)||sh.classList.contains('cxsheet')},{passive:true});
  document.addEventListener('touchmove',e=>{if(!sh||sk)return;const t=e.touches[0];const d=t.clientY-y0,dx=Math.abs(t.clientX-x0);
   if(!on){if(d>10&&d>dx*1.4){on=true;sh.style.transition='none';sh.style.animation='none'}else return}
   dy=Math.max(0,d);e.cancelable&&e.preventDefault();sh.style.transform='translateY('+dy+'px)';sc.style.background='rgba(5,8,15,'+Math.max(.05,.5*(1-dy/500))+')'},{passive:false});
@@ -11498,7 +11499,53 @@ document.addEventListener('click',e=>{
  if(actEl&&e.target.closest('.cxactive'))return;
  try{closeSheet()}catch(_){}
 },true);
-window.__CXP={apply,fit,clear};
+let expanded=false,h0=0;
+function sheetEl(){return $('#scrim .sheet.cxsheet')}
+function hExp(){const vh=window.visualViewport?visualViewport.height:innerHeight;return Math.round(vh-84)}
+function setH(px){document.documentElement.style.setProperty('--cxh',px+'px');const a=$('#app');a&&a.style.setProperty('--cxhpx',px+'px')}
+function expand(){const sh=sheetEl();if(!sh)return;if(!expanded)h0=h0||parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cxh'))||sh.offsetHeight;expanded=true;sh.classList.add('cxfull');setH(hExp())}
+function collapse(){const sh=sheetEl();if(!sh)return;expanded=false;sh.classList.remove('cxfull');setH(h0||Math.round(innerHeight*.45));setTimeout(clampNow,280)}
+const oldClamp=clampNow;
+clampNow=function(){if(expanded)return;return oldClamp()};
+let g=null;
+document.addEventListener('touchstart',e=>{
+ const sh=sheetEl();if(!sh||!$('#scrim').classList.contains('cxp')||!sh.contains(e.target)){g=null;return}
+ if(e.touches.length>1){g=null;return}
+ const t=e.touches[0],r=sh.getBoundingClientRect(),inHandle=(t.clientY-r.top)<72;
+ const sc=sh.querySelector('.cxscroll'),atTop=!sc||sc.scrollTop<=1;
+ if(e.target.closest('input,textarea,video,audio,.cxemo')){g=null;return}
+ if(!h0){h0=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cxh'))||sh.offsetHeight}
+ g={y0:t.clientY,x0:t.clientX,t0:Date.now(),startH:sh.offsetHeight,inHandle,atTop,mode:null,d:0,sh,grab:!!e.target.closest('.grab')};
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+ if(!g)return;const t=e.touches[0],d=t.clientY-g.y0,dx=Math.abs(t.clientX-g.x0);
+ if(!g.mode){
+  if(Math.abs(d)<8||dx>Math.abs(d))return;
+  if(d<0){if(g.inHandle&&!expanded)g.mode='grow';else{g=null;return}}
+  else{if(g.inHandle||g.atTop)g.mode=expanded?'shrink':'close';else{g=null;return}}
+  g.sh.style.transition='none';
+ }
+ g.d=d;e.cancelable&&e.preventDefault();
+ const top=h0,max=hExp();
+ if(g.mode==='grow'||g.mode==='shrink'){const h=Math.max(top,Math.min(max,g.startH-d));document.documentElement.style.setProperty('--cxh',h+'px')}
+ else if(g.mode==='close'){g.sh.style.transform='translateY('+Math.max(0,d)+'px)'}
+},{passive:false});
+function gEnd(){
+ if(!g)return;const o=g;g=null;
+ o.sh.style.transition='';
+ const v=Math.abs(o.d)/Math.max(1,Date.now()-o.t0);
+ if(!o.mode){if(o.grab&&Math.abs(o.d)<6){expanded?collapse():expand()}return}
+ if(o.mode==='grow'){(-o.d>60||v>.5)?expand():collapse()}
+ else if(o.mode==='shrink'){(o.d>60||v>.5)?collapse():expand()}
+ else if(o.mode==='close'){
+  if(o.d>100||v>.55){o.sh.style.transition='transform .2s ease-in';o.sh.style.transform='translateY(110%)';setTimeout(()=>{try{closeSheet()}catch(_){}o.sh.style.transform='';o.sh.style.transition=''},190)}
+  else{o.sh.style.transition='transform .22s ease-out';o.sh.style.transform='';setTimeout(()=>{o.sh.style.transition=''},240)}
+ }
+}
+document.addEventListener('touchend',gEnd,{passive:true});document.addEventListener('touchcancel',gEnd,{passive:true});
+const _clr=clear;
+clear=function(){expanded=false;h0=0;_clr()};
+window.__CXP={apply,fit,clear,expand,collapse};
 })();
 </script>
 
@@ -11560,5 +11607,12 @@ html body #scrim .sheet.cxsheet .cxvr{display:flex;align-items:center;gap:6px;ma
 #app.cxlock .post:not(.cxactive){opacity:.14;pointer-events:none;transition:opacity .2s}
 #app.cxlock .post.cxactive{box-shadow:0 0 0 2.5px var(--ac,#7A35F0),0 12px 30px rgba(0,0,0,.25)}
 #app.cxlock .scroll{overscroll-behavior:contain}
+</style>
+
+<style id="cxdragcss">
+html body #scrim.cxp .sheet.cxsheet{transition:height .26s ease,max-height .26s ease}
+html body #scrim .sheet.cxsheet .grab{width:48px;height:5px;border-radius:99px;margin:8px auto 6px;position:relative}
+html body #scrim .sheet.cxsheet .grab::after{content:"";position:absolute;left:-30px;right:-30px;top:-12px;bottom:-14px}
+html body #scrim .sheet.cxsheet.cxfull{background:linear-gradient(to bottom,rgba(8,8,12,.86),rgba(8,8,12,.97))!important}
 </style>
 </body></html>
