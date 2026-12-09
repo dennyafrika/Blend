@@ -7343,7 +7343,7 @@ const PRE=[['Original',{b:0,c:0,s:0,w:0}],['Bright',{b:25,c:8,s:10,w:0}],['Dark'
 const AR=[['Original',0],['1:1',1],['4:5',.8],['3:4',.75],['16:9',16/9],['9:16',9/16]];
 const COLS=['#ffffff','#111111','#ff3d8b','#ff7a2f','#ffc933','#12b886','#2b8cff','#7c4dff'];
 const FONTS={clean:['Clean','system-ui,-apple-system,"Segoe UI",Roboto,sans-serif','500','none'],serif:['Serif','Georgia,"Times New Roman",serif','500','none'],mono:['Mono','ui-monospace,Menlo,Consolas,monospace','500','none'],heavy:['Heavy','"Arial Black",Impact,sans-serif','900','none'],script:['Script','"Brush Script MT","Segoe Script","Snell Roundhand",cursive','400','none'],marker:['Marker','"Marker Felt","Comic Sans MS","Chalkboard SE",cursive','700','none'],type:['Typewriter','"Courier New",Courier,monospace','700','none'],elegant:['Elegant','Palatino,"Palatino Linotype","Book Antiqua",serif','500','none'],tall:['Tall','Impact,"Arial Narrow",sans-serif','400','uppercase'],round:['Rounded','"Trebuchet MS","Hiragino Maru Gothic ProN",sans-serif','700','none']};
-const SIZES={s:[15,18],m:[17,24],l:[22,32],x:[28,44]}; /* composer px, feed px */
+const SIZES={s:[15,13],m:[17,15],l:[22,22],x:[28,30]}; /* composer px, feed px */
 const ovW=t=>t.b?900:Math.max(700,+(FONTS[t.f]||FONTS.clean)[2]||700);
 const ovStyle=(t,s)=>{t=t||{f:'clean'};const f=FONTS[t.f]||FONTS.clean;return ('font-family:'+f[1]+';font-weight:'+ovW(t)+';font-style:'+(t.i?'italic':'normal')+';text-decoration:'+(t.u?'underline':'none')+';text-transform:'+(t.caps||f[3]==='uppercase'?'uppercase':'none')+';font-size:'+(22*(s||1))+'px').replace(/"/g,"'")};
 const TCOLS=[null,'#111111','#ffffff','#ff3d8b','#ff7a2f','#ffc933','#12b886','#2b8cff','#7c4dff'];
@@ -7600,7 +7600,8 @@ document.addEventListener('click',e=>{
  pending=null;PT.items=[];renderHome()
 });
 /* ---------- the feed ---------- */
-const tsStyle=(t,big)=>{const f=FONTS[t.f]||FONTS.clean;return cssTs(t,SIZES[t.sz][1]).replace(/;$/,'').replace(/"/g,"'")};
+const SIZES_PLACED={s:18,m:24,l:32,x:44};
+const tsStyle=(t,big)=>{const f=FONTS[t.f]||FONTS.clean;return cssTs(t,big?SIZES_PLACED[t.sz]:SIZES[t.sz][1]).replace(/;$/,'').replace(/"/g,"'")};
 function slide(p,x){
  if(x.k==='p')return '<div class="pms"><img src="'+x.img+'" alt="Photo by '+esc(P[p.u]?P[p.u].n:'user')+'" loading="lazy"></div>';
  return '<div class="pms"><video data-pv="'+p.id+'" src="'+x.url+'" controls playsinline preload="metadata"'+(x.trim?' data-ts="'+x.trim.s+'" data-te="'+x.trim.e+'"':'')+'></video>'+(x.ovl?'<div class="ptovl fix" data-c="'+x.ovl.c+'" style="left:'+x.ovl.x+'%;top:'+x.ovl.y+'%;color:'+x.ovl.c+';'+ovStyle(x.ovl.st,x.ovl.s)+';max-width:'+mwOf(x.ovl.x)+'%">'+esc(x.ovl.t)+'</div>':'')+'</div>';
@@ -7613,7 +7614,7 @@ postHTML=function(p){
  if(m&&m.length&&p.type!=='capsule')h=h.replace(/<div class="(?:pvid|art|pimg)"[^>]*>[\s\S]*?<\/div>/,m.length===1?'<div class="pmed">'+slide(p,m[0])+'</div>':'<div class="pmed" data-n="'+m.length+'"><div class="pmt">'+m.map(x=>slide(p,x)).join('')+'</div><span class="pmc">1/'+m.length+'</span></div>');
  if(p.ts&&(p.type==='text'||m)){
   const at=p.type==='text'&&p.ts.px!=null&&p.ts.py!=null;
-  h=h.replace(/<div class="ptext( big)?"( style="([^"]*)")?>/,(mm,big,_a,st)=>'<div class="ptext'+(big||'')+(at?' ptat':'')+'" style="'+(st?st+';':'')+tsStyle(p.ts)+(at?';left:'+p.ts.px+'%;top:'+p.ts.py+'%;max-width:'+mwOf(p.ts.px)+'%':'')+'">');
+  h=h.replace(/<div class="ptext( big)?"( style="([^"]*)")?>/,(mm,big,_a,st)=>'<div class="ptext'+(big||'')+(at?' ptat':'')+'" style="'+(st?st+';':'')+tsStyle(p.ts,!!at)+(at?';left:'+p.ts.px+'%;top:'+p.ts.py+'%;max-width:'+mwOf(p.ts.px)+'%':'')+'">');
   if(at){
    if(h.indexOf('<div class="pcard"')>=0)h=h.replace('<div class="pcard"','<div class="pcard ptpos"');
    else h=h.replace(/(<div class="ptext[^"]*ptat"[\s\S]*?<\/div>)/,'<div class="pcard ptpos nobg">$1</div>');
