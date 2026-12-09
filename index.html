@@ -11801,4 +11801,32 @@ html body:not(#fz) #s-home .tools:not(#x):not(#y)>.tool{flex:1 1 auto!important;
  setInterval(()=>{if(!document.hidden)fit()},3000);
 })();
 </script>
+<style id="b201css">
+html body:not(#fz) #app #mnu:not(#x):not(#y){background:var(--tbBg,linear-gradient(135deg,#9560ff,#7a35f0 55%,#5a27d4))!important;color:var(--tbCol,#fff)!important;border-color:rgba(255,255,255,.35)!important;box-shadow:var(--tbSh,0 6px 18px rgba(60,40,120,.3))!important}
+html body:not(#fz) #app #mnu:not(#x):not(#y) svg,html body:not(#fz) #app #mnu:not(#x):not(#y) svg *{stroke:var(--tbCol,#fff)!important;color:var(--tbCol,#fff)!important}
+html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>button[aria-current="page"]:not(#y){background:var(--tbBg,linear-gradient(135deg,#9560ff,#7a35f0 55%,#5a27d4))!important;box-shadow:var(--tbSh,0 6px 18px rgba(60,40,120,.3))!important;border-color:rgba(255,255,255,.35)!important;--fxa1:var(--tbCol,#fff)!important;color:var(--tbCol,#fff)!important}
+html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>button[aria-current="page"] svg,html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>button[aria-current="page"] svg *{stroke:var(--tbCol,#fff)!important}
+</style>
+<script id="b201js">
+/* copy the look of the selected tab at the top of the current page onto the menu circle and the active popup icon */
+(function(){
+ function vis(e){const r=e.getBoundingClientRect();return r.width>50&&r.height>20}
+ function sync(){
+  const app=document.getElementById('app');if(!app)return;
+  const sc=document.querySelector('.screen.active,.screen.on,.screen:not([hidden])[style*="block"]')||document;
+  let t=null;
+  const sel=['.mkseg button[aria-selected="true"]','.seg button[aria-selected="true"]','.seg button.on','.seg button.active','[role=tab][aria-selected="true"]','[aria-selected="true"]'];
+  for(const q of sel){t=[...sc.querySelectorAll(q)].find(vis);if(t)break}
+  if(!t)for(const q of sel){t=[...document.querySelectorAll('.screen '+q)].find(vis);if(t)break}
+  if(!t)return;
+  const c=getComputedStyle(t);if(!c.backgroundImage||c.backgroundImage==='none'&&c.backgroundColor==='rgba(0, 0, 0, 0)')return;
+  const bg=c.backgroundImage!=='none'?c.backgroundImage:c.backgroundColor;
+  app.style.setProperty('--tbBg',bg);app.style.setProperty('--tbCol',c.color);
+  if(c.boxShadow&&c.boxShadow!=='none')app.style.setProperty('--tbSh',c.boxShadow);
+ }
+ window.__tbSync=sync;
+ addEventListener('scroll',sync,true);addEventListener('click',()=>setTimeout(sync,60),true);
+ setInterval(()=>{if(!document.hidden)sync()},1200);[400,1500,3500].forEach(m=>setTimeout(sync,m));
+})();
+</script>
 </body></html>
