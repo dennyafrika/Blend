@@ -11913,4 +11913,8 @@ html body:not(#fz) .sythumb:not(#x):not(#y){background-size:contain!important;ba
  new MutationObserver(()=>{const c=window.__chipFix;if(c&&Date.now()<c.until)c.fix()}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style id="b214css">
+/* text-only posts use the same standard size as every other post text, unless the author set a size, a card background or a position */
+html body:not(#fz) :is(.post>.ptext.big,.post :not(.pcard):not(.ptpos)>.ptext.big):not(.ptat):not([style*="font-size"]):not(#x):not(#y){font-size:15px!important;line-height:1.4!important;font-weight:400!important;letter-spacing:normal!important}
+</style>
 </body></html>
