@@ -11782,4 +11782,23 @@ html body:not(#fz) #s-home .tools:not(#x):not(#y)>.tool{padding-left:8px!importa
 html body:not(#fz) #s-home .tools:not(#x):not(#y){gap:5px!important;justify-content:stretch!important;margin-bottom:-12px!important}
 html body:not(#fz) #s-home .tools:not(#x):not(#y)>.tool{flex:1 1 auto!important;justify-content:center!important;padding-left:6px!important;padding-right:6px!important}
 </style>
+<script id="b200js">
+/* make the Recipe/Live/Time-box/Online row start and end exactly where For you / Explore do */
+(function(){
+ function fit(){
+  const seg=document.querySelector('#s-home .seg'),t=document.querySelector('#s-home .tools');
+  if(!seg||!t)return;const b=[...seg.querySelectorAll('button')].filter(x=>x.getBoundingClientRect().width);
+  if(b.length<2)return;
+  const tr=t.getBoundingClientRect(),f=b[0].getBoundingClientRect(),l=b[b.length-1].getBoundingClientRect();
+  if(!tr.width)return;
+  const pl=Math.max(0,f.left-tr.left),pr=Math.max(0,tr.right-l.right);
+  t.style.setProperty('padding-left',pl.toFixed(2)+'px','important');
+  t.style.setProperty('padding-right',pr.toFixed(2)+'px','important');
+ }
+ window.__fitTools=fit;
+ addEventListener('resize',fit);addEventListener('orientationchange',fit);
+ [300,900,2000,4500].forEach(ms=>setTimeout(fit,ms));
+ setInterval(()=>{if(!document.hidden)fit()},3000);
+})();
+</script>
 </body></html>
