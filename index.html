@@ -11878,4 +11878,24 @@ html body:not(#fz) .sythumb:not(#x):not(#y){background-size:contain!important;ba
 </script>
 
 
+<script id="b211js">
+/* every pill-shaped bar outside the Home page is one third thinner (height x 2/3). Home is left exactly as it was. */
+(function(){
+ const SEL='.mkseg button,.dmtabs button,.ptseg button,.rtseg button,.dmseg button,.tpseg button,.vsw button,.seg button,.mksearch,.mkbtn,.chip,.pill,.srchbtn,.mkloc';
+ const SKIP='#s-home,#xpl,#nav,#story,#mnu,#mkfab,#fabProxy,.mkth,.add';
+ let busy=false;
+ function run(){if(busy)return;busy=true;
+  try{document.querySelectorAll(SEL).forEach(e=>{
+   if(e.closest(SKIP))return;
+   let h0=e.dataset.h0;
+   if(!h0){const r=e.getBoundingClientRect();if(r.height<20||r.width<r.height*1.15)return;h0=String(Math.round(r.height));e.dataset.h0=h0}
+   const h=Math.round(+h0*2/3);
+   if(e.style.height!==h+'px'){e.style.setProperty('height',h+'px','important');e.style.setProperty('min-height','0','important');e.style.setProperty('padding-top','0','important');e.style.setProperty('padding-bottom','0','important');e.style.setProperty('line-height','1','important');e.style.setProperty('box-sizing','border-box','important');e.style.setProperty('align-items','center','important')}
+  })}catch(_){}
+  busy=false}
+ let t=null;const q=()=>{clearTimeout(t);t=setTimeout(run,60)};
+ new MutationObserver(q).observe(document.body,{childList:true,subtree:true});
+ setInterval(()=>{if(!document.hidden)run()},1500);[500,1500,3500].forEach(m=>setTimeout(run,m));
+})();
+</script>
 </body></html>
