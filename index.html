@@ -11867,10 +11867,13 @@ html body:not(#fz) .sythumb:not(#x):not(#y){background-size:contain!important;ba
   if(dir>0){if(y>ext)ext=y;else if(ext-y>=12){dir=-1;ext=y;cmd(false)}}
   else{if(y<ext)ext=y;else if(y-ext>=12){dir=1;ext=y;cmd(true)}}},{passive:true,capture:true});
  const end=()=>{touching=false;y0=null;dir=0};document.addEventListener('touchend',end,{capture:true,passive:true});document.addEventListener('touchcancel',end,{capture:true,passive:true});
- /* if the browser takes over the touch and stops sending moves, a scroll while the finger is still down counts as the swipe */
+ /* scrolling itself is the main signal: it keeps firing while a flick is still moving, so the bar answers the moment the direction reverses.
+  Rubber-band bounce at the top/bottom is ignored, so it never overrides your last swipe. */
  const last=new WeakMap();
- document.addEventListener('scroll',e=>{const t=e.target===document?document.scrollingElement:e.target;if(!t||t.nodeType!==1)return;const y=t.scrollTop,p=last.has(t)?last.get(t):y;last.set(t,y);
-  if(!touching||dir||Math.abs(y-p)<2)return;cmd(y<p)},true);
+ document.addEventListener('scroll',e=>{const t=e.target===document?document.scrollingElement:e.target;if(!t||t.nodeType!==1||skip(t))return;
+  const y=t.scrollTop,p=last.has(t)?last.get(t):y;last.set(t,y);const d=y-p;
+  if(y<0||p<0||y>t.scrollHeight-t.clientHeight+1||p>t.scrollHeight-t.clientHeight+1)return;
+  if(Math.abs(d)<3)return;cmd(d<0)},true);
 })();
 </script>
 
