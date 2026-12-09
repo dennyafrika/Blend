@@ -11840,4 +11840,17 @@ html body:not(#fz) #s-market .topbar :is(.ib,.mkloc):not(#x):not(#y){box-shadow:
 html body:not(#fz) #s-market .topbar .mkloc:not(#x):not(#y)>:not(svg){display:none!important}
 html body:not(#fz) #s-market .topbar :is(.ib,.mkloc):not(#x):not(#y) svg{width:15px!important;height:15px!important;flex:0 0 15px!important;margin:0!important;display:block!important;position:static!important;translate:none!important;transform:none!important}
 </style>
+<style id="b204css">
+/* the + on Sell was drawn twice by the icon glow */
+html body:not(#fz) :is(.mkbtn,.mkfab) svg:not(#x):not(#y),html body:not(#fz) :is(.mkbtn,.mkfab) svg *{filter:none!important}
+/* pictures show whole: no cropping, scaled to fit their space */
+html body:not(#fz) :is(.pimg,.pms,.cxmedia) img:not(#x):not(#y){width:100%!important;height:auto!important;max-height:520px!important;object-fit:contain!important;background:var(--surface2,#f1f1f4)}
+html body:not(#fz) .cxmedia img:not(#x){max-height:60vh!important}
+html body:not(#fz) .bkqpv img:not(#x):not(#y){object-fit:contain!important;background:var(--surface2,#f1f1f4)}
+html body:not(#fz) .wupv img:not(#x):not(#y){object-fit:contain!important;background:#111}
+html body:not(#fz) :is(.ptth,.fbt,.cxth,.systrip) img:not(#x):not(#y){object-fit:contain!important;background:var(--surface2,#f1f1f4)}
+html body:not(#fz) img.symed:not(#x):not(#y){object-fit:contain!important;background:#000}
+html body:not(#fz) .mkth.tpph:not(#x):not(#y),html body:not(#fz) .mkgal .mkth.tpph:not(#x):not(#y){background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#f6f6f8!important}
+html body:not(#fz) .sythumb:not(#x):not(#y){background-size:contain!important;background-repeat:no-repeat!important;background-color:#111}
+</style>
 </body></html>
