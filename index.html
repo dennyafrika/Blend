@@ -11689,4 +11689,16 @@ html body .topbar .icons:not(#x):not(#y)>.haplus{width:29px!important;height:29p
 html[data-theme="dark"] body .topbar .icons:not(#x):not(#y)>.haplus{background:linear-gradient(180deg,rgba(78,70,120,.9),rgba(40,36,70,.85))!important;border-color:rgba(255,255,255,.18)!important}
 html body .topbar .icons:not(#x):not(#y)>.haplus svg{width:16px!important;height:16px!important}
 </style>
+<style id="b190css">
+#mkfab,#fabProxy{transition:translate .42s ease,opacity .25s ease!important}
+html body #mkfab.fabhide,html body #fabProxy.fabhide{translate:0 110px;opacity:0!important;pointer-events:none!important}
+</style>
+<script id="b190js">
+(function(){
+ function go(){const nav=document.getElementById('nav');if(!nav)return false;
+  const f=()=>{const h=nav.classList.contains('hide');document.querySelectorAll('#mkfab,#fabProxy').forEach(e=>{if(e.classList.contains('fabhide')!==h)e.classList.toggle('fabhide',h)})};
+  new MutationObserver(f).observe(nav,{attributes:true,attributeFilter:['class']});f();return true}
+ if(!go()){let n=0;const t=setInterval(()=>{if(go()||++n>20)clearInterval(t)},500)}
+})();
+</script>
 </body></html>
