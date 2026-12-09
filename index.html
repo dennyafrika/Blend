@@ -11755,7 +11755,7 @@ html body #app.hidebar.navpop nav#nav>button[aria-current="page"]{--fxa1:#fff;--
  document.addEventListener('scroll',e=>{const t=e.target;if(!t||t.nodeType!==1||!t.scrollHeight||t.closest('#scrim,#panel,#bkp,#aip,#story,#nav'))return;
   const a=app();if(!a)return;const y=t.scrollTop,p=last.has(t)?last.get(t):y;last.set(t,y);const d=y-p;
   if(!can()){a.classList.remove('mnu');return}
-  if(y<30||d>6){a.classList.remove('mnu','navpop')}
+  if(d>6){a.classList.remove('mnu','navpop')}
   else if(d<-6&&!a.classList.contains('navpop')){a.classList.add('mnu')}},true);
  /* choosing an icon: close the pop-up bar and update the page chrome immediately */
  document.addEventListener('click',e=>{const a=app();if(!a)return;
@@ -11853,4 +11853,16 @@ html body:not(#fz) img.symed:not(#x):not(#y){object-fit:contain!important;backgr
 html body:not(#fz) .mkth.tpph:not(#x):not(#y),html body:not(#fz) .mkgal .mkth.tpph:not(#x):not(#y){background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#f6f6f8!important}
 html body:not(#fz) .sythumb:not(#x):not(#y){background-size:contain!important;background-repeat:no-repeat!important;background-color:#111}
 </style>
+<script id="b205js">
+/* finger swipes: down (even at the very top / bounce) shows the menu circle; only an active swipe up hides it */
+(function(){
+ let y0=null,done=false;const A=()=>document.getElementById('app');
+ const skip=t=>t&&t.closest&&t.closest('#scrim,#panel,#bkp,#aip,#story,#nav,#mnu,.sheet');
+ document.addEventListener('touchstart',e=>{y0=skip(e.target)?null:e.touches[0].clientY;done=false},{passive:true,capture:true});
+ document.addEventListener('touchmove',e=>{if(y0==null||done)return;const a=A();if(!a||!a.classList.contains('hidebar')||a.classList.contains('hasov'))return;
+  const dy=e.touches[0].clientY-y0;
+  if(dy>14){done=true;if(!a.classList.contains('navpop'))a.classList.add('mnu')}
+  else if(dy<-14){done=true;a.classList.remove('mnu','navpop')}},{passive:true,capture:true});
+})();
+</script>
 </body></html>
