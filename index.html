@@ -11898,4 +11898,18 @@ html body:not(#fz) .sythumb:not(#x):not(#y){background-size:contain!important;ba
  setInterval(()=>{if(!document.hidden)run()},1500);[500,1500,3500].forEach(m=>setTimeout(run,m));
 })();
 </script>
+<script id="b212js">
+/* pressing a chip in a sideways-scrolling row used to rebuild the row and jump it back to the start ("All"/"Any"); keep the place and keep the chosen chip in view */
+(function(){
+ function scroller(el){for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+6){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll')return n}}return null}
+ function key(n){const sel=n.className?'.'+String(n.className).trim().split(/\s+/).join('.'):n.tagName;const root=n.closest('.screen,#scrim,#panel')||document;const all=[...root.querySelectorAll(sel)];return {sel,idx:all.indexOf(n),rootSel:root===document?null:(root.id?'#'+root.id:null)}}
+ function find(k){const root=k.rootSel?document.querySelector(k.rootSel):document;if(!root)return null;const all=[...root.querySelectorAll(k.sel)];return all[k.idx]||all[0]||null}
+ function reveal(c){const on=c.querySelector('.on,[aria-pressed="true"],[aria-selected="true"],.active');if(!on)return;const a=c.getBoundingClientRect(),b=on.getBoundingClientRect();
+  if(b.left<a.left+8)c.scrollLeft-= (a.left+8-b.left);else if(b.right>a.right-8)c.scrollLeft+= (b.right-a.right+8)}
+ document.addEventListener('click',e=>{const sc=scroller(e.target);if(!sc||!e.target.closest('button,.chip,.pill,[role=tab]'))return;
+  const k=key(sc),left=sc.scrollLeft;
+  const fix=()=>{const c=find(k);if(!c)return;if(Math.abs(c.scrollLeft-left)>2)c.scrollLeft=left;reveal(c)};
+  [0,30,90,200,450,900].forEach(ms=>setTimeout(fix,ms));requestAnimationFrame(fix)},true);
+})();
+</script>
 </body></html>
