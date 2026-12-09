@@ -11862,7 +11862,7 @@ html body:not(#fz) .sythumb:not(#x):not(#y){background-size:contain!important;ba
   }else{const n=N();if(n)n.classList.toggle('hide',!down)}}
  let dir=0,ext=0;
  document.addEventListener('touchstart',e=>{touching=!skip(e.target);y0=touching?e.touches[0].clientY:null;dir=0;ext=y0},{passive:true,capture:true});
- document.addEventListener('touchmove',e=>{if(y0==null)return;const y=e.touches[0].clientY;
+ document.addEventListener('touchmove',e=>{const y=e.touches[0].clientY;if(y0==null){/* iOS swallows the touchstart that stops a flick: start tracking from the first move */if(skip(e.target)||e.touches.length>1)return;y0=y;ext=y;dir=0;touching=true;return}
   if(!dir){const dy=y-y0;if(Math.abs(dy)<2)return;dir=dy>0?1:-1;ext=y;cmd(dir>0);return}
   if(dir>0){if(y>ext)ext=y;else if(ext-y>=12){dir=-1;ext=y;cmd(false)}}
   else{if(y<ext)ext=y;else if(y-ext>=12){dir=1;ext=y;cmd(true)}}},{passive:true,capture:true});
