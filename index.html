@@ -11726,6 +11726,20 @@ html[data-theme="dark"] #mnu{background:linear-gradient(180deg,rgba(78,70,120,.9
 @keyframes mnuin{from{opacity:0;transform:translateY(14px) scale(.85)}to{opacity:1;transform:none}}
 @keyframes navup{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 #app.hidebar.navpop nav#nav{display:flex!important;transform:none!important;opacity:1!important;pointer-events:auto!important;animation:navup .26s ease;z-index:27}
+#mnu{color:#6a3be0!important}
+html[data-theme="dark"] #mnu{color:#c3adff!important}
+#s-market .topbar .ib,#s-market .topbar .mkloc,#s-market .topbar .ib svg,#s-market .topbar .mkloc svg{color:#6a3be0!important}
+#s-market .topbar .ib svg *,#s-market .topbar .mkloc svg *{stroke:#6a3be0!important}
+html[data-theme="dark"] #s-market .topbar .ib,html[data-theme="dark"] #s-market .topbar .mkloc,html[data-theme="dark"] #s-market .topbar .ib svg,html[data-theme="dark"] #s-market .topbar .mkloc svg{color:#c3adff!important}
+html[data-theme="dark"] #s-market .topbar .ib svg *,html[data-theme="dark"] #s-market .topbar .mkloc svg *{stroke:#c3adff!important}
+/* pop-up bar = vertical column of separate circles, bottom-left */
+html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y){position:absolute!important;left:12px!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;width:46px!important;height:auto!important;min-height:0!important;flex-direction:column!important;gap:8px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:navup .26s ease}
+html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>button,html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>.emask{flex:0 0 44px!important;width:44px!important;height:44px!important;min-height:44px!important;border-radius:50%!important;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(226,221,244,.8))!important;border:1.5px solid rgba(255,255,255,.85)!important;box-shadow:0 5px 14px rgba(60,40,120,.28),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-theme="dark"] body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>button,html[data-theme="dark"] body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>.emask{background:linear-gradient(180deg,rgba(78,70,120,.95),rgba(40,36,70,.92))!important;border-color:rgba(255,255,255,.2)!important}
+html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y) button[aria-current="page"]:not(#y)::after{display:none!important}
+html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>button[aria-current="page"]{background:linear-gradient(180deg,#8b5cf6,#5b2fd0)!important;border-color:rgba(255,255,255,.5)!important}
+html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>button[aria-current="page"]:not(#a):not(#b) .ei:not(#c) svg:not(#d),html body:not(#fz) #app.hidebar.navpop nav#nav:not(#x):not(#y)>button[aria-current="page"]:not(#a):not(#b) .ei:not(#c) svg:not(#d) *:not(#e){color:#fff!important;stroke:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;filter:none!important}
+html body #app.hidebar.navpop nav#nav>button[aria-current="page"]{--fxa1:#fff;--fxa2:#fff;--fxa3:#fff}
 </style>
 <script id="b193js">
 (function(){
@@ -11741,8 +11755,8 @@ html[data-theme="dark"] #mnu{background:linear-gradient(180deg,rgba(78,70,120,.9
  document.addEventListener('scroll',e=>{const t=e.target;if(!t||t.nodeType!==1||!t.scrollHeight||t.closest('#scrim,#panel,#bkp,#aip,#story,#nav'))return;
   const a=app();if(!a)return;const y=t.scrollTop,p=last.has(t)?last.get(t):y;last.set(t,y);const d=y-p;
   if(!can()){a.classList.remove('mnu');return}
-  if(y<30||d<-6){a.classList.remove('mnu','navpop')}
-  else if(d>6&&!a.classList.contains('navpop')){a.classList.add('mnu')}},true);
+  if(y<30||d>6){a.classList.remove('mnu','navpop')}
+  else if(d<-6&&!a.classList.contains('navpop')){a.classList.add('mnu')}},true);
  /* choosing an icon: close the pop-up bar and update the page chrome immediately */
  document.addEventListener('click',e=>{const a=app();if(!a)return;
   const inNav=e.target.closest&&e.target.closest('#nav');
