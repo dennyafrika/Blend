@@ -11893,7 +11893,7 @@ html body:not(#fz) .sythumb:not(#x):not(#y){background-size:contain!important;ba
    if(e.style.height!==h+'px'){e.style.setProperty('height',h+'px','important');e.style.setProperty('min-height','0','important');e.style.setProperty('padding-top','0','important');e.style.setProperty('padding-bottom','0','important');e.style.setProperty('line-height','1','important');e.style.setProperty('box-sizing','border-box','important');e.style.setProperty('align-items','center','important')}
   })}catch(_){}
   busy=false}
- let t=null;const q=()=>{clearTimeout(t);t=setTimeout(run,60)};
+ const q=()=>run();/* synchronous: runs before the browser paints, so new bars never flash at full height */
  new MutationObserver(q).observe(document.body,{childList:true,subtree:true});
  setInterval(()=>{if(!document.hidden)run()},1500);[500,1500,3500].forEach(m=>setTimeout(run,m));
 })();
@@ -11909,7 +11909,8 @@ html body:not(#fz) .sythumb:not(#x):not(#y){background-size:contain!important;ba
  document.addEventListener('click',e=>{const sc=scroller(e.target);if(!sc||!e.target.closest('button,.chip,.pill,[role=tab]'))return;
   const k=key(sc),left=sc.scrollLeft;
   const fix=()=>{const c=find(k);if(!c)return;if(Math.abs(c.scrollLeft-left)>2)c.scrollLeft=left;reveal(c)};
-  [0,30,90,200,450,900].forEach(ms=>setTimeout(fix,ms));requestAnimationFrame(fix)},true);
+  window.__chipFix={fix,until:Date.now()+1200};[0,30,90,200,450,900].forEach(ms=>setTimeout(fix,ms));requestAnimationFrame(fix)},true);
+ new MutationObserver(()=>{const c=window.__chipFix;if(c&&Date.now()<c.until)c.fix()}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
