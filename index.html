@@ -8468,7 +8468,7 @@ storiesHTML=function(){
   const s=g.slides[g.slides.length-1],inn=b.querySelector('.in');if(!inn)return;
   let t;
   if(s.k==='image')t=`<span class="sythumb" style="background-image:url('${esc(s.u)}')"></span>`;
-  else if(s.k==='video')t=`<span class="sythumb"><video src="${esc(s.u)}#t=0.1" muted playsinline preload="metadata"></video><i class="syplay">▶</i></span>`;
+  else if(s.k==='video')t=`<span class="sythumb"><video src="${esc(s.u)}#t=0.1" muted loop autoplay playsinline preload="auto"></video><i class="syplay">▶</i></span>`;
   else t=`<span class="sythumb" style="background:${s.bg}"><b>Aa</b></span>`;
   inn.innerHTML=t+(g.slides.length>1?`<i class="sycnt">${g.slides.length}</i>`:'');
   const n=b.querySelector('.n');if(n&&g.u==='me')n.textContent='Your story';
@@ -10078,7 +10078,7 @@ const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{
  es.forEach(en=>{
   const v=en.target;
   if(en.isIntersecting&&en.intersectionRatio>=.55){if(eligible(v))start(v)}
-  else if(v.__ap&&!v.paused){v.__sp=true;v.pause();v.__ap=false;hint(v,false)}
+  else{delete v.dataset.user;if(v.__ap&&!v.paused){v.__sp=true;v.pause();v.__ap=false;hint(v,false)}}
  });
 },{threshold:[0,.55,1]}):null;
 function setup(v){
@@ -10086,7 +10086,7 @@ function setup(v){
  try{const s=v.getAttribute('src')||'';if(s&&s.indexOf('#t=')<0)v.setAttribute('src',s+'#t=0.1')}catch(e){}
  v.preload='auto';
  v.addEventListener('volumechange',()=>{if(Date.now()-(v.__pt||0)<600)return;if(v.muted){v.dataset.nosound='1';hint(v,false)}else hint(v,false)});
- v.addEventListener('pause',()=>{if(v.__sp){v.__sp=false;return}if(v.__ap&&!v.ended)v.dataset.user='1'});
+ v.addEventListener('pause',()=>{if(v.__sp){v.__sp=false;return}const T=window.__vtap;if(v.__ap&&!v.ended&&T&&T.v&&(T.v===v||T.v.contains(v)||v.contains(T.v))&&Date.now()-T.t<1500)v.dataset.user='1'});
  if(io)io.observe(v);
  ctl(v);spin(v);still(v);
 }
@@ -12342,4 +12342,12 @@ html body #app.cxpad :is(.post,article[data-pid]):not(.cxactive){-webkit-filter:
 html body #app.cxpad .cxactive{-webkit-filter:none;filter:none}
 </style>
 <style id="b227css">html body #app :is(.post,article[data-pid]){transition:none!important}</style>
+<script id="b228js">
+(function(){
+ document.addEventListener('pointerdown',e=>{window.__vtap={v:e.target,t:Date.now()}},true);
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.muted=true;v.defaultMuted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{try{v.pause()}catch(_){}}}),{threshold:[0,.4]}):null;
+ function scan(){document.querySelectorAll('.sythumb video').forEach(v=>{if(v.__b228)return;v.__b228=1;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');if(io)io.observe(v)})}
+ let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;scan()},150)}).observe(document.body,{childList:true,subtree:true});scan();
+})();
+</script>
 </body></html>
