@@ -8446,7 +8446,7 @@ function openReal(i,j){
  if(s.k==='video'){
   const v=$('#syvid');
   if(bar)bar.style.animationDuration='20s';
-  if(v){v.onloadedmetadata=()=>{if(bar)bar.style.animationDuration=Math.min(MAXV,v.duration||20)+'s'};v.onended=go;v.play&&v.play().catch(()=>{});S.timer=setTimeout(go,(MAXV+2)*1000)}
+  if(v){v.onloadedmetadata=()=>{if(bar)bar.style.animationDuration=Math.min(MAXV,v.duration||20)+'s'};v.onended=go;v.playsInline=true;{const q=v.play&&v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;v.play().catch(()=>{})})}const keep=setInterval(()=>{if(!document.body.contains(v)){clearInterval(keep);return}if(v.paused&&!v.ended&&!document.hidden&&!v.__hold)v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})},700);S.timer=setTimeout(go,(MAXV+2)*1000)}
  }else{if(bar)bar.style.animationDuration='5s';S.timer=setTimeout(go,5000)}
 }
 let SY_KEY='';
