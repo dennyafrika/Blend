@@ -11915,4 +11915,65 @@ html body:not(#fz) :is(.post>.ptext.big,.post :not(.pcard):not(.ptpos)>.ptext.bi
 /* a coloured/picture background only suits short text: past 25 words or 120 letters the post shows as plain text */
 window.__bgOK=function(p){const t=String((p&&p.text)||'').trim();return t.length<=120&&(t?t.split(/\s+/).length:0)<=25};
 </script>
+<script id="b218js">
+/* Visibility guard, part 2: anything sitting on a colour gradient (accent buttons, tabs, chips), icons, and controls that blend into their surroundings.
+   Whatever the theme, dark mode or accent colour, text and icons get the lightest or darkest ink that reads, and a faint ring appears if a control would melt into the page. */
+(function(){
+var busy=false,timer=0,marked=new Set();
+function parse(c){var m=(c||'').match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[ ,\/]+/).map(parseFloat);return{r:p[0],g:p[1],b:p[2],a:p.length>3&&!isNaN(p[3])?p[3]:1}}
+function lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)}
+function cr(a,b){var x=lum(a),y=lum(b);if(x<y){var t=x;x=y;y=t}return(x+.05)/(y+.05)}
+function over(fg,bg){var a=fg.a;return{r:fg.r*a+bg.r*(1-a),g:fg.g*a+bg.g*(1-a),b:fg.b*a+bg.b*(1-a),a:1}}
+/* backdrop -> list of possible colours behind (solid = 1 entry, gradient = its stops); null if a photo is behind */
+function backs(el){var st=[],n=el,stops=null;
+ while(n&&n.nodeType===1){var cs=getComputedStyle(n),bi=cs.backgroundImage;
+  if(bi&&bi!=='none'){if(/gradient/.test(bi)){var m=bi.match(/rgba?\([^)]+\)/g);var cs2=(m||[]).map(parse).filter(function(x){return x&&x.a>.5});if(cs2.length){stops=cs2;break}}return null}
+  var c=parse(cs.backgroundColor);if(c&&c.a>0){st.push(c);if(c.a>=.97)break}n=n.parentElement}
+ var base={r:255,g:255,b:255,a:1};for(var i=st.length-1;i>=0;i--)base=over(st[i],base);
+ if(stops)return {list:stops.map(function(s){return over(s,base)}),grad:true};return {list:[base],grad:false}}
+function minCr(c,list){var m=99;for(var i=0;i<list.length;i++){var v=cr(c,list[i]);if(v<m)m=v}return m}
+var WHITE={r:255,g:255,b:255,a:1},INK={r:17,g:17,b:24,a:1};
+function best(list){return minCr(WHITE,list)>=minCr(INK,list)?WHITE:INK}
+function css(c){return 'rgb('+c.r+','+c.g+','+c.b+')'}
+function vis(e){var r=e.getBoundingClientRect();if(!(r.width>0&&r.height>0&&r.bottom>-100&&r.top<innerHeight+100))return false;var cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>0}
+function restore(){marked.forEach(function(e){try{if(e.dataset.cg2s!==undefined){if(e.dataset.cg2s)e.setAttribute('style',e.dataset.cg2s);else e.removeAttribute('style');delete e.dataset.cg2s}}catch(_){}});marked.clear()}
+function mark(e){if(e.dataset.cg2s===undefined){e.dataset.cg2s=e.getAttribute('style')||'';marked.add(e)}}
+function paintIcons(root,ink){root.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse').forEach(function(s){var cs=getComputedStyle(s);
+  var st=cs.stroke!=='none'&&!/url/.test(cs.stroke),fl=cs.fill!=='none'&&!/url/.test(cs.fill);if(!st&&!fl)return;mark(s);
+  if(st)s.style.setProperty('stroke',css(ink),'important');if(fl)s.style.setProperty('fill',css(ink),'important')})}
+function pass(){
+ if(busy||window.__TGoff)return;busy=true;
+ try{restore();
+  var done=new Set();
+  /* 1. text anywhere that sits on a gradient */
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.nodeValue.trim()?1:2}}),n,els=[];
+  while((n=w.nextNode())){var e=n.parentElement;if(!e||done.has(e))continue;done.add(e);if(e.closest('svg,script,style,#fxDefs,[data-cgskip]'))continue;els.push(e);if(els.length>700)break}
+  els.forEach(function(e){if(!vis(e))return;var b=backs(e);if(!b||!b.grad)return;var cs=getComputedStyle(e),fg=parse(cs.color);if(!fg)return;fg.a*=+cs.opacity;
+   var worst=99;b.list.forEach(function(bg){var v=cr(over(fg,bg),bg);if(v<worst)worst=v});
+   if(worst<4.2){var ink=best(b.list);mark(e);e.style.setProperty('color',css(ink),'important');e.querySelectorAll('svg').forEach(function(s){paintIcons(s,ink)})}});
+  /* 2. icons (any background) */
+  var svgs=document.querySelectorAll('svg'),k=0;
+  for(var i=0;i<svgs.length&&k<500;i++){var s=svgs[i];if(s.closest('#fxDefs,[data-cgskip]')||!vis(s))continue;k++;
+   var sh=s.querySelector('path,circle,rect,line,polyline,polygon,ellipse');if(!sh)continue;var cs2=getComputedStyle(sh);
+   var col=cs2.stroke!=='none'&&!/url/.test(cs2.stroke)?cs2.stroke:(cs2.fill!=='none'&&!/url/.test(cs2.fill)?cs2.fill:null);var c=col&&parse(col);if(!c)continue;
+   var bb=backs(s.parentElement);if(!bb)continue;c.a*=+(cs2.strokeOpacity||1);
+   var worst2=99;bb.list.forEach(function(bg){var v=cr(over(c,bg),bg);if(v<worst2)worst2=v});
+   if(worst2<3){var ink2=best(bb.list);mark(s);paintIcons(s,ink2)}}
+  /* 3. controls that melt into what is around them get a faint ring */
+  var ctl=document.querySelectorAll('button,.chip,.mkbtn,.tool,.pill,[role=tab],#mkfab,#fabProxy,#mnu,.seg button,.mkseg button,.emask');k=0;
+  for(var j=0;j<ctl.length&&k<300;j++){var el=ctl[j];if(el.closest('#fxDefs,[data-cgskip]')||!vis(el))continue;var r=el.getBoundingClientRect();if(r.width<28||r.height<20)continue;
+   var own=backs(el),out=el.parentElement&&backs(el.parentElement);if(!own||!out||!own.grad)continue;k++;
+   var avg=own.list[Math.floor(own.list.length/2)];var low=99;out.list.forEach(function(o){var v=cr(avg,o);if(v<low)low=v});
+   if(low<1.35){mark(el);var dark=lum(out.list[0])<.4;el.style.setProperty('outline','1.5px solid '+(dark?'rgba(255,255,255,.55)':'rgba(0,0,0,.4)'),'important');el.style.setProperty('outline-offset','-1.5px','important')}}
+ }catch(e){}
+ busy=false}
+function sched(){if(timer)return;timer=setTimeout(function(){timer=0;pass()},450)}
+function start(){pass();
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});
+ new MutationObserver(function(){sched();setTimeout(pass,150)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-acc','data-pal','style','class']});
+ addEventListener('scroll',sched,{passive:true,capture:true});addEventListener('resize',sched);
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sched)}catch(e){}}
+if(document.readyState==='complete')setTimeout(start,2200);else addEventListener('load',function(){setTimeout(start,2200)});
+})();
+</script>
 </body></html>
