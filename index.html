@@ -11992,4 +11992,102 @@ html body:not(#fz) .rail .avb .plus:not(#x):not(#y) svg,html body:not(#fz) .rail
 .rts button.half{background:linear-gradient(90deg,#FFB629 50%,color-mix(in srgb,var(--muted) 55%,transparent) 50%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:1}
 .rtreel .rts button.half{background:linear-gradient(90deg,#FFB629 50%,rgba(255,255,255,.4) 50%);-webkit-background-clip:text;background-clip:text}
 </style>
+<style id="b222css">
+/* Create post: cleaner composer */
+html body:not(#fz) .fb .fbic small{display:none!important}
+html body:not(#fz) .fb .fbic [data-fb=pin],html body:not(#fz) .fb .fbic [data-fb=live]{display:none!important}
+html body:not(#fz) .fb .fbic button{min-width:0!important}
+html body:not(#fz) .fb #fbsbtn>span{font-size:0!important;line-height:0}
+html body:not(#fz) .fb #fbsbtn>span::before{content:"Fonts";font-size:15px;line-height:1.2;font-family:inherit;font-weight:700;letter-spacing:0}
+html body:not(#fz) .fb .fbaa,html body:not(#fz) .fb .fbsw{display:none!important}
+html body:not(#fz) #cxwrap .cxfonts,html body:not(#fz) #cxwrap .cxrow,html body:not(#fz) #cxwrap .cxrow2{display:none!important}
+.fbtools2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 2px 2px;position:relative}
+.fbtools2 .tb2{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--ink);display:grid;place-items:center;padding:0;flex:none}
+.fbtools2 .tb2 svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fbtools2 .tb2[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.fbtools2 .tb2.aa{font-weight:800;font-size:15px;letter-spacing:-.02em}
+.fbtools2 .tb2.col{background:conic-gradient(from 0deg,#ff3d8b,#ff8c3c,#ffd23c,#2bd96b,#2b8cff,#8a5cff,#ff3d8b);border:2px solid var(--surface)}
+.fbtools2 .aicb{margin-left:auto!important}
+.aasz{position:absolute;left:0;bottom:48px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:5}
+.aasz[hidden]{display:none}
+.aasz button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:800}
+.aasz .dots{display:flex;gap:5px;align-items:center}.aasz .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.aasz .dots i.on{background:var(--accent)}
+.aimenu{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 2px 2px}
+.aimenu[hidden]{display:none}
+.aimenu button{display:flex;align-items:center;gap:8px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:13.5px}
+.aimenu button svg{width:18px;height:18px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cxeb{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;z-index:4;padding:0}
+.cxeb svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script id="b222js">
+(function(){
+ const $=s=>document.querySelector(s),PT=()=>window.__PT;
+ const IC={
+  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+  live:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>',
+  evt:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+  edit:'<svg viewBox="0 0 24 24"><path d="M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13"/></svg>',
+  wand:'<svg viewBox="0 0 24 24"><path d="M5 19 15.5 8.5M15 3.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9zM19.5 11l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>',
+  img:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 9"/></svg>',
+  vid:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></svg>',
+  anim:'<svg viewBox="0 0 24 24"><path d="M5 5l14 7-14 7z"/><path d="M19 4v3M20.5 5.5h-3"/></svg>',
+  style:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.6-2.3H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="11" cy="7.5" r="1.1"/><circle cx="15.5" cy="8.5" r="1.1"/></svg>'
+ };
+ const SZ=['s','m','l','x'];
+ function build(){
+  const fb=$('.fb'),w=$('.fb .fbta');if(!fb||!w||fb.querySelector('.fbtools2'))return;
+  const row=document.createElement('div');row.className='fbtools2';
+  row.innerHTML='<button type="button" class="tb2 aa" data-t2="aa" aria-label="Text size" aria-expanded="false">Aa</button>'
+   +'<button type="button" class="tb2" data-t2="pin" aria-label="Location">'+IC.pin+'</button>'
+   +'<button type="button" class="tb2 col" data-t2="col" aria-label="Change colours"></button>'
+   +'<button type="button" class="tb2" data-t2="live" aria-label="Go live">'+IC.live+'</button>'
+   +'<button type="button" class="tb2" data-t2="evt" aria-label="Host an event">'+IC.evt+'</button>'
+   +'<div class="aasz" hidden><button type="button" data-t2="sm" aria-label="Smaller text">A−</button><span class="dots"><i></i><i></i><i></i><i></i></span><button type="button" data-t2="lg" aria-label="Bigger text">A+</button></div>';
+  w.after(row);
+  const ai=$('.fb .aicb');if(ai)row.appendChild(ai);
+  const menu=document.createElement('div');menu.className='aimenu';menu.hidden=true;
+  menu.innerHTML=[['write','wand','Write for me'],['pimg','img','Edit photo with AI'],['pvid','vid','Edit video with AI'],['anim','anim','Make an animation'],['gen','img','Generate an image'],['style','style','Restyle my picture']].map(a=>'<button type="button" data-ai2="'+a[0]+'">'+IC[a[1]]+'<span>'+a[2]+'</span></button>').join('');
+  row.after(menu);
+ }
+ function dots(){const p=PT(),i=SZ.indexOf((p&&p.ts&&p.ts.sz)||'m');document.querySelectorAll('.aasz .dots i').forEach((d,k)=>d.classList.toggle('on',k===i))}
+ function bump(dir){const p=PT();if(!p)return;
+  if(p.items&&p.items.length){const b=document.querySelector('#cxwrap [data-cx="'+(dir>0?'lg':'sm')+'"]');if(b)b.click();return}
+  const i=Math.max(0,Math.min(3,SZ.indexOf(p.ts.sz||'m')+dir));p.ts.sz=SZ[i];if(p.api&&p.api.draw)p.api.draw();dots()}
+ function cycle(){const p=PT();if(!p)return;
+  if(p.items&&p.items.length){const c=[...document.querySelectorAll('#cxwrap [data-cx="col"]')];if(!c.length)return;let i=c.findIndex(x=>x.getAttribute('aria-pressed')==='true');c[(i+1)%c.length].click();return}
+  const c=[...document.querySelectorAll('.fb .fbsw [data-fb=bg]')];if(!c.length)return;let i=c.findIndex(x=>x.getAttribute('aria-pressed')==='true');if(i<0)i=0;c[(i+1)%c.length].click()}
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t2]');
+  if(t){e.preventDefault();e.stopPropagation();const k=t.dataset.t2,pop=$('.aasz');
+   if(k==='aa'){pop.hidden=!pop.hidden;t.setAttribute('aria-expanded',!pop.hidden);dots()}
+   else if(k==='sm')bump(-1);else if(k==='lg')bump(1);
+   else{if(pop)pop.hidden=true;
+    if(k==='pin'){const b=$('.fb .fbic [data-fb=pin]');if(b)b.click()}
+    else if(k==='col')cycle();
+    else if(k==='live'){const b=$('.fb .fbic [data-fb=live]');if(b)b.click()}
+    else if(k==='evt'){const h=document.createElement('button');h.dataset.xo='host';h.style.display='none';document.body.appendChild(h);h.click();h.remove()}}
+   return}
+  const ai=e.target.closest('.fb .aicb');
+  if(ai&&!window.__aiWrite){e.preventDefault();e.stopImmediatePropagation();const m=$('.aimenu');if(m)m.hidden=!m.hidden;return}
+  const a=e.target.closest('[data-ai2]');
+  if(a){e.preventDefault();e.stopPropagation();const k=a.dataset.ai2,p=PT();
+   if(k==='write'){const b=$('.fb .aicb');$('.aimenu').hidden=true;if(b){window.__aiWrite=true;b.click();window.__aiWrite=false}return}
+   const has=p&&p.items&&p.items.length;
+   if((k==='pimg'||k==='pvid'||k==='style')&&!has){toast('Add a photo or video first, then use AI on it');return}
+   toast('AI picture, video and animation tools are coming soon');return}
+  /* tapping elsewhere closes the size bar */
+  if(!e.target.closest('.aasz')){const pop=$('.aasz');if(pop&&!pop.hidden){pop.hidden=true;const b=$('[data-t2=aa]');if(b)b.setAttribute('aria-expanded','false')}}
+ },true);
+ /* picture/video chosen -> crop and filters open by themselves; a small icon on the preview reopens them */
+ let prev=0;
+ function media(){
+  const p=PT();if(!p||!$('.fb')){prev=0;return}
+  const n=(p.items||[]).length;
+  if(n>prev){const it=p.items[n-1];if(it&&!it.__ae){it.__ae=1;setTimeout(()=>{const b=document.querySelector('#cxwrap [data-fb=edit]');if(b)b.click()},650)}}
+  prev=n;
+  const st=$('#cxst');if(st&&!st.querySelector('.cxeb')){const x=document.createElement('button');x.type='button';x.className='cxeb';x.dataset.fb='edit';x.dataset.i=p.cur||0;x.setAttribute('aria-label','Crop and filters');x.innerHTML=IC.edit;st.appendChild(x)}
+ }
+ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{build();media()}catch(_){}})}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
