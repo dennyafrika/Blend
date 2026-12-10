@@ -11960,7 +11960,7 @@ function pass(){
    var worst2=99;bb.list.forEach(function(bg){var v=cr(over(c,bg),bg);if(v<worst2)worst2=v});
    if(worst2<3){var ink2=best(bb.list);mark(s);paintIcons(s,ink2)}}
   /* 3. controls that melt into what is around them get a faint ring */
-  var ctl=document.querySelectorAll('button,.chip,.mkbtn,.tool,.pill,[role=tab],#mkfab,#fabProxy,#mnu,.seg button,.mkseg button,.emask');k=0;
+  var ctl=document.querySelectorAll('#nav button,#nav .emask');k=0;
   for(var j=0;j<ctl.length&&k<300;j++){var el=ctl[j];if(el.closest('#fxDefs,[data-cgskip]')||!vis(el))continue;var r=el.getBoundingClientRect();if(r.width<28||r.height<20)continue;
    var own=backs(el),out=el.parentElement&&backs(el.parentElement);if(!own||!out||!own.grad)continue;k++;
    var avg=own.list[Math.floor(own.list.length/2)];var low=99;out.list.forEach(function(o){var v=cr(avg,o);if(v<low)low=v});
@@ -11976,4 +11976,8 @@ function start(){pass();
 if(document.readyState==='complete')setTimeout(start,2200);else addEventListener('load',function(){setTimeout(start,2200)});
 })();
 </script>
+<style id="b219css">
+/* no dot under the selected bottom-bar icon */
+html body:not(#fz) nav#nav:not(#x):not(#y) button:not(#y)::after,html body:not(#fz) nav#nav:not(#x):not(#y) .emask:not(#y)::after{display:none!important;content:none!important}
+</style>
 </body></html>
