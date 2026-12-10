@@ -12485,15 +12485,15 @@ html body:not(#fz) .fb .fbtools2 .tb2.on{background:linear-gradient(155deg,rgba(
  const esc2=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const txt=()=>{const t=$('#newText');return (t&&t.value.trim())||'Your words'};
  function lum(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return .5;const n=parseInt(m[1],16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)}
- function setPrev(c,clear){const b=$('.fbpal .cprev');if(!b)return;if(media()){b.style.background='#222';b.style.color=clear?'#fff':c}else if(clear||!c){b.style.background='var(--surface2)';b.style.color='var(--ink)'}else{b.style.background=c;b.style.color=lum(c)>.45?'#111':'#fff'}}
+ function setPrev(c,clear){const b=$('.fbpal .cprev');if(!b)return;b.style.background=(clear||!c)?'var(--surface2)':c}
  let raf=0;
  function apply(c,clear){
   cur=c||cur;
   setPrev(clear?'':cur,clear);
-  const holder=media()?$('#cxwrap'):$('.fb .fbsw');if(!holder)return;
+  const holder=$('.fb .fbsw');if(!holder)return;
   const t=document.createElement('button');
-  if(media()){t.dataset.cx='col';t.dataset.c=clear?'#ffffff':cur}else{t.dataset.fb='bg';t.dataset.c=clear?'':cur}
-  t.hidden=true;holder.appendChild(t);window.__palApply=1;t.click();window.__palApply=0;t.remove();
+  t.dataset.fb='bg';t.dataset.c=clear?'':cur
+  t.hidden=true;holder.appendChild(t);window.__palApply=1;t.click();window.__palApply=0;t.remove();const ta=$('.fb .fbta');if(ta){if(clear)ta.style.removeProperty('--cbg');else ta.style.setProperty('--cbg',cur)}
  }
  const live=c=>{if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=0;apply(c)})};
  function render(){
@@ -12507,7 +12507,7 @@ html body:not(#fz) .fb .fbtools2 .tb2.on{background:linear-gradient(155deg,rgba(
   }else if(tab==='spec'){body='<div class="spec"><i></i></div>'}
   else{body='<div class="sl"><label>H<input type="range" min="0" max="360" value="'+H+'" data-s="h" style="background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></label><label>S<input type="range" min="0" max="100" value="'+S+'" data-s="s" style="background:linear-gradient(to right,'+hsl(H,0,L)+','+hsl(H,100,L)+')"></label><label>L<input type="range" min="5" max="95" value="'+L+'" data-s="l" style="background:linear-gradient(to right,#000,'+hsl(H,S,50)+',#fff)"></label></div>'}
   const rec=recents().map(c=>'<button data-c="'+c+'" style="background:'+c+'" aria-label="Saved colour"></button>').join('');
-  p.innerHTML='<div class="ph"><b>Colours</b><button class="cdone" data-pc="x" aria-label="Done">Done</button></div><div class="cprev"><span>'+esc2(txt())+'</span></div><div class="seg3"><button data-tab="grid" aria-pressed="'+(tab==='grid')+'">Grid</button><button data-tab="spec" aria-pressed="'+(tab==='spec')+'">Spectrum</button><button data-tab="sl" aria-pressed="'+(tab==='sl')+'">Sliders</button></div>'+body+'<div class="ft"><div class="crec">'+rec+'<button class="add" data-pc="save" aria-label="Save colour">+</button></div>'+(media()?'':'<button class="none" data-pc="none">No colour</button>')+'</div>';setPrev(cur);
+  p.innerHTML='<div class="ph"><b>Colours</b><button class="cdone" data-pc="x" aria-label="Done">Done</button></div><div class="cprev"></div><div class="seg3"><button data-tab="grid" aria-pressed="'+(tab==='grid')+'">Grid</button><button data-tab="spec" aria-pressed="'+(tab==='spec')+'">Spectrum</button><button data-tab="sl" aria-pressed="'+(tab==='sl')+'">Sliders</button></div>'+body+'<div class="ft"><div class="crec">'+rec+'<button class="add" data-pc="save" aria-label="Save colour">+</button></div>'+(media()?'':'<button class="none" data-pc="none">No colour</button>')+'</div>';setPrev(cur);
  }
  function hexg(g){const h=g.toString(16).padStart(2,'0');return '#'+h+h+h}
  function close(){const p=$('.fbpal');if(p)p.hidden=true}
@@ -12640,4 +12640,10 @@ html body:not(#fz) .fb .fbtools2 .tb2.on{background:linear-gradient(155deg,rgba(
  window.__openVE=open;
 })();
 </script>
+<style id="b242css">
+html body:not(#fz) .fb .fbta.bg{background:var(--cbg,var(--surface2))!important;transition:background .12s}
+html body:not(#fz) .fb .fbta.bg textarea,html body:not(#fz) .fb .fbta.bg #newText{color:inherit!important;-webkit-text-fill-color:currentColor!important;caret-color:currentColor;background:transparent!important}
+html body:not(#fz) .fb .fbta.bg textarea::placeholder{color:currentColor!important;-webkit-text-fill-color:currentColor!important;opacity:.6}
+html body:not(#fz) .fb .fbta.bg textarea{text-align:center}
+</style>
 </body></html>
