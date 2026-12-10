@@ -10139,8 +10139,9 @@ setInterval(ensure,1000);
 function stats(id){const a=A(),l=R.filter(r=>r.t===id),n=l.length,avg=n?l.reduce((s,r)=>s+r.v,0)/n:0;
  const me=a&&a.uid&&a.uid();const mine=me?(l.find(r=>r.u===me)||{}).v||0:0;return{n,avg,mine}}
 function html(id,own){
- const s=stats(id),shown=s.mine||Math.round(s.avg);
- let b='';for(let i=1;i<=5;i++)b+='<button type="button" data-rtv="'+i+'" class="'+(i<=shown?'on':'')+(s.mine?' mine':'')+'" role="radio" aria-checked="'+(s.mine===i)+'" aria-label="'+i+(i===1?' star':' stars')+'"'+(own?' disabled':'')+'>★</button>';
+ const s=stats(id);
+ /* the stars always show the average of everybody's ratings (filled to the nearest half star), never just your own */
+ let b='';for(let i=1;i<=5;i++){const f=s.n?Math.max(0,Math.min(1,s.avg-(i-1))):0,cls=f>=.75?'on':(f>=.25?'half':'');b+='<button type="button" data-rtv="'+i+'" class="'+cls+'" role="radio" aria-checked="'+(s.mine===i)+'" aria-label="'+i+(i===1?' star':' stars')+'"'+(own?' disabled':'')+'>★</button>'}
  const t=s.n?(s.avg.toFixed(1)+' · '+s.n+(s.n===1?' rating':' ratings')):(own?'No ratings yet':'Rate this');
  return '<div class="rtrow'+(own?' own':'')+'" data-rt="'+id+'" data-own="'+(own?1:0)+'"><span class="rts" role="radiogroup" aria-label="Star rating">'+b+'</span><span class="rtt">'+t+(s.mine?' · you gave '+s.mine:'')+'</span></div>';
 }
@@ -11986,5 +11987,9 @@ html body:not(#fz) .reeltag .srchbtn:not(#x):not(#y){background:var(--rsel,var(-
 html body:not(#fz) .reeltag .srchbtn:not(#x):not(#y) svg,html body:not(#fz) .reeltag .srchbtn:not(#x):not(#y) svg *{stroke:var(--accent-ink,#fff)!important;color:var(--accent-ink,#fff)!important}
 html body:not(#fz) .rail .avb .plus:not(#x):not(#y){background:var(--rsel,var(--grad))!important;background-origin:border-box!important;background-clip:border-box!important;border:2px solid transparent!important;box-shadow:var(--rselsh,none)!important;color:var(--accent-ink,#fff)!important}
 html body:not(#fz) .rail .avb .plus:not(#x):not(#y) svg,html body:not(#fz) .rail .avb .plus:not(#x):not(#y) svg *{stroke:var(--accent-ink,#fff)!important}
+</style>
+<style id="b221css">
+.rts button.half{background:linear-gradient(90deg,#FFB629 50%,color-mix(in srgb,var(--muted) 55%,transparent) 50%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:1}
+.rtreel .rts button.half{background:linear-gradient(90deg,#FFB629 50%,rgba(255,255,255,.4) 50%);-webkit-background-clip:text;background-clip:text}
 </style>
 </body></html>
