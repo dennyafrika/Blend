@@ -11557,7 +11557,7 @@ function gEnd(){
  if(o.mode==='grow'){(-o.d>60||v>.5)?expand():collapse()}
  else if(o.mode==='shrink'){(o.d>60||v>.5)?collapse():expand()}
  else if(o.mode==='close'){
-  if(o.d>100||v>.55){o.sh.style.transition='transform .2s ease-in';o.sh.style.transform='translateY(110%)';setTimeout(()=>{try{closeSheet()}catch(_){}o.sh.style.transform='';o.sh.style.transition=''},190)}
+  if(o.d>100||v>.55){{const a=document.getElementById('app');if(a)a.classList.remove('cxpad')}o.sh.style.transition='transform .2s ease-in';o.sh.style.transform='translateY(110%)';setTimeout(()=>{try{closeSheet()}catch(_){}o.sh.style.transform='';o.sh.style.transition=''},190)}
   else{o.sh.style.transition='transform .22s ease-out';o.sh.style.transform='';setTimeout(()=>{o.sh.style.transition=''},240)}
  }
 }
@@ -12341,4 +12341,5 @@ html body #scrim.cxp .sheet.cxsheet{-webkit-backdrop-filter:blur(22px) saturate(
 html body #app.cxpad :is(.post,article[data-pid]):not(.cxactive){-webkit-filter:blur(9px);filter:blur(9px);pointer-events:none}
 html body #app.cxpad .cxactive{-webkit-filter:none;filter:none}
 </style>
+<style id="b227css">html body #app :is(.post,article[data-pid]){transition:none!important}</style>
 </body></html>
