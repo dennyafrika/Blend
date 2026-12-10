@@ -11980,4 +11980,11 @@ if(document.readyState==='complete')setTimeout(start,2200);else addEventListener
 /* no dot under the selected bottom-bar icon */
 html body:not(#fz) nav#nav:not(#x):not(#y) button:not(#y)::after,html body:not(#fz) nav#nav:not(#x):not(#y) .emask:not(#y)::after{display:none!important;content:none!important}
 </style>
+<style id="b220css">
+/* Clips page: search button and the + ring use the same surface as the selected "Clips" tab */
+html body:not(#fz) .reeltag .srchbtn:not(#x):not(#y){background:var(--rsel,var(--grad))!important;background-origin:border-box!important;box-shadow:var(--rselsh,none)!important;border:0!important;color:var(--accent-ink,#fff)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body:not(#fz) .reeltag .srchbtn:not(#x):not(#y) svg,html body:not(#fz) .reeltag .srchbtn:not(#x):not(#y) svg *{stroke:var(--accent-ink,#fff)!important;color:var(--accent-ink,#fff)!important}
+html body:not(#fz) .rail .avb .plus:not(#x):not(#y){background:var(--rsel,var(--grad))!important;background-origin:border-box!important;background-clip:border-box!important;border:2px solid transparent!important;box-shadow:var(--rselsh,none)!important;color:var(--accent-ink,#fff)!important}
+html body:not(#fz) .rail .avb .plus:not(#x):not(#y) svg,html body:not(#fz) .rail .avb .plus:not(#x):not(#y) svg *{stroke:var(--accent-ink,#fff)!important}
+</style>
 </body></html>
