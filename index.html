@@ -4689,6 +4689,12 @@ function renderMarket(){
  ({shop:renderShop,jobs:renderJobs,svc:renderSvc})[t]();
 }
 const keepFocus=(id,fn)=>{const el=document.getElementById(id),pos=el?el.selectionStart:0;fn();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}};
+function pageOf(key,sig,l,per){M.pg=M.pg||{};const o=M.pg[key]||(M.pg[key]={n:1,sig:''});if(o.sig!==sig){o.sig=sig;o.n=1}const pages=Math.max(1,Math.ceil(l.length/per));if(o.n>pages)o.n=pages;if(o.n<1)o.n=1;return{items:l.slice((o.n-1)*per,o.n*per),n:o.n,pages}}
+function pagerHTML(key,p){
+ if(p.pages<2)return'';const set=new Set([1,p.pages,p.n-1,p.n,p.n+1]);const nums=[...set].filter(x=>x>=1&&x<=p.pages).sort((a,b)=>a-b);let h='',last=0;
+ nums.forEach(x=>{if(x-last>1)h+='<span class="pgdots">…</span>';h+='<button class="pgn" data-m="pg" data-k="'+key+'" data-n="'+x+'" aria-pressed="'+(x===p.n)+'" aria-label="Page '+x+'">'+x+'</button>';last=x});
+ return '<nav class="mkpager" aria-label="Pages"><button class="pgn pgarr" data-m="pg" data-k="'+key+'" data-n="'+(p.n-1)+'"'+(p.n<2?' disabled':'')+'>‹ Prev</button><span class="pgmid">'+h+'</span><button class="pgn pgarr" data-m="pg" data-k="'+key+'" data-n="'+(p.n+1)+'"'+(p.n>=p.pages?' disabled':'')+'>Next ›</button></nav><div class="pgof">Page '+p.n+' of '+p.pages+'</div>';
+}
 function shopList(){
  const q=M.q.trim().toLowerCase();
  let l=allL().filter(x=>(M.cat==='All'||x.cat===M.cat)&&inScope(x.pl,x.off)&&(!q||(x.t+' '+x.cat).toLowerCase().includes(q)));
@@ -4701,13 +4707,13 @@ function cardHTML(x){
  return `<div class="mkc" style="position:relative"><button class="mkheart ${sv?'on':''}" data-m="save" data-need="save items" data-id="${x.id}" aria-pressed="${sv}" aria-label="Save">${I('heart',18)}</button><button class="mkc" data-m="item" data-id="${x.id}" style="width:100%"><span class="mkth" style="${art(hue(x.id))}">${x.price===0?'<span class="mktag">FREE</span>':s.id?'<span class="mktag">VERIFIED</span>':''}${I(CICON[x.cat]||'tag',38,1.6)}</span><b>${R(x.price)}</b><span class="tt">${esc(x.t)}</span><small>${esc(PL[x.pl].n)} · ${km(dOf(x.pl,x.off))}</small></button></div>`;
 }
 function renderShop(){
- const l=shopList();
+ const l=shopList(),pg=pageOf('shop',[M.q,M.cat,M.sort,M.scope,M.rad,M.loc].join('|'),l,20);
  $('#mkbody').innerHTML=`<div class="mkbar"><label class="mksearch">${I('search',18)}<input id="mkq" placeholder="Search the market" value="${esc(M.q)}" autocomplete="off" aria-label="Search the market"></label><button class="mkbtn" data-m="sell">${I('plus',18)}Sell</button></div>
  <div class="cats">${CATS_.map(c=>`<button class="chip" data-m="cat" data-c="${c}" aria-pressed="${M.cat===c}">${c}</button>`).join('')}</div>
  <div class="mksort">${[['near','Nearest'],['low','Price: low to high'],['high','Price: high to low']].map(([k,v])=>`<button data-m="sort" data-k="${k}" aria-pressed="${M.sort===k}">${v}</button>`).join('')}</div>
  <div class="mkstrip">${I('shield',22)}<span><b>Blend Protect</b><small>Payment held until you get the item</small></span><button data-m="flagged">${FLAGGED.length} blocked today</button></div>
  <div class="mkcount">${l.length} item${l.length===1?'':'s'} ${M.scope==='near'?'within '+M.rad+' km of '+esc(PL[M.loc].n):M.scope==='country'?'in '+CTRY[PL[M.loc].c]:'worldwide'}</div>
- ${l.length?`<div class="mkgrid">${l.map(cardHTML).join('')}</div>`:`<div class="empty">Nothing here yet. Widen your area or search for something else.</div>`}`;
+ ${l.length?`<div class="mkgrid">${pg.items.map(cardHTML).join('')}</div>${pagerHTML('shop',pg)}`:`<div class="empty">Nothing here yet. Widen your area or search for something else.</div>`}`;
 }
 function jobList(){
  const J=M.jobs,q=J.q.trim().toLowerCase();
@@ -4726,13 +4732,13 @@ function jobCard(j){
 }
 function jobScopeText(){const J=M.jobs;return J.scope==='area'?'Within '+J.rad+' km of '+PL[M.loc].n:J.scope==='country'?'Anywhere in '+CTRY[J.country]:'Anywhere in the world'}
 function renderJobs(){
- const J=M.jobs,l=jobList();
+ const J=M.jobs,l=jobList(),pg=pageOf('jobs',JSON.stringify(J)+M.loc,l,10);
  $('#mkbody').innerHTML=`<div class="mkpref"><small>Your job search</small><b>${esc(J.field==='Any'?'Any field':J.field)} · ${esc(J.type==='Any'?'any type':J.type)}<br>${esc(jobScopeText())}${J.remote?' · remote included':''}</b><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mkbtn sm" data-m="jobprefs">${I('filter',16)}Set where and what</button><button class="mkbtn sm ghost" data-m="alert" data-need="get job alerts" aria-pressed="${J.alert}">${J.alert?'Alerts on':'Alert me'}</button></div></div>
  <div class="mkbar"><label class="mksearch">${I('search',18)}<input id="jq" placeholder="Search jobs or companies" value="${esc(J.q)}" autocomplete="off" aria-label="Search jobs"></label><button class="mkbtn ghost" data-m="postjob" data-need="post a job">${I('plus',18)}Post</button></div>
  <div class="cats">${JT.map(t=>`<button class="chip" data-m="jtype" data-k="${t}" aria-pressed="${J.type===t}">${t}</button>`).join('')}</div>
  <div class="mkstrip">${I('shield',22)}<span><b>Scam-checked listings</b><small>Real employers never charge to hire you</small></span><button data-m="jflagged">${JFLAG.length} blocked</button></div>
  <div class="mkcount">${l.length} job${l.length===1?'':'s'} match${l.length===1?'es':''}${M.applied.length?` · <button data-m="activity" data-act="apps" style="text-decoration:underline">${M.applied.length} application${M.applied.length===1?'':'s'}</button>`:''}</div>
- ${l.length?l.map(jobCard).join(''):`<div class="empty">No jobs match. Try a wider area, another country or Anywhere.</div>`}`;
+ ${l.length?pg.items.map(jobCard).join('')+pagerHTML('jobs',pg):`<div class="empty">No jobs match. Try a wider area, another country or Anywhere.</div>`}`;
 }
 function provCard(p){
  return `<button class="mkcard" data-m="prov" data-id="${p.id}"><span class="mkmono" style="background:hsl(${hue(p.n)} 0% 12%)">${esc(p.n[0])}</span><span class="t"><b>${esc(p.n)} <span class="mkv">${I('star',13)}${p.rating.toFixed(1)}</span></b><small>${esc(p.title)}</small><small>${esc(PL[p.pl].n)} · ${km(dOf(p.pl,Math.hypot(p.o[0],p.o[1])))} · ${p.avail==='Today'?'Available today':'Next: '+p.avail}</small><span class="pay">${esc(p.rate)}</span>${p.ver.slice(0,2).map(v=>`<span class="mkpill">${I('check',11)}${esc(v)}</span>`).join('')}</span></button>`;
@@ -4745,12 +4751,12 @@ function svcList(){
  return l;
 }
 function renderSvc(){
- const S2=M.svc,l=svcList();
+ const S2=M.svc,l=svcList(),pg=pageOf('svc',JSON.stringify(S2)+M.scope+M.rad+M.loc,l,10);
  $('#mkbody').innerHTML=`<div class="mkbar"><label class="mksearch">${I('search',18)}<input id="sq" placeholder="Plumber, tutor, cleaner…" value="${esc(S2.q)}" autocomplete="off" aria-label="Search services"></label><button class="mkbtn ghost" data-m="offersvc" data-need="offer a service">${I('plus',18)}Offer</button></div>
  <div class="cats">${SC.map(c=>`<button class="chip" data-m="scat" data-c="${c}" aria-pressed="${S2.cat===c}">${c}</button>`).join('')}</div>
  <div class="mksort">${[['near','Nearest'],['price','Cheapest'],['rating','Top rated']].map(([k,v])=>`<button data-m="ssort" data-k="${k}" aria-pressed="${S2.sort===k}">${v}</button>`).join('')}</div>
  <div class="mkcount">${l.length} provider${l.length===1?'':'s'} ${M.scope==='near'?'within '+M.rad+' km of '+esc(PL[M.loc].n):M.scope==='country'?'in '+CTRY[PL[M.loc].c]:'worldwide'}</div>
- ${l.length?l.map(provCard).join(''):`<div class="empty">No providers in this area yet. Widen your search.</div>`}`;
+ ${l.length?pg.items.map(provCard).join('')+pagerHTML('svc',pg):`<div class="empty">No providers in this area yet. Widen your search.</div>`}`;
 }
 
 /* ----- listing detail ----- */
@@ -4941,6 +4947,7 @@ document.addEventListener('click',e=>{
  case 'loc':locSheet();break;
  case 'lscope':optToggle(b);M.scope=b.dataset.k;$('#lrad').hidden=M.scope!=='near';break;
  case 'locgo':M.loc=$('#lp').value;M.rad=+$('#lr').value;persist();closeSheet();renderMarket();break;
+ case 'pg':{const o=M.pg&&M.pg[b.dataset.k];if(o){o.n=+b.dataset.n;({shop:renderShop,jobs:renderJobs,svc:renderSvc})[b.dataset.k]();const mb=document.getElementById('mkbody');if(mb){mb.scrollTop=0;try{mb.scrollIntoView({block:'start'})}catch(_){}}window.scrollTo(0,0)}break}
  case 'cat':M.cat=b.dataset.c;renderShop();break;
  case 'sort':M.sort=b.dataset.k;renderShop();break;
  case 'scat':M.svc.cat=b.dataset.c;renderSvc();break;
@@ -12861,4 +12868,13 @@ html body:not(#fz) .fb .fbta.hasm .cxgrip,html body:not(#fz) .fb .fbta.hasm .fbm
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
 })();
 </script>
+<style id="b248css">
+.mkpager{display:flex;align-items:center;justify-content:center;gap:6px;padding:16px 12px 4px;flex-wrap:wrap}
+.mkpager .pgmid{display:flex;gap:6px;align-items:center}
+.mkpager .pgn{min-width:40px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:15px}
+.mkpager .pgn[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+.mkpager .pgn:disabled{opacity:.4}
+.mkpager .pgdots{color:var(--ink);opacity:.6;padding:0 2px}
+.pgof{text-align:center;font-size:13px;color:var(--ink);opacity:.7;padding:6px 0 90px}
+</style>
 </body></html>
