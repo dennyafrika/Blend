@@ -6778,7 +6778,7 @@ function feedSync(){
   const mineP=p.uid===uid,key=mineP?'me':rid(p.uid),idl=rid(p.id);
   if(!mineP){P[key]=P[key]||{n:nameOf(p.uid),h:hOf(p.uid),c:hue(p.uid)};P[key].n=nameOf(p.uid);P[key].h=hOf(p.uid)}
   const o={id:idl,u:key,type:(p.vid?'video':p.img?'photo':'text'),t:rel(p.ts),text:p.text,c:hue(p.uid),likes:lk[p.id]||0,cc:st.comments.filter(c=>c.pid===p.id).length,rp:st.posts.filter(x=>x.q&&x.q.pid===p.id).length,q:p.q||null,co:p.co||[],comments:[],remote:true,doc:p.id,bg:p.bg,music:p.music,img:p.img,noCap:p.noCap,ts:p.tsx||undefined,mix:p.mix||undefined,media:(p.imgs&&p.imgs.length>1)?p.imgs.map(i=>({k:'p',img:i})):undefined};
-  if(p.vid){o.vfile={url:p.vid.u,name:p.vid.name};o.len=p.vid.len||'';o.media=[{k:'v',url:p.vid.u,name:p.vid.name,trim:p.vid.trim||undefined,crop:p.vid.crop||undefined,ovl:p.vid.ovl||undefined}];o.mix=p.vid.mix||p.mix||undefined}
+  if(p.vid){o.vfile={url:p.vid.u,name:p.vid.name};o.len=p.vid.len||'';o.media=(p.mset&&p.mset.length>1)?p.mset.map(x=>x.k==='p'?{k:'p',img:x.img}:{k:'v',url:x.u,name:x.name,trim:x.trim||undefined,crop:x.crop||undefined,ovl:x.ovl||undefined}):[{k:'v',url:p.vid.u,name:p.vid.name,trim:p.vid.trim||undefined,crop:p.vid.crop||undefined,ovl:p.vid.ovl||undefined}];o.mix=p.vid.mix||p.mix||undefined}
   if(mineP)synced.add(p.id),known.set('p'+p.id,p.text);
   add.push(o)
  });
@@ -6813,11 +6813,18 @@ function mirror(){
    try{
     if(!window.__SB||!__SB.upload)return;
     toast('Sharing your video… keep Blend open until it finishes.');
-    const bl=await (await fetch(p.vfile.url)).blob();
-    if(bl.size>52428800){toast('That video is over 50 MB, so only you can see it for now.');p.sync=false;p.noShare=true;return}
-    const u=await __SB.upload(new File([bl],p.vfile.name||'video',{type:bl.type||'video/mp4'}),'post');
-    const m0=(p.media&&p.media[0])||{};
-    await guard(()=>col('posts').doc().set({uid,text:String(p.text||'').slice(0,2000),ts:now(),tsx:(p.ts||null),mix:p.mix||null,music:p.music||null,vid:{u,name:p.vfile.name||'',len:p.len||'',trim:m0.trim||null,crop:m0.crop||null,ovl:m0.ovl||null}}));
+    const src=(p.media&&p.media.length)?p.media:[{k:'v',url:p.vfile.url,name:p.vfile.name}];
+    const mset=[];let tot=0,first=null;
+    for(const x of src){
+     if(x.k==='p'){if(tot+x.img.length<=700000){tot+=x.img.length;mset.push({k:'p',img:x.img})}continue}
+     if(!/^blob:/.test(x.url||'')){mset.push({k:'v',u:x.url,name:x.name||'',trim:x.trim||null,crop:x.crop||null,ovl:x.ovl||null});continue}
+     const bl=await (await fetch(x.url)).blob();
+     if(bl.size>52428800){toast('One video is over 50 MB, so it was left out of the shared post.');continue}
+     const u=await __SB.upload(new File([bl],x.name||'video',{type:bl.type||'video/mp4'}),'post');
+     const e={k:'v',u,name:x.name||'',trim:x.trim||null,crop:x.crop||null,ovl:x.ovl||null};mset.push(e);if(!first)first=e;
+    }
+    if(!first){p.sync=false;p.noShare=true;return}
+    await guard(()=>col('posts').doc().set({uid,text:String(p.text||'').slice(0,2000),ts:now(),tsx:(p.ts||null),mix:p.mix||null,music:p.music||null,vid:{u:first.u,name:first.name,len:p.len||'',trim:first.trim,crop:first.crop,ovl:first.ovl},mset:mset.length>1?mset:null}));
     toast('Your video is shared ✓');
    }catch(e){p.sync=false;p.noShare=true;toast('Could not share your video: '+((e&&(e.message||e.error))||'unknown error').toString().slice(0,80))}
   },350);
