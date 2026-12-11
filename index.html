@@ -8170,6 +8170,7 @@ function build(){
   +row('lang','globe','Language','Translate posts into',`<span class="hmpill">${esc(langName())} ▾</span>`)
   +row('int','star','Interests','What you see more of',`<span class="hmchips">${chips}</span>`)
   +(inn?row('details','user','Your Details','','<span class="hmpill">Add</span>'):'')
+  +row('glass','pal','Glass style','Auto picks what suits your device',`<span class="hmpill" id="hmgl">${(window.__GLASS&&window.__GLASS.label())||'Auto'}</span>`)
   +row('inv','share','Invite Friends','Share Blend with someone','<span class="hmpill">Copy</span>')
   +`</div>`;
  if(inn)h+=`<div class="hmsec">Account</div><div class="hmgrp">`+row('pass','key','Change Password','Choose a new password')+row('del','trash','Delete My Account','Remove your account and data')+row('out','out','Sign Out','Leave this account on this device')+`</div>`;
@@ -12975,10 +12976,57 @@ html body:not(#fz) .fb  #fbsbtn{background-image:url("data:image/svg+xml,%3Csvg 
 <style id="b259css">
 /* painted glass everywhere (no live blur). Kept on purpose: blur behind sheets (Create Post / comments) and the +N tile. Delete this block to go back. */
 html body:not(#fz) :is(nav#nav,.hamenu,.topbar .icons,.icons,#mkfab,#mnu,#haPlus,button.ib,.playbadge span,.clnew,.clback,.lkitem,.psbar,.rtreel,.reeltag .vsw button,#hback,#app.hidebar.navpop nav#nav>button,.fb .fbaudb,.fb #fbsbtn,.fb .fbtools2,.fb .fbtools2 *,#vmc .vb):not(#q1):not(#q2):not(#q3):not(#q4){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html body:not(#fz) .hamenu:not(#q1):not(#q2):not(#q3):not(#q4){background:rgba(58,56,70,.94)!important}
+html body:not(#fz) .hamenu:not(#q1):not(#q2):not(#q3):not(#q4){background:rgba(58,56,70,.98)!important}
 html[data-halo] body:not(#fz) nav#nav:not(#q1):not(#q2):not(#q3):not(#q4){background:color-mix(in srgb,var(--surface) 96%,transparent)!important}
 html body:not(#fz) #hback:not(#q1):not(#q2):not(#q3):not(#q4){background:color-mix(in srgb,var(--surface) 97%,transparent)!important}
 html body:not(#fz) :is(.clnew,.clback,.lkitem,.psbar,.rtreel,#vmc .vb,.playbadge span):not(#q1):not(#q2):not(#q3):not(#q4){background-color:rgba(0,0,0,.66)!important}
 html[data-halo] body:not(#fz) .reeltag .vsw button:not(#q1):not(#q2):not(#q3):not(#q4){background:rgba(20,15,32,.82)!important}
 </style>
+<style id="b260css">
+/* Auto glass: html.glass-real is added by b260js only on capable devices (or when chosen in Settings) */
+html.glass-real body:not(#fz) :is(nav#nav,.hamenu,.topbar .icons,.icons,#mkfab,#mnu,#haPlus,button.ib,.playbadge span,.clnew,.clback,.lkitem,.psbar,.rtreel,.reeltag .vsw button,#hback,#app.hidebar.navpop nav#nav>button,.fb .fbaudb,.fb #fbsbtn,.fb .fbtools2,.fb .fbtools2 *,#vmc .vb):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5){-webkit-backdrop-filter:blur(8px) saturate(1.4)!important;backdrop-filter:blur(8px) saturate(1.4)!important}
+html.glass-real body:not(#fz) :is(.fb .fbtools2 *,.fb .fbtools2 .tb2,.playbadge span):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5){-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+</style>
+<script id="b260js">
+(function(){
+ var H=document.documentElement,K='blend_glass',S='blend_glass_slow';
+ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+ function mode(){var m=ls(K);return m==='real'||m==='light'?m:'auto'}
+ function supports(){try{return CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)')}catch(e){return false}}
+ function capable(){
+  if(!supports())return false;
+  var n=navigator,c=n.connection||{};
+  if(c.saveData)return false;
+  try{if(matchMedia('(prefers-reduced-transparency: reduce)').matches)return false}catch(e){}
+  if(ls(S)==='1')return false;
+  var ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);
+  if(n.deviceMemory&&n.deviceMemory<4)return false;
+  var cores=n.hardwareConcurrency||0;
+  if(ios)return cores===0||cores>=4;
+  return cores>=6;
+ }
+ function apply(){var m=mode(),on=m==='real'?supports():m==='light'?false:capable();H.classList.toggle('glass-real',!!on);H.setAttribute('data-glass',on?'real':'light')}
+ apply();
+ /* auto mode: if the first scroll is choppy, fall back to painted glass and remember it */
+ var sampled=false;
+ document.addEventListener('scroll',function(){
+  if(sampled||mode()!=='auto'||!H.classList.contains('glass-real'))return;sampled=true;
+  var last=0,n=0,sum=0,t0=0,cap=0;
+  function f(t){if(last){var d=t-last;if(d<200){sum+=d;n++}}last=t;if(!t0)t0=t;
+   if(t-t0<1500)requestAnimationFrame(f);else if(n>20&&sum/n>26){ls(S,'1');apply()}}
+  requestAnimationFrame(f);
+ },{capture:true,passive:true});
+ var L={auto:'Auto',real:'Real',light:'Light'};
+ window.__GLASS={label:function(){return L[mode()]},mode:mode,
+  set:function(m){ls(K,m==='auto'?null:m);if(m==='auto')ls(S,null);apply()}};
+ /* Settings row: tap to cycle Auto -> Real -> Light */
+ document.addEventListener('click',function(e){
+  var r=e.target.closest&&e.target.closest('.hamenu [data-hm="glass"]');if(!r)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var next={auto:'real',real:'light',light:'auto'}[mode()];window.__GLASS.set(next);
+  var p=r.querySelector('#hmgl');if(p)p.textContent=L[next];
+  try{window.toast&&window.toast('Glass style: '+L[next])}catch(_){}
+ },true);
+})();
+</script>
 </body></html>
