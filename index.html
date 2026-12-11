@@ -7339,7 +7339,8 @@ const mwOf=x=>Math.max(30,Math.min(86,2*Math.min(x,100-x)));
 const POSG=(a,cur)=>`<div class="ptgrid" role="group" aria-label="Quick positions">${[[18,16],[50,16],[82,16],[18,50],[50,50],[82,50],[18,84],[50,84],[82,84]].map(([x,y])=>`<button data-pt="${a}" data-x="${x}" data-y="${y}" aria-label="Place ${y<30?'top':y>70?'bottom':'middle'} ${x<30?'left':x>70?'right':'centre'}" aria-pressed="${cur&&Math.abs(cur.x-x)<6&&Math.abs(cur.y-y)<6}"><i></i></button>`).join('')}</div>`;
 const PT={view:null,mode:'cap',items:[],cur:0,cropOpen:false,msq:'',ts:{f:'clean',sz:'m',al:'left',b:false,i:false,u:false,caps:false,c:null}};
 const CPs=()=>window.__PS.CP();
-const PRE=[['Original',{b:0,c:0,s:0,w:0}],['Bright',{b:25,c:8,s:10,w:0}],['Dark',{b:-28,c:15,s:0,w:0}],['Black & white',{b:0,c:10,s:-100,w:0}],['Warm',{b:5,c:0,s:12,w:35}],['Cool',{b:0,c:0,s:5,w:-35}],['Faded',{b:12,c:-22,s:-25,w:8}]];
+const FXT={vivid:{s:35,c:14,b:3},soft:{c:-14,b:8,fade:.1,tint:[6,2,0]},amber:{w:55,s:10,tint:[14,4,-10],fade:.06},dawn:{w:25,b:8,tint:[16,-2,8],fade:.12,vig:.18},bloom:{b:14,s:12,tint:[10,0,10],fade:.1,c:-8},cinema:{c:24,s:-12,tint:[-8,4,10],vig:.4,b:-6},retro:{sepia:.45,c:10,fade:.22,vig:.3,tint:[8,0,-4]},fade:{c:-24,s:-20,fade:.22,b:8},mono:{gray:1,c:12},noir:{gray:1,c:38,b:-10,vig:.45},cool:{w:-40,s:6,tint:[-6,2,12]},warm:{w:40,s:10},chrome:{c:26,s:20,b:-2,fade:.04},dusk:{b:-12,w:15,tint:[10,-6,16],vig:.3,c:10},fresh:{b:10,s:22,tint:[-6,10,2],c:6},sepia:{sepia:.9,c:6},drama:{c:45,s:-8,b:-8,vig:.35}};
+const PRE=[['Original',{b:0,c:0,s:0,w:0}]].concat([['Vivid','vivid'],['Soft','soft'],['Amber','amber'],['Dawn','dawn'],['Bloom','bloom'],['Cinema','cinema'],['Retro','retro'],['Fade','fade'],['Mono','mono'],['Noir','noir'],['Cool','cool'],['Warm','warm'],['Chrome','chrome'],['Dusk','dusk'],['Fresh','fresh'],['Sepia','sepia'],['Drama','drama']].map(([n,k])=>[n,{b:0,c:0,s:0,w:0,f:k}]));
 const AR=[['Original',0],['1:1',1],['4:5',.8],['3:4',.75],['16:9',16/9],['9:16',9/16]];
 const COLS=['#ffffff','#111111','#ff3d8b','#ff7a2f','#ffc933','#12b886','#2b8cff','#7c4dff'];
 const FONTS={clean:['Clean','system-ui,-apple-system,"Segoe UI",Roboto,sans-serif','500','none'],serif:['Serif','Georgia,"Times New Roman",serif','500','none'],mono:['Mono','ui-monospace,Menlo,Consolas,monospace','500','none'],heavy:['Heavy','"Arial Black",Impact,sans-serif','900','none'],script:['Script','"Brush Script MT","Segoe Script","Snell Roundhand",cursive','400','none'],marker:['Marker','"Marker Felt","Comic Sans MS","Chalkboard SE",cursive','700','none'],type:['Typewriter','"Courier New",Courier,monospace','700','none'],elegant:['Elegant','Palatino,"Palatino Linotype","Book Antiqua",serif','500','none'],tall:['Tall','Impact,"Arial Narrow",sans-serif','400','uppercase'],round:['Rounded','"Trebuchet MS","Hiragino Maru Gothic ProN",sans-serif','700','none']};
@@ -7352,11 +7353,18 @@ const fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t
 const cur=()=>PT.items[PT.cur];
 /* ---------- picture maths ---------- */
 function adjust(cv,a){
- if(!a.b&&!a.c&&!a.s&&!a.w)return;
- const x=cv.getContext('2d'),im=x.getImageData(0,0,cv.width,cv.height),d=im.data,br=a.b*2.55,ct=1+a.c/100,sat=1+a.s/100,wr=a.w*0.5;
- for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];
+ const F=a.f&&FXT[a.f]||{};
+ if(!a.b&&!a.c&&!a.s&&!a.w&&!a.f)return;
+ const x=cv.getContext('2d'),W=cv.width,H=cv.height,im=x.getImageData(0,0,W,H),d=im.data,br=(a.b+(F.b||0))*2.55,ct=1+(a.c+(F.c||0))/100,sat=1+(a.s+(F.s||0))/100,wr=(a.w+(F.w||0))*0.5,
+  gy=F.gray||0,sp=F.sepia||0,fd=F.fade||0,T=F.tint||[0,0,0],vg=F.vig||0,cx=W/2,cy=H/2,md=Math.sqrt(cx*cx+cy*cy);
+ for(let i=0,p=0;i<d.length;i+=4,p++){let r=d[i],g=d[i+1],b=d[i+2];
   r=(r-128)*ct+128+br;g=(g-128)*ct+128+br;b=(b-128)*ct+128+br;const l=.299*r+.587*g+.114*b;
   r=l+(r-l)*sat+wr;g=l+(g-l)*sat+wr*.2;b=l+(b-l)*sat-wr;
+  if(gy){const k=.299*r+.587*g+.114*b;r+=(k-r)*gy;g+=(k-g)*gy;b+=(k-b)*gy}
+  if(sp){const nr=.393*r+.769*g+.189*b,ng=.349*r+.686*g+.168*b,nb=.272*r+.534*g+.131*b;r+=(nr-r)*sp;g+=(ng-g)*sp;b+=(nb-b)*sp}
+  r+=T[0];g+=T[1];b+=T[2];
+  if(fd){r=r*(1-fd)+fd*70;g=g*(1-fd)+fd*70;b=b*(1-fd)+fd*70}
+  if(vg){const px=p%W,py=(p/W)|0,dx=px-cx,dy=py-cy,q=Math.sqrt(dx*dx+dy*dy)/md,m=1-vg*q*q;r*=m;g*=m;b*=m}
   d[i]=r<0?0:r>255?255:r;d[i+1]=g<0?0:g>255?255:g;d[i+2]=b<0?0:b>255?255:b}
  x.putImageData(im,0,0);
 }
@@ -12582,7 +12590,7 @@ html body:not(#fz) .fb .fbtools2 .tb2.on{background:linear-gradient(155deg,rgba(
  const P=()=>window.__PT;
  const ADJ=[['b','Brightness'],['c','Contrast'],['s','Colour'],['w','Warmth']];
  function paint(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const cv=$('#ve canvas');if(cv&&it&&it.k==='p')P().renderItem(it,cv,900,false)})}
- function eq(a,b){return ['b','c','s','w'].every(k=>(a[k]||0)===(b[k]||0))}
+ function eq(a,b){return ['b','c','s','w'].every(k=>(a[k]||0)===(b[k]||0))&&(a.f||'')===(b.f||'')}
  function filters(){
   const r=P().PRE.map(([n,ad],i)=>'<button class="vf" data-vf="'+i+'" aria-pressed="'+eq(it.adj,ad)+'"><canvas width="68" height="68"></canvas>'+n+'</button>').join('');
   return '<div class="vrow">'+r+'</div>';
@@ -12831,4 +12839,19 @@ html body:not(#fz) .fb .fbta.hasm .cxgrip,html body:not(#fz) .fb .fbta.hasm .fbm
 #vfc i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.6)}
 #vfc i[data-h=nw]{left:0;top:0}#vfc i[data-h=ne]{left:100%;top:0}#vfc i[data-h=sw]{left:0;top:100%}#vfc i[data-h=se]{left:100%;top:100%}
 </style>
+<style id="b246css">
+#vfc i{width:40px;height:40px;margin:-20px}
+#vfc i::after{inset:4px;background-color:#fff;background-repeat:no-repeat;background-position:center;background-size:20px 20px}
+#vfc i[data-h=nw]::after,#vfc i[data-h=se]::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 5l14 14M5 5h6M5 5v6M19 19h-6M19 19v-6'/></svg>")}
+#vfc i[data-h=ne]::after,#vfc i[data-h=sw]::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M19 5L5 19M19 5h-6M19 5v6M5 19h6M5 19v-6'/></svg>")}
+</style>
+<script id="b246js">
+(function(){
+ /* collage videos: play quietly in their own frame while on screen; never the "+N" tile */
+ const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting&&en.intersectionRatio>=.5){const q=v.play();if(q&&q.catch)q.catch(()=>{})}else v.pause()}),{threshold:[0,.5,1]});
+ function scan(){document.querySelectorAll('.pmg .pgt video:not([data-gv])').forEach(v=>{v.dataset.gv='1';if(v.closest('.pgt').querySelector('.pgmore'))return;v.muted=true;v.loop=true;v.setAttribute('muted','');v.setAttribute('loop','');v.playsInline=true;
+  const ts=+(v.getAttribute('src')||'').split('#t=')[1]||0;v.addEventListener('loadedmetadata',()=>{try{v.currentTime=ts||.1}catch(_){}},{once:true});io.observe(v)})}
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
+})();
+</script>
 </body></html>
