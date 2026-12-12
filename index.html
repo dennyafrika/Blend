@@ -2899,7 +2899,7 @@ list:'<path d="M4 6h16M4 12h16M4 18h10"/>'
 };
 const I=(n,s=22,sw=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'K':String(n);
+const fmt=n=>(n=+n||0)>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'K':String(n);
 const tagify=t=>esc(t).replace(/#(\w+)/g,'<span class="tag">#$1</span>');
 
 const P={
@@ -13373,6 +13373,8 @@ html body:not(#fz) .av.live:not(#a){position:relative;overflow:visible!important
    return{id:x.id,tag:'Event nearby',html:()=>'<div class="fcb"><span class="fcm">'+I('mappin',22)+'</span><span class="t"><b>'+esc(x.title)+'</b><small>'+esc(x.place)+' · '+esc(x.t)+'</small><small>'+esc(x.text||'')+'</small></span><button class="fcgo" data-fc="explore">See</button></div>'}},
   people(used){const f=Object.keys(P).filter(u=>u!=='me'&&!S.following.has(u));if(f.length<1)return null;const ps=shuffle(f).slice(0,3);
    return{id:'ppl'+ps.join(','),tag:'People to follow',html:()=>'<div class="fcpeople">'+ps.map(u=>'<div class="row">'+av(u,38)+'<span class="t" style="flex:1;min-width:0"><b>'+esc(P[u].n)+'</b><br><small style="color:var(--muted)">@'+esc(P[u].h)+'</small></span><button class="fcgo" style="padding:7px 12px" data-a="follow" data-u="'+u+'">'+(S.following.has(u)?'Following':'Follow')+'</button></div>').join('')+'</div>'}},
+  clips(used){const l=REELS.filter(r=>!used.has('clip'+r.id));if(!l.length)return null;const a=shuffle(l.slice()).slice(0,3);
+   return{id:'clips'+a.map(r=>r.id).join(','),tag:'Clips',html:()=>{a.forEach(r=>used.add('clip'+r.id));return '<div class="fcclips">'+a.map(r=>'<button class="fcclip" data-fcclip="'+r.id+'" style="--h:'+r.c+'" aria-label="Watch clip: '+esc(r.cap)+'"><span class="pl">▶</span><span class="cp">'+esc(r.cap)+'</span><small>@'+esc((P[r.u]||{}).h||'')+'</small></button>').join('')+'</div>'}}},
   stories(used){if(!STORIES.length)return null;return{id:'stories',tag:'Stories',html:()=>{const b=document.createElement('div');b.innerHTML=storiesHTML();[...b.querySelectorAll('.story')].forEach(x=>{if(x.dataset.a!=='story')x.remove()});[...b.querySelectorAll('.story')].slice(8).forEach(x=>x.remove());return '<div class="fcstories">'+[...b.querySelectorAll('.story')].map(x=>x.outerHTML).join('')+'</div>'}}},
  };
  const order=shuffle(Object.keys(T));
@@ -13615,7 +13617,7 @@ html body .hamenu .hmthm .hmt,html body .hamenu .hmr .hmt b{font-size:15px!impor
 </style>
 <script id="b275js">
 (function(){
-const TYPES=[['stream','Live streams'],['job','Jobs'],['service','Services'],['shop','Things for sale'],['event','Events nearby'],['people','People to follow'],['stories','Stories']];
+const TYPES=[['clips','Clips'],['stream','Live streams'],['job','Jobs'],['service','Services'],['shop','Things for sale'],['event','Events nearby'],['people','People to follow'],['stories','Stories']];
 const off=()=>{try{return new Set(JSON.parse(localStorage.getItem('blend_fcoff')||'[]'))}catch(_){return new Set()}};
 const sv=s=>{try{localStorage.setItem('blend_fcoff',JSON.stringify([...s]))}catch(_){}};
 const stats=()=>{try{return JSON.parse(localStorage.getItem('blend_fcstats')||'{}')}catch(_){return{}}};
@@ -13671,6 +13673,86 @@ async function push(){
  try{await a.col('prefs').doc(u).set({v:snap(),ts});localStorage.setItem('blend_prefs_ts',String(ts))}catch(_){last=''}
 }
 setTimeout(init,5000);setInterval(push,10000);
+})();
+</script>
+<style id="b278css">
+.av.hasdot{overflow:visible!important}
+.av .adot{position:absolute;right:-1px;bottom:-1px;width:26%;min-width:9px;max-width:15px;aspect-ratio:1;border-radius:50%;background:#2fd573;border:2px solid var(--surface,#fff);box-shadow:0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
+@keyframes ringpop{0%{filter:brightness(1.5) saturate(1.4);transform:scale(.94)}60%{transform:scale(1.04)}100%{filter:none;transform:none}}
+.story .ring:not(.me){animation:ringpop .8s cubic-bezier(.2,.9,.3,1.2) 1}
+@media (prefers-reduced-motion:reduce){.story .ring:not(.me){animation:none}}
+</style>
+<script id="b278js">
+(function(){
+const api=()=>window.__BK&&window.__BK.api;
+/* ---------- Active now (shown only if both sides allow it) ---------- */
+const PK='blend_active',showOn=()=>{try{return localStorage.getItem(PK)!=='0'}catch(_){return true}};
+let pres={};
+async function load(){const a=api();if(!a||!a.uid||!a.uid()||document.hidden)return;try{const s=await a.col('presence').get();const o={};s.docs.forEach(d=>{o[d.id]=d.data()});pres=o;dots()}catch(_){}}
+async function beat(){if(document.hidden)return;const a=api(),u=a&&a.uid&&a.uid();if(!u)return;try{await a.col('presence').doc(u).set({seen:showOn()?Date.now():0,hide:!showOn()})}catch(_){}}
+const isOn=u=>{const r=pres[u];return !!(r&&!r.hide&&r.seen&&Date.now()-r.seen<300000)};
+function dots(){document.querySelectorAll('.av[data-u^="r_"]').forEach(e=>{const on=isOn(e.dataset.u.slice(2)),d=e.querySelector(':scope>.adot');if(on&&!d){e.classList.add('hasdot');if(getComputedStyle(e).position==='static')e.style.position='relative';const i=document.createElement('i');i.className='adot';i.setAttribute('aria-hidden','true');e.appendChild(i)}else if(!on&&d){d.remove();e.classList.remove('hasdot')}})}
+let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;try{dots()}catch(_){}},200)}).observe(document.body,{childList:true,subtree:true});
+setTimeout(()=>{beat();load()},6000);setInterval(beat,120000);setInterval(load,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){beat();load()}});
+/* settings switch (under Plain timeline) */
+const put=()=>{const pl=document.querySelector('.hamenu .hmthm[data-pl]');if(!pl||document.querySelector('.hamenu .hmthm[data-ac]'))return;
+ const r=document.createElement('div');r.className='hmthm';r.dataset.ac='1';r.setAttribute('role','switch');r.tabIndex=0;r.setAttribute('aria-label','Show when I am active');r.setAttribute('aria-checked',String(showOn()));
+ r.innerHTML='<span class="hmt">Show when I’m active</span><span class="tsw"><i></i></span>';
+ const go=e=>{e.preventDefault();e.stopPropagation();try{localStorage.setItem(PK,showOn()?'0':'1')}catch(_){}r.setAttribute('aria-checked',String(showOn()));beat()};
+ r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e)});pl.insertAdjacentElement('afterend',r)};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+/* ---------- Data savers: lazy images, light video preloading ---------- */
+const lazy=()=>{document.querySelectorAll('img:not([loading]):not(#splash img)').forEach(i=>{if(i.closest('#story,#splash,#wel'))return;i.loading='lazy';i.decoding='async'});
+ document.querySelectorAll('video:not([data-sv])').forEach(v=>{v.dataset.sv='1';if(!v.autoplay&&v.preload!=='none')v.preload='metadata'})};
+let lt=0;new MutationObserver(()=>{if(lt)return;lt=setTimeout(()=>{lt=0;try{lazy()}catch(_){}},250)}).observe(document.body,{childList:true,subtree:true});lazy();
+})();
+</script>
+<style id="b279css">
+.fcclips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fcclip{position:relative;aspect-ratio:9/14;border-radius:16px;border:0;padding:8px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,hsl(var(--h) 70% 52%),hsl(calc(var(--h) + 40) 60% 28%))}
+.fcclip .pl{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;font-size:11px}
+.fcclip .cp{font-weight:800;font-size:12px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.fcclip small{font-size:10.5px;opacity:.9}
+.fcclip:active{transform:scale(.97)}
+.note[hidden],.dmrow[hidden],.thread[hidden]{display:none!important}
+.pgmore{display:block;margin:10px auto;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.av.hasimg{color:transparent!important;background-size:cover!important;background-position:center!important}
+</style>
+<script id="b279js">
+(function(){
+const api=()=>window.__BK&&window.__BK.api;
+/* ---------- clip cards ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fcclip]');if(!b)return;e.preventDefault();e.stopPropagation();try{window.__CL.openClips(b.dataset.fcclip)}catch(_){}
+ try{const s=JSON.parse(localStorage.getItem('blend_fcstats')||'{}');s.clips=(s.clips||0)+1;localStorage.setItem('blend_fcstats',JSON.stringify(s))}catch(_){}},true);
+/* ---------- 10 at a time on long lists (alerts, messages) ---------- */
+const SEL='.note,.dmrow,.thread',N=10;
+function pg(){
+ const seen=new Set();
+ document.querySelectorAll(SEL).forEach(it=>{const par=it.parentElement;if(!par||seen.has(par))return;seen.add(par);
+  const items=[...par.children].filter(c=>c.matches(SEL));
+  if(items.length<=N){par.querySelectorAll(':scope>.pgmore').forEach(x=>x.remove());return}
+  if(par.__pgn==null||par.__cnt!==items.length){par.__cnt=items.length;if(par.__pgn==null)par.__pgn=N}
+  items.forEach((c,i)=>{c.hidden=i>=par.__pgn});
+  let b=par.querySelector(':scope>.pgmore');const left=items.length-par.__pgn;
+  if(left<=0){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.type='button';b.className='pgmore';b.addEventListener('click',e=>{e.stopPropagation();par.__pgn+=N;pg()});par.appendChild(b)}
+  b.textContent='Show '+Math.min(N,left)+' more ('+left+' left)'});
+}
+let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;try{pg()}catch(_){}},150)}).observe(document.body,{childList:true,subtree:true});
+/* ---------- profile photo follows you across devices ---------- */
+let pics={},lastSig='';
+const small=(d)=>new Promise(res=>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');const s=Math.min(i.width,i.height);x.drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,96,96);res(c.toDataURL('image/jpeg',.72))}catch(_){res('')}};i.onerror=()=>res('');i.src=d});
+async function pubPic(){
+ const a=api(),u=a&&a.uid&&a.uid();if(!u)return;let A=null;try{A=window.__ACCT.get()}catch(_){}
+ const d=(A&&A.pers&&A.pers.pic)||'';const sig=d?d.length+':'+d.slice(-24):'';if(sig===lastSig)return;
+ const v=d?await small(d):'';if(d&&!v)return;lastSig=sig;
+ try{await a.col('pics').doc(u).set({d:v,ts:Date.now()})}catch(_){lastSig='?'}
+}
+async function loadPics(){const a=api();if(!a||!a.uid||!a.uid()||document.hidden)return;try{const s=await a.col('pics').get();const o={};s.docs.forEach(d=>{const v=d.data();if(v&&v.d)o[d.id]=v.d});pics=o;paint()}catch(_){}}
+function paint(){document.querySelectorAll('.av[data-u^="r_"]').forEach(e=>{const u=e.dataset.u.slice(2),d=pics[u];if(d){if(e.__pic!==d){e.__pic=d;e.style.backgroundImage='url("'+d+'")';e.classList.add('hasimg')}}else if(e.__pic){e.__pic=null;e.style.backgroundImage='';e.classList.remove('hasimg')}})}
+let pt=0;new MutationObserver(()=>{if(pt)return;pt=setTimeout(()=>{pt=0;try{paint()}catch(_){}},200)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pubPic();loadPics()}});setTimeout(()=>{pubPic();loadPics()},7000);setInterval(pubPic,15000);setInterval(loadPics,300000);
 })();
 </script>
 </body></html>
