@@ -13381,4 +13381,28 @@ html body:not(#fz) .av.live:not(#a){position:relative;overflow:visible!important
  window.__FEEDCARDS={types:T,order,refresh:cards,register(name,fn){T[name]=fn;order.push(name)}};
 })();
 </script>
+<style id="b269css">
+/* Design polish: quiet touch feedback, springy sheets, desktop hover, steadier numbers. Nothing here changes layout or behaviour. */
+:root{--spring:cubic-bezier(.22,1.15,.36,1)}
+html{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--accent,#7c4dff) 28%,transparent)}
+html body:not(#fz) :is(.act,.chip,.pill,.go,.fbtn,.rc,.mkcard,.mkc,.lcard,.gift,.fcgo,.story,.tb2,.mkbtn,.cat,.pgn):not(#a){transition:transform .16s var(--spring),box-shadow .16s ease,filter .16s ease;touch-action:manipulation}
+html body:not(#fz) :is(.act,.chip,.pill,.go,.fbtn,.rc,.mkcard,.mkc,.lcard,.gift,.fcgo,.story,.tb2,.mkbtn,.pgn):not(#a):active{transform:scale(.965)}
+html body:not(#fz) :is(.post,.fcard,.mkcard):not(#a){transition:box-shadow .2s ease,transform .2s var(--spring)}
+.sheet{animation:sheetup .34s var(--spring)}
+@keyframes sheetup{from{transform:translateY(46px);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+html body :is(.act,.views,.fct,.lview,.pgn,.lheat,.stats b,.mkcount){font-variant-numeric:tabular-nums}
+.scroll{overscroll-behavior:contain}
+@media (hover:hover) and (pointer:fine){
+ html body:not(#fz) :is(.act,.chip,.pill,.go,.fbtn,.rc,.fcgo,.mkbtn,.pgn,.tb2,.gift):not(#a):not(:disabled):hover{filter:brightness(1.05)}
+ html body:not(#fz) :is(.post,.fcard,.mkcard,.lcard):not(#a):hover{box-shadow:0 10px 26px rgba(40,30,90,.12)}
+ html body:not(#fz) :is(.mkcard,.lcard,.rc,.gift):not(#a):hover{transform:translateY(-1px)}
+ .scroll{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent}
+}
+@media (prefers-reduced-motion:reduce){
+ html body:not(#fz) :is(.act,.chip,.pill,.go,.fbtn,.rc,.mkcard,.mkc,.lcard,.gift,.fcgo,.story,.tb2,.mkbtn,.pgn,.post,.fcard):not(#a){transition:none}
+ html body:not(#fz) :is(.act,.chip,.pill,.go,.fbtn,.rc,.mkcard,.mkc,.lcard,.gift,.fcgo,.story,.tb2,.mkbtn,.pgn):not(#a):active{transform:none}
+ .sheet{animation:none}
+}
+</style>
 </body></html>
