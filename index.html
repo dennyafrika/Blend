@@ -4332,10 +4332,11 @@ function save(){try{localStorage.setItem('blend-look',JSON.stringify(L))}catch(_
 function apply(){
  if(L.pal){root.setAttribute('data-pal','1');root.style.setProperty('--pal',L.pal);root.style.setProperty('--pstr',L.str)}
  else{root.removeAttribute('data-pal');root.style.removeProperty('--pal');root.style.setProperty('--pstr',0)}
- if(L.acc&&/^#[0-9a-f]{6}$/i.test(L.acc)){const n=parseInt(L.acc.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,lum=(.299*r+.587*g+.114*b)/255;
-  root.setAttribute('data-acc','1');root.style.setProperty('--ac',L.acc);root.style.setProperty('--acink',lum>.62?'#111111':'#ffffff')}
- else{root.removeAttribute('data-acc');root.style.removeProperty('--ac');root.style.removeProperty('--acink')}
+ {const AC=(L.acc&&/^#[0-9a-f]{6}$/i.test(L.acc))?L.acc:'#5ab4ff';const n=parseInt(AC.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,lum=(.299*r+.587*g+.114*b)/255;
+  root.setAttribute('data-acc','1');root.style.setProperty('--ac',AC);root.style.setProperty('--acink',lum>.62?'#111111':'#ffffff')}
  root.style.setProperty('--aop',L.aop/100);
+ if(L.tc){root.dataset.ltc=L.tc==='rainbow'?'r':'1';root.style.setProperty('--ltc',L.tc)}else{delete root.dataset.ltc;root.style.removeProperty('--ltc')}
+ if(L.font)root.style.setProperty('--ltf',L.font);else root.style.removeProperty('--ltf');
  ['--font-display','--font-body','--font-mono'].forEach(k=>{if(L.font)root.style.setProperty(k,L.font);else root.style.removeProperty(k)});
 }
 apply();
@@ -4344,7 +4345,7 @@ function sheet(){
  openSheet(`<h3>Look and feel</h3><div class="lb"><div class="create">
  <div class="palprev"><b>Preview: the quick brown fox</b><small>Posts, names and messages use these colours and this writing style.</small></div>
  <div class="dmsetg" style="padding:0 0 8px">Buttons, tabs and highlights</div>
- <div class="palgrid"><button class="psw none" data-p="acc" data-c="" aria-pressed="${!L.acc}" aria-label="Original violet">Original</button>${ACS.map(([n,c])=>`<button class="psw" style="background:${c}" data-p="acc" data-c="${c}" aria-pressed="${L.acc===c}" aria-label="${n}"></button>`).join('')}<label class="psw cust" aria-label="Pick any colour" aria-pressed="${!!L.acc&&!ACS.some(s=>s[1]===L.acc)}"><input type="color" id="pacc" value="${/^#[0-9a-f]{6}$/i.test(L.acc)?L.acc:'#7a35f0'}"></label></div>
+ <div class="palgrid"><button class="psw none" data-p="acc" data-c="" aria-pressed="${!L.acc}" aria-label="Original light blue">Original</button>${ACS.map(([n,c])=>`<button class="psw" style="background:${c}" data-p="acc" data-c="${c}" aria-pressed="${L.acc===c}" aria-label="${n}"></button>`).join('')}<label class="psw cust" aria-label="Pick any colour" aria-pressed="${!!L.acc&&!ACS.some(s=>s[1]===L.acc)}"><input type="color" id="pacc" value="${/^#[0-9a-f]{6}$/i.test(L.acc)?L.acc:'#7a35f0'}"></label></div>
  <p class="q" style="margin:0 0 12px">Changes the purple on buttons, tabs, the new-post button and highlights across the whole app.</p>
  <div class="dmsetg" style="padding:0 0 8px">Background colour</div>
  <div class="palgrid"><button class="psw none" data-p="pal" data-c="" aria-pressed="${!L.pal}" aria-label="No colour">Off</button>${SWS.map(([n,c])=>`<button class="psw" style="background:${c}" data-p="pal" data-c="${c}" aria-pressed="${L.pal===c}" aria-label="${n}"></button>`).join('')}<label class="psw cust" aria-label="Pick any colour" aria-pressed="${!!L.pal&&!SWS.some(s=>s[1]===L.pal)}"><input type="color" id="pcust" value="${/^#[0-9a-f]{6}$/i.test(L.pal)?L.pal:'#2b8cff'}"></label></div>
@@ -4354,7 +4355,7 @@ function sheet(){
  <div class="fontlist">${FONTS.map(([n,f])=>`<button data-p="font" data-f="${esc(f)}" aria-pressed="${L.font===f}" style="${f?'font-family:'+esc(f):''}">${n}</button>`).join('')}</div>
  <p class="q" style="margin-top:0">Fonts come from your device, so some may look different on a phone.</p>
  <div class="dmsetg" style="padding:0 0 8px">Text colour for your posts</div>
- <div class="palgrid"><button class="psw none" data-p="tc" data-c="" aria-pressed="${!L.tc}" aria-label="Automatic text colour">Auto</button>${[...ACS.map(a=>a[1]),'#ffffff'].map(c=>`<button class="psw" style="background:${c};${c==='#ffffff'?'border:1.5px solid #bbb':''}" data-p="tc" data-c="${c}" aria-pressed="${L.tc===c}" aria-label="Text colour ${c}"></button>`).join('')}</div>
+ <div class="palgrid"><button class="psw none" data-p="tc" data-c="" aria-pressed="${!L.tc}" aria-label="Automatic text colour">Auto</button><button class="psw" data-p="tc" data-c="rainbow" aria-pressed="${L.tc==='rainbow'}" aria-label="Rainbow text" style="background:linear-gradient(90deg,#ff3d8b,#ffb020,#12b886,#2b8cff,#8a5cff)"></button><label class="psw" aria-label="Pick any colour" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative;overflow:hidden"><input type="color" id="ptcc" value="${/^#[0-9a-f]{6}$/i.test(L.tc)?L.tc:'#ff3d8b'}" style="opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer"></label>${[...ACS.map(a=>a[1]),'#ffffff'].map(c=>`<button class="psw" style="background:${c};${c==='#ffffff'?'border:1.5px solid #bbb':''}" data-p="tc" data-c="${c}" aria-pressed="${L.tc===c}" aria-label="Text colour ${c}"></button>`).join('')}</div>
  <p class="q" style="margin:0 0 12px">Colours the words in the posts and stories you make from now on. Old posts stay as they were. Light text gets a dark post card and dark text a light one, so it stays easy to read for everyone.</p>
  <div style="display:flex;gap:8px"><button class="dmbtn ghost" data-p="reset">Reset</button><button class="dmbtn" data-p="done" style="flex:1">Done</button></div>
  </div></div>`);
@@ -4365,7 +4366,7 @@ document.addEventListener('click',e=>{
  const a=b.dataset.p;
  if(a==='acc'){L.acc=b.dataset.c;apply();save();sheet()}
  else if(a==='pal'){L.pal=b.dataset.c;if(L.pal&&L.str===0)L.str=20;apply();save();sheet()}
- else if(a==='tc'){L.tc=b.dataset.c;save();sheet()}
+ else if(a==='tc'){L.tc=b.dataset.c;apply();save();sheet()}
  else if(a==='font'){L.font=b.dataset.f;apply();save();document.querySelectorAll('.fontlist button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
  else if(a==='reset'){L={pal:'',str:20,aop:100,font:'',acc:'',tc:''};apply();save();sheet()}
  else if(a==='done')closeSheet();
@@ -4373,6 +4374,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  const t=e.target;
  if(t.id==='pstr'){L.str=+t.value;$('#pv1').textContent=L.str+'%';if(!L.pal){L.pal='#2b8cff';apply();save();sheet();return}apply();save()}
+ else if(t.id==='ptcc'){L.tc=t.value;apply();save();document.querySelectorAll('.psw[data-p="tc"]').forEach(x=>x.setAttribute('aria-pressed','false'))}
  else if(t.id==='pacc'){L.acc=t.value;apply();save();document.querySelectorAll('.psw[data-p="acc"]').forEach(x=>x.setAttribute('aria-pressed','false'))}
  else if(t.id==='paop'){L.aop=+t.value;$('#pv2').textContent=L.aop+'%';apply();save()}
  else if(t.id==='pcust'){L.pal=t.value;if(!L.str)L.str=20;apply();save();document.querySelectorAll('.psw[data-p="pal"]').forEach(x=>x.setAttribute('aria-pressed','false'))}
@@ -8538,6 +8540,7 @@ storiesHTML=function(){
   else if(s.k==='video')t=`<span class="sythumb"><video src="${esc(s.u)}#t=0.1" muted loop autoplay playsinline preload="auto"></video><i class="syplay">▶</i></span>`;
   else t=`<span class="sythumb" style="background:${s.bg}"><em class="syt" style="font-family:${s.font||'inherit'}">${esc(((s.text||'').trim()||'Aa').replace(/\s+/g,' ').slice(0,48))}</em></span>`;
   inn.innerHTML=t+(g.slides.length>1?`<i class="sycnt">${g.slides.length}</i>`:'');
+  {const lk=window.__LKP&&window.__LKP(g.slides[g.slides.length-1].look);if(lk&&(lk.acc||lk.pal)){b.dataset.uc='1';b.style.setProperty('--uc',lk.acc||lk.pal)}}
   const n=b.querySelector('.n');if(n&&g.u==='me')n.textContent='Your story';
  });
  return box.innerHTML;
@@ -13487,15 +13490,15 @@ setInterval(()=>{const r=el();if(!r||r.hidden||!r.__g||r.__g.u!=='me')return;con
 })();
 </script>
 <style id="b272css">
-html.bold:not(#a):not(#b) body:not(#fz){background:radial-gradient(120% 60% at 0% 0%,rgba(124,92,255,.22),transparent 60%),radial-gradient(100% 50% at 100% 100%,rgba(255,61,139,.18),transparent 60%),var(--bg,var(--surface))}
-html.bold:not(#a):not(#b) body:not(#fz) article.post:not(#a):not(#b){border-radius:26px!important;border:1.5px solid transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#7c5cff,#ff3d8b 55%,#ffb347) border-box!important;box-shadow:0 10px 30px rgba(124,92,255,.22),0 2px 6px rgba(0,0,0,.08)!important;margin:12px 10px!important}
-html.bold:not(#a):not(#b) body:not(#fz) .fcard:not(#a):not(#b){border-radius:26px!important;background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(255,61,139,.14))!important;border:1.5px solid rgba(124,92,255,.45)!important;box-shadow:0 12px 32px rgba(124,92,255,.25)!important}
-html.bold:not(#a):not(#b) body:not(#fz) .av:not(#a):not(#b){box-shadow:0 0 0 2px var(--surface),0 0 0 4px #7c5cff,0 4px 12px rgba(124,92,255,.45)!important}
-html.bold:not(#a):not(#b) body:not(#fz) nav#nav:not(#a):not(#b){border-radius:30px!important;margin:0 10px calc(8px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 14px 36px rgba(60,40,140,.35),0 0 0 1.5px rgba(124,92,255,.35)!important}
+html.bold:not(#a):not(#b) body:not(#fz){background:radial-gradient(120% 60% at 0% 0%,rgba(90,180,255,.22),transparent 60%),radial-gradient(100% 50% at 100% 100%,rgba(255,61,139,.18),transparent 60%),var(--bg,var(--surface))}
+html.bold:not(#a):not(#b) body:not(#fz) article.post:not(#a):not(#b){border-radius:26px!important;border:1.5px solid transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--ac,#5ab4ff),#ff3d8b 55%,#ffb347) border-box!important;box-shadow:0 10px 30px rgba(90,180,255,.22),0 2px 6px rgba(0,0,0,.08)!important;margin:12px 10px!important}
+html.bold:not(#a):not(#b) body:not(#fz) .fcard:not(#a):not(#b){border-radius:26px!important;background:linear-gradient(135deg,rgba(90,180,255,.18),rgba(255,61,139,.14))!important;border:1.5px solid rgba(90,180,255,.45)!important;box-shadow:0 12px 32px rgba(90,180,255,.25)!important}
+html.bold:not(#a):not(#b) body:not(#fz) .av:not(#a):not(#b){box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ac,#5ab4ff),0 4px 12px rgba(90,180,255,.45)!important}
+html.bold:not(#a):not(#b) body:not(#fz) nav#nav:not(#a):not(#b){border-radius:30px!important;margin:0 10px calc(8px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 14px 36px rgba(60,40,140,.35),0 0 0 1.5px rgba(90,180,255,.35)!important}
 html.bold:not(#a):not(#b) body:not(#fz) nav#nav button.on:not(#a):not(#b),html.bold:not(#a):not(#b) body:not(#fz) nav#nav button.active:not(#a):not(#b){color:#ff3d8b!important;text-shadow:0 0 14px rgba(255,61,139,.6)}
 html.bold:not(#a):not(#b) body:not(#fz) .sythumb:not(#a):not(#b){box-shadow:0 0 0 2.5px #fff,0 0 0 5px #ff3d8b,0 6px 16px rgba(255,61,139,.45)!important}
 html.bold:not(#a):not(#b) body:not(#fz) h1,html.bold:not(#a):not(#b) body:not(#fz) h2{letter-spacing:-.02em;font-weight:900}
-html.bold:not(#a):not(#b) #story .sx input,html.bold:not(#a):not(#b) #story .sx .ab{background:rgba(124,92,255,.35);border-color:#fff}
+html.bold:not(#a):not(#b) #story .sx input,html.bold:not(#a):not(#b) #story .sx .ab{background:rgba(90,180,255,.35);border-color:#fff}
 .hmr .bdsw{margin-left:auto;font-weight:800}
 </style>
 <script id="b272js">
@@ -13509,45 +13512,64 @@ document.addEventListener('click',e=>{const r=e.target.closest('.hamenu [data-bd
 })();
 </script>
 <style id="b273css">
-html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-uc]:not(#a):not(#b):not(#c){border:2px solid var(--uc)!important;background:color-mix(in srgb,var(--surface) calc(100% - var(--ups,0)*.35%),var(--uc))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--uc) 28%,transparent),0 10px 26px color-mix(in srgb,var(--uc) 24%,transparent)!important}
-html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-uc] .ph .av:not(#a):not(#b):not(#c){box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--uc),0 4px 12px color-mix(in srgb,var(--uc) 45%,transparent)!important}
-html:not(#a):not(#b):not(#c) body:not(#fz) .story[data-uc] .ring:not(#a):not(#b):not(#c){background:var(--uc)!important}
-html:not(#a):not(#b):not(#c) body:not(#fz) .story[data-uc] .sythumb:not(#a):not(#b):not(#c){box-shadow:none!important}
-html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tc]:not(#a):not(#b):not(#c){background:var(--tcbg)!important}
-html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tc] :is(.ptext,.who b,.tag,a):not(#a):not(#b):not(#c){color:var(--tcc)!important}
-html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tc] :is(.who small,.views,.act):not(#a):not(#b):not(#c){color:color-mix(in srgb,var(--tcc) 70%,transparent)!important}
+html:not(.plain):not(#a):not(#b):not(#c) body:not(#fz) article.post[data-uc]:not(#a):not(#b):not(#c){border:2px solid var(--uc)!important;background:color-mix(in srgb,var(--surface) calc(100% - var(--ups,0)*.35%),var(--uc))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--uc) 28%,transparent),0 10px 26px color-mix(in srgb,var(--uc) 24%,transparent)!important}
+html:not(.plain):not(#a):not(#b):not(#c) body:not(#fz) article.post[data-uc] .ph .av:not(#a):not(#b):not(#c){box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--uc),0 4px 12px color-mix(in srgb,var(--uc) 45%,transparent)!important}
+html:not(.plain):not(#a):not(#b):not(#c) body:not(#fz) .story[data-uc] .ring:not(#a):not(#b):not(#c){background:var(--uc)!important}
+html:not(.plain):not(#a):not(#b):not(#c) body:not(#fz) .story[data-uc] .sythumb:not(#a):not(#b):not(#c){box-shadow:none!important}
+html:not(.plain):not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tc]:not(#a):not(#b):not(#c){background:var(--tcbg)!important}
+html:not(.plain):not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tc] :is(.ptext,.who b,.tag,a):not(#a):not(#b):not(#c){color:var(--tcc)!important}
+html:not(.plain):not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tc] :is(.who small,.views,.act):not(#a):not(#b):not(#c){color:color-mix(in srgb,var(--tcc) 70%,transparent)!important}
+html:not(.plain):not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tcr] :is(.ptext,.who b):not(#a):not(#b):not(#c){background:linear-gradient(90deg,#ff3d8b,#ffb020,#12b886,#2b8cff,#8a5cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important}
+html:not(.plain):not(#a):not(#b):not(#c) body:not(#fz) article.post[data-pf] :is(.ptext,.who b):not(#a):not(#b):not(#c){font-family:var(--pf)!important}
+html[data-ltc]:not(#a):not(#b) #newText:not(#c):not(#d){color:var(--ltc)!important;caret-color:var(--ltc)}
+html[data-ltc="r"]:not(#a):not(#b) #newText:not(#c):not(#d){background:linear-gradient(90deg,#ff3d8b,#ffb020,#12b886,#2b8cff,#8a5cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;caret-color:#ff3d8b}
+html[data-ltf]:not(#a):not(#b) #newText:not(#c):not(#d){font-family:var(--ltf)!important}
+.tools{overflow-x:auto;scrollbar-width:none}.tools::-webkit-scrollbar{display:none}.tools .tool{flex:none}.tools .tool svg{flex:none}
+.plainbtn.on{background:var(--accent)!important;color:var(--accent-ink,#fff)!important}
 </style>
 <script id="b273js">
-/* a post (and story) keeps the colour + writing style its owner had WHEN they posted. Changing your look later only affects new posts. */
+/* a post (and story) keeps the colour, writing style and text colour its owner had WHEN they posted. Plain mode hides all of it. */
 (function(){
-const HEX=/^#[0-9a-f]{6}$/i;
-window.__LKS=function(){try{const L=window.__LOOK.get();const o={acc:HEX.test(L.acc||'')?L.acc:'',font:typeof L.font==='string'?L.font.slice(0,160):'',pal:HEX.test(L.pal||'')?L.pal:'',str:+L.str||0,tc:HEX.test(L.tc||'')?L.tc:''};return(o.acc||o.font||o.pal||o.tc)?o:null}catch(_){return null}};
-const clean=k=>{if(!k||typeof k!=='object')return null;return{acc:HEX.test(k.acc||'')?k.acc:'',font:(typeof k.font==='string'&&k.font.length<160)?k.font:'',pal:HEX.test(k.pal||'')?k.pal:'',str:Math.max(0,Math.min(50,+k.str||0)),tc:HEX.test(k.tc||'')?k.tc:''}};
+const HEX=/^#[0-9a-f]{6}$/i,TC=/^(#[0-9a-f]{6}|rainbow)$/i,R=document.documentElement;
+const lum=c=>{if(c==='rainbow')return 0;const n=parseInt(c.slice(1),16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255};
+const clean=k=>{if(!k||typeof k!=='object')return null;return{acc:HEX.test(k.acc||'')?k.acc:'',font:(typeof k.font==='string'&&k.font.length<160)?k.font:'',pal:HEX.test(k.pal||'')?k.pal:'',str:Math.max(0,Math.min(50,+k.str||0)),tc:TC.test(k.tc||'')?k.tc:''}};
+window.__LKP=clean;
+window.__LKS=function(){try{const o=clean(window.__LOOK.get());return(o.acc||o.font||o.pal||o.tc)?o:null}catch(_){return null}};
+window.__LKC=function(s){try{if(R.classList.contains('plain'))return '';const k=clean(s.look);if(!k||!k.tc||k.tc==='rainbow')return '';const m=/#[0-9a-f]{6}/i.exec(s.bg||'');if(m&&Math.abs(lum(m[0])-lum(k.tc))<.4)return '';return ';color:'+k.tc}catch(_){return ''}};
+const E=s=>String(s).replace(/"/g,'&quot;');
 const _ph=postHTML;
-postHTML=function(p){let s=_ph(p);const k=clean(p.look);if(k)s=s.replace('<article class="post','<article data-pk="'+encodeURIComponent(JSON.stringify(k))+'" class="post');return s};
-const lum=c=>{const n=parseInt(c.slice(1),16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255};
-window.__LKC=function(s){try{const k=clean(s.look);if(!k||!k.tc)return '';const m=/#[0-9a-f]{6}/i.exec(s.bg||'');if(m&&Math.abs(lum(m[0])-lum(k.tc))<.4)return '';return ';color:'+k.tc}catch(_){return ''}};
-function apply(el,k){
- const sig=k?JSON.stringify(k):'';if(el.__lk===sig)return;el.__lk=sig;
- const c=k&&(k.acc||k.pal);
- if(c){el.dataset.uc='1';el.style.setProperty('--uc',c);el.style.setProperty('--ups',k.pal?k.str:0)}else{delete el.dataset.uc;el.style.removeProperty('--uc');el.style.removeProperty('--ups')}
-}
+postHTML=function(p){
+ let s=_ph(p);
+ let k=clean(p.look);if(!k&&p.u==='me')k=clean(window.__LKS&&window.__LKS());
+ if(!k||!(k.acc||k.pal||k.font||k.tc))return s;
+ const st=[],at=[];
+ const c=k.acc||k.pal;if(c){at.push('data-uc="1"');st.push('--uc:'+c,'--ups:'+(k.pal?k.str:0))}
+ if(k.tc){at.push('data-tc="1"');if(k.tc==='rainbow')at.push('data-tcr="1"');const dk=k.tc==='rainbow'||lum(k.tc)>.55;st.push('--tcc:'+(k.tc==='rainbow'?'#fff':k.tc),'--tcbg:'+(dk?'#15151d':'#ffffff'));if(!c){at.push('data-uc="1"');st.push('--uc:'+(dk?'#15151d':'#dcdce6'))}}
+ if(k.font){at.push('data-pf="1"');st.push('--pf:'+k.font.replace(/;/g,''))}
+ return s.replace('<article class="post','<article '+at.join(' ')+' style="'+E(st.join(';'))+'" class="post');
+};
+/* story rings in the row are set when the row is drawn; this only catches late changes */
 function paint(){
- document.querySelectorAll('article.post[data-pk]').forEach(a=>{
-  let k=null;try{k=clean(JSON.parse(decodeURIComponent(a.dataset.pk)))}catch(_){}
-  apply(a,k);
-  if(k&&k.tc){a.dataset.tc='1';a.style.setProperty('--tcc',k.tc);a.style.setProperty('--tcbg',lum(k.tc)>.55?'#15151d':'#ffffff');if(!k.acc&&!k.pal){a.style.setProperty('--uc',lum(k.tc)>.55?'#15151d':'#dcdce6');a.dataset.uc='1'}}
-  else{delete a.dataset.tc;a.style.removeProperty('--tcc');a.style.removeProperty('--tcbg')}
-  if(k&&k.font&&a.__fn!==k.font){a.__fn=k.font;a.querySelectorAll('.ptext,.who b').forEach(t=>{t.style.fontFamily=k.font})}
- });
- document.querySelectorAll('.story[data-a="story"]').forEach(b=>{
+ document.querySelectorAll('.story[data-a="story"]:not([data-uc])').forEach(b=>{
   const g=(typeof STORIES!=='undefined')&&STORIES[+b.dataset.i];if(!g||!g.real||!g.slides||!g.slides.length)return;
-  apply(b,clean(g.slides[g.slides.length-1].look))
+  const k=clean(g.slides[g.slides.length-1].look);if(k&&(k.acc||k.pal)){b.dataset.uc='1';b.style.setProperty('--uc',k.acc||k.pal)}
  });
 }
-let t=0;const sched=()=>{if(t)return;t=setTimeout(()=>{t=0;try{paint()}catch(_){}},120)};
-new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
-setInterval(()=>{try{paint()}catch(_){}},5000);
+let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;try{paint()}catch(_){}},120)}).observe(document.body,{childList:true,subtree:true});
+/* live font in the composer */
+const lf=()=>{try{const L=window.__LOOK.get();R.toggleAttribute('data-ltf',!!L.font)}catch(_){}};lf();setInterval(lf,2500);
+/* plain mode */
+const KEY='blend_plain';const on=()=>{try{return localStorage.getItem(KEY)==='1'}catch(_){return false}};
+const ap=()=>{R.classList.toggle('plain',on());document.querySelectorAll('.plainbtn').forEach(b=>{b.classList.toggle('on',on());b.setAttribute('aria-pressed',String(on()));const s=b.querySelector('span');if(s)s.textContent=on()?'Plain ✓':'Plain'})};ap();
+const flip=()=>{try{localStorage.setItem(KEY,on()?'0':'1')}catch(_){}ap();try{toast(on()?'Plain timeline on. Everyone’s colours and fonts are hidden.':'Plain timeline off.')}catch(_){}};
+document.addEventListener('click',e=>{const b=e.target.closest('.plainbtn,.hamenu [data-pl]');if(!b)return;e.preventDefault();e.stopPropagation();flip();const r=document.querySelector('.hamenu [data-pl] .hmpill');if(r)r.textContent=on()?'On':'Off'},true);
+const put=()=>{
+ const row=document.querySelector('.tools');
+ if(row&&!row.querySelector('.plainbtn')){const b=document.createElement('button');b.className='tool plainbtn';b.setAttribute('aria-pressed',String(on()));b.innerHTML='<span>'+(on()?'Plain ✓':'Plain')+'</span>';row.appendChild(b);ap()}
+ const m=document.querySelector('.hamenu');
+ if(m&&!m.querySelector('[data-pl]')){const g=m.querySelector('.hmgrp:nth-of-type(2)')||m.querySelector('.hmgrp:last-of-type');if(g){const r=document.createElement('div');r.className='hmr';r.setAttribute('role','menuitem');r.tabIndex=0;r.dataset.pl='1';r.innerHTML='<span class="hi">☰</span><span class="hmt"><b>Plain timeline</b><small>Hide everyone’s colours and fonts</small></span><span class="hmpill">'+(on()?'On':'Off')+'</span>';g.appendChild(r)}}
+};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});put();
 })();
 </script>
 </body></html>
