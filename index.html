@@ -13515,7 +13515,7 @@ html.bold:not(#a):not(#b) body:not(#fz) .fcard:not(#a):not(#b){border-radius:26p
 html.bold:not(#a):not(#b) body:not(#fz) .av:not(#a):not(#b){box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ac,#5ab4ff),0 4px 12px rgba(90,180,255,.45)!important}
 html.bold:not(#a):not(#b) body:not(#fz) nav#nav:not(#a):not(#b){border-radius:30px!important;margin:0 10px calc(8px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 14px 36px rgba(40,98,140,.35),0 0 0 1.5px rgba(90,180,255,.35)!important}
 html.bold:not(#a):not(#b) body:not(#fz) nav#nav button.on:not(#a):not(#b),html.bold:not(#a):not(#b) body:not(#fz) nav#nav button.active:not(#a):not(#b){color:#ff3d8b!important;text-shadow:0 0 14px rgba(255,61,139,.6)}
-html.bold:not(#a):not(#b) body:not(#fz) .sythumb:not(#a):not(#b){box-shadow:0 0 0 2.5px #fff,0 0 0 5px #ff3d8b,0 6px 16px rgba(255,61,139,.45)!important}
+html.bold:not(#a):not(#b) body:not(#fz) .sythumb:not(#a):not(#b){box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--ac,#5ab4ff),0 6px 16px color-mix(in srgb,var(--ac,#5ab4ff) 40%,transparent)!important}
 html.bold:not(#a):not(#b) body:not(#fz) h1,html.bold:not(#a):not(#b) body:not(#fz) h2{letter-spacing:-.02em;font-weight:900}
 html.bold:not(#a):not(#b) #story .sx input,html.bold:not(#a):not(#b) #story .sx .ab{background:rgba(90,180,255,.35);border-color:#fff}
 .hmr .bdsw{margin-left:auto;font-weight:800}
@@ -13549,6 +13549,10 @@ html[data-lfs]:not(#a):not(#b) #newText:not(#c):not(#d){zoom:var(--lfs)}
 .aitick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .aitick button{padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
 .aitick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent)}
+ /* default rings: Blend's own colour unless the viewer shows the creator's look */
+html:not(#a):not(#b):not(#c) body:not(#fz) article.post:not(#a):not(#b){border:2px solid var(--ac,#5ab4ff)!important;background:var(--surface)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--ac,#5ab4ff) 22%,transparent),0 8px 22px color-mix(in srgb,var(--ac,#5ab4ff) 16%,transparent)!important}
+html:not(#a):not(#b):not(#c) body:not(#fz) .story .ring:not(.me):not(#a):not(#b){background:var(--ac,#5ab4ff)!important}
+html:not(#a):not(#b):not(#c) body:not(#fz) .fcstories .ring:not(.me):not(#a):not(#b){background:var(--ac,#5ab4ff)!important}
 .plainbtn.on{background:var(--accent)!important;color:var(--accent-ink,#fff)!important}
 </style>
 <script id="b273js">
