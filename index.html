@@ -6611,7 +6611,7 @@ function storySync(){
  by.forEach((docs,u)=>{
   const mineP=u===uid,key=mineP?'me':rid(u);
   if(!mineP){P[key]=P[key]||{n:nameOf(u),h:hOf(u),c:hue(u)};P[key].n=nameOf(u);P[key].h=hOf(u)}
-  const slides=[];docs.forEach(d=>d.slides.forEach((x,ix)=>slides.push({...x,music:d.music||null,doc:d.id,ts:d.ts,si:ix})));
+  const slides=[];docs.forEach(d=>d.slides.forEach((x,ix)=>slides.push({...x,music:d.music||null,look:d.look||null,doc:d.id,ts:d.ts,si:ix})));
   add.push({u:key,c:hue(u),t:'',real:true,uid:u,slides,last:docs[docs.length-1].ts})
  });
  add.sort((x,y)=>(y.u==='me')-(x.u==='me')||y.last-x.last);
@@ -6806,7 +6806,7 @@ function feedSync(){
  keep.forEach(p=>{
   const mineP=p.uid===uid,key=mineP?'me':rid(p.uid),idl=rid(p.id);
   if(!mineP){P[key]=P[key]||{n:nameOf(p.uid),h:hOf(p.uid),c:hue(p.uid)};P[key].n=nameOf(p.uid);P[key].h=hOf(p.uid)}
-  const o={id:idl,u:key,type:(p.vid?'video':p.img?'photo':'text'),t:rel(p.ts),text:p.text,c:hue(p.uid),likes:lk[p.id]||0,cc:st.comments.filter(c=>c.pid===p.id).length,rp:st.posts.filter(x=>x.q&&x.q.pid===p.id).length,q:p.q||null,co:p.co||[],comments:[],remote:true,doc:p.id,bg:p.bg,music:p.music,img:p.img,noCap:p.noCap,ts:p.tsx||undefined,mix:p.mix||undefined,media:(p.imgs&&p.imgs.length>1)?p.imgs.map(i=>({k:'p',img:i})):undefined};
+  const o={id:idl,u:key,type:(p.vid?'video':p.img?'photo':'text'),t:rel(p.ts),text:p.text,c:hue(p.uid),likes:lk[p.id]||0,cc:st.comments.filter(c=>c.pid===p.id).length,rp:st.posts.filter(x=>x.q&&x.q.pid===p.id).length,q:p.q||null,co:p.co||[],comments:[],remote:true,doc:p.id,look:p.look||undefined,bg:p.bg,music:p.music,img:p.img,noCap:p.noCap,ts:p.tsx||undefined,mix:p.mix||undefined,media:(p.imgs&&p.imgs.length>1)?p.imgs.map(i=>({k:'p',img:i})):undefined};
   if(p.vid){o.vfile={url:p.vid.u,name:p.vid.name};o.len=p.vid.len||'';o.media=(p.mset&&p.mset.length>1)?p.mset.map(x=>x.k==='p'?{k:'p',img:x.img}:{k:'v',url:x.u,name:x.name,trim:x.trim||undefined,crop:x.crop||undefined,ovl:x.ovl||undefined}):[{k:'v',url:p.vid.u,name:p.vid.name,trim:p.vid.trim||undefined,crop:p.vid.crop||undefined,ovl:p.vid.ovl||undefined}];o.mix=p.vid.mix||p.mix||undefined}
   if(mineP)synced.add(p.id),known.set('p'+p.id,p.text);
   add.push(o)
@@ -6853,7 +6853,7 @@ function mirror(){
      const e={k:'v',u,name:x.name||'',trim:x.trim||null,crop:x.crop||null,ovl:x.ovl||null};mset.push(e);if(!first)first=e;
     }
     if(!first){p.sync=false;p.noShare=true;return}
-    await guard(()=>col('posts').doc().set({uid,text:String(p.text||'').slice(0,2000),ts:now(),tsx:(p.ts||null),mix:p.mix||null,music:p.music||null,vid:{u:first.u,name:first.name,len:p.len||'',trim:first.trim,crop:first.crop,ovl:first.ovl},mset:mset.length>1?mset:null}));
+    await guard(()=>col('posts').doc().set({uid,look:(window.__LKS?window.__LKS():null),text:String(p.text||'').slice(0,2000),ts:now(),tsx:(p.ts||null),mix:p.mix||null,music:p.music||null,vid:{u:first.u,name:first.name,len:p.len||'',trim:first.trim,crop:first.crop,ovl:first.ovl},mset:mset.length>1?mset:null}));
     toast('Your video is shared ✓');
    }catch(e){p.sync=false;p.noShare=true;toast('Could not share your video: '+((e&&(e.message||e.error))||'unknown error').toString().slice(0,80))}
   },350);
@@ -6861,7 +6861,7 @@ function mirror(){
  POSTS.filter(p=>p.u==='me'&&!p.remote&&!p.sync&&(p.type==='text'||(p.type==='photo'&&p.img&&p.img.length<150000))).forEach(p=>{
   p.sync=true;
   /* wait a moment so the style, background, music and pictures are attached before the shared copy is saved */
-  setTimeout(()=>guard(()=>col('posts').doc().set({mix:p.mix||null,uid,text:String(p.text||'').slice(0,2000),bg:p.bg||null,music:p.music||null,img:(p.img&&p.img.length<150000)?p.img:null,noCap:!!(p.img&&p.noCap),ts:now(),tsx:(p.ts||null),imgs:(()=>{if(!p.imgs||p.imgs.length<2)return null;let t=0;const o=[];for(const i of p.imgs){if(t+i.length>200000)break;t+=i.length;o.push(i)}return o.length>1?o:null})()})),350);
+  setTimeout(()=>guard(()=>col('posts').doc().set({mix:p.mix||null,uid,look:(window.__LKS?window.__LKS():null),text:String(p.text||'').slice(0,2000),bg:p.bg||null,music:p.music||null,img:(p.img&&p.img.length<150000)?p.img:null,noCap:!!(p.img&&p.noCap),ts:now(),tsx:(p.ts||null),imgs:(()=>{if(!p.imgs||p.imgs.length<2)return null;let t=0;const o=[];for(const i of p.imgs){if(t+i.length>200000)break;t+=i.length;o.push(i)}return o.length>1?o:null})()})),350);
  });
  // edits and deletions of own shared posts
  const have=new Map(POSTS.filter(p=>p.remote&&p.u==='me').map(p=>[p.doc,p]));
@@ -6877,7 +6877,7 @@ function srcOf(id){
 let qmedia=null;
 async function sendRepost(id,text,media){
  const q=srcOf(id);if(!q)return;
- const d={uid,text:String(text||'').slice(0,500),ts:now(),q};if(!text&&!media)d.rp=1;
+ const d={uid,text:String(text||'').slice(0,500),ts:now(),q,look:(window.__LKS?window.__LKS():null)};if(!text&&!media)d.rp=1;
  if(media){
   toast('Uploading…');
   try{
@@ -8476,7 +8476,7 @@ async function share(){
   }
   let music=null;
   if(SY.music){if(SY.music.k==='s')music={k:'s',id:SY.music.id,name:SY.music.name};else music={k:'f',url:await __SB.upload(SY.music.file,'story'),name:SY.music.name}}
-  await a.col('stories').add({uid:a.uid(),slides:out,music,ts:a.now()});
+  await a.col('stories').add({uid:a.uid(),slides:out,music,look:(window.__LKS?window.__LKS():null),ts:a.now()});
   closeEditor();toast('Story shared');
   if(window.__BK&&__BK.storySync)__BK.storySync();
  }catch(e){if(SY){SY.busy=false;ed()}toast('Could not share: '+((e&&(e.message||e.error))||'unknown error').toString().slice(0,90))}
@@ -13502,6 +13502,41 @@ const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector(
  const r=document.createElement('div');r.className='hmr';r.setAttribute('role','menuitem');r.tabIndex=0;r.dataset.bd='1';r.innerHTML=`<span class="hi">✦</span><span class="hmt"><b>Bold design</b><small>Colourful bold look. Turn off for the calm look</small></span><span class="hmpill bdsw">${get()?'On':'Off'}</span>`;g.appendChild(r)};
 new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const r=e.target.closest('.hamenu [data-bd]');if(!r)return;e.stopPropagation();e.preventDefault();try{localStorage.setItem(KEY,get()?'0':'1')}catch(_){}apply();r.querySelector('.bdsw').textContent=get()?'On':'Off'},true);
+})();
+</script>
+<style id="b273css">
+html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-uc]:not(#a):not(#b):not(#c){border:2px solid var(--uc)!important;background:color-mix(in srgb,var(--surface) calc(100% - var(--ups,0)*.35%),var(--uc))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--uc) 28%,transparent),0 10px 26px color-mix(in srgb,var(--uc) 24%,transparent)!important}
+html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-uc] .ph .av:not(#a):not(#b):not(#c){box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--uc),0 4px 12px color-mix(in srgb,var(--uc) 45%,transparent)!important}
+html:not(#a):not(#b):not(#c) body:not(#fz) .story[data-uc] .ring:not(#a):not(#b):not(#c){background:var(--uc)!important}
+html:not(#a):not(#b):not(#c) body:not(#fz) .story[data-uc] .sythumb:not(#a):not(#b):not(#c){box-shadow:none!important}
+</style>
+<script id="b273js">
+/* a post (and story) keeps the colour + writing style its owner had WHEN they posted. Changing your look later only affects new posts. */
+(function(){
+const HEX=/^#[0-9a-f]{6}$/i;
+window.__LKS=function(){try{const L=window.__LOOK.get();const o={acc:HEX.test(L.acc||'')?L.acc:'',font:typeof L.font==='string'?L.font.slice(0,160):'',pal:HEX.test(L.pal||'')?L.pal:'',str:+L.str||0};return(o.acc||o.font||o.pal)?o:null}catch(_){return null}};
+const clean=k=>{if(!k||typeof k!=='object')return null;return{acc:HEX.test(k.acc||'')?k.acc:'',font:(typeof k.font==='string'&&k.font.length<160)?k.font:'',pal:HEX.test(k.pal||'')?k.pal:'',str:Math.max(0,Math.min(50,+k.str||0))}};
+const _ph=postHTML;
+postHTML=function(p){let s=_ph(p);const k=clean(p.look);if(k)s=s.replace('<article class="post','<article data-pk="'+encodeURIComponent(JSON.stringify(k))+'" class="post');return s};
+function apply(el,k){
+ const sig=k?JSON.stringify(k):'';if(el.__lk===sig)return;el.__lk=sig;
+ const c=k&&(k.acc||k.pal);
+ if(c){el.dataset.uc='1';el.style.setProperty('--uc',c);el.style.setProperty('--ups',k.pal?k.str:0)}else{delete el.dataset.uc;el.style.removeProperty('--uc');el.style.removeProperty('--ups')}
+}
+function paint(){
+ document.querySelectorAll('article.post[data-pk]').forEach(a=>{
+  let k=null;try{k=clean(JSON.parse(decodeURIComponent(a.dataset.pk)))}catch(_){}
+  apply(a,k);
+  if(k&&k.font&&a.__fn!==k.font){a.__fn=k.font;a.querySelectorAll('.ptext,.who b').forEach(t=>{t.style.fontFamily=k.font})}
+ });
+ document.querySelectorAll('.story[data-a="story"]').forEach(b=>{
+  const g=(typeof STORIES!=='undefined')&&STORIES[+b.dataset.i];if(!g||!g.real||!g.slides||!g.slides.length)return;
+  apply(b,clean(g.slides[g.slides.length-1].look))
+ });
+}
+let t=0;const sched=()=>{if(t)return;t=setTimeout(()=>{t=0;try{paint()}catch(_){}},120)};
+new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+setInterval(()=>{try{paint()}catch(_){}},5000);
 })();
 </script>
 </body></html>
