@@ -2911,7 +2911,8 @@ const P={
  priya:{n:'Priya Singh',h:'priya.shoots',c:340},
  jabu:{n:'Jabu Khumalo',h:'jabu_beats',c:75}
 };
-const av=(u,s=40)=>`<span class="av" data-u="${u}" style="--c:${P[u].c};--s:${s}px">${P[u].n[0]}</span>`;
+const liveOf=u=>{try{const l=u!=='me'&&LIVES.find(x=>x.real&&x.u===u);return l?l.id:''}catch(_){return ''}};
+const av=(u,s=40)=>{const lv=liveOf(u);return `<span class="av${lv?' live'+(s<34?' lsm':''):''}" data-u="${u}"${lv?` data-live="${lv}" title="Streaming now"`:''} style="--c:${P[u].c};--s:${s}px">${P[u].n[0]}</span>`};
 const art=c=>`background:radial-gradient(circle at 24% 28%,hsl(${c} 90% 72%) 0 17%,transparent 18%),radial-gradient(circle at 72% 66%,hsl(${(c+60)%360} 85% 58%) 0 27%,transparent 28%),linear-gradient(160deg,hsl(${c} 60% 34%),hsl(${(c+80)%360} 70% 18%))`;
 
 const POSTS=[
@@ -13297,6 +13298,87 @@ html body:not(#fz) .mkpager:not(#a):not(#b):not(#c) .pgn:disabled:not(#x){opacit
   if(cl.length&&!Q('.lclips',sc))sc.insertAdjacentHTML('beforeend','<div class="lclips"><div class="uh" style="padding:12px 0 4px"><b>Your clips</b><small class="q">'+cl.length+'</small></div>'+cl.slice(0,10).map(c=>'<div class="row"><div class="t"><b>'+esc(c.title)+'</b><br><small>'+esc(c.host)+' · '+c.len+' s · '+new Date(c.t).toLocaleDateString('en-ZA',{day:'numeric',month:'short'})+'</small></div><button class="chip" data-lx="delclip" data-i="'+c.id+'">Remove</button></div>').join('')+'</div>')
  };
  window.__SX={X:()=>X,RS};
+})();
+</script>
+<style id="b268css">
+html body:not(#fz) .av.live:not(#a){position:relative;overflow:visible!important}
+.av.live::before{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 2.5px #e11d48;pointer-events:none;animation:lvring 2.2s ease-in-out infinite}
+.av.live:not(.lsm)::after{content:"STREAM";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);padding:1px 6px;border-radius:99px;background:#e11d48;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.05em;line-height:12px;box-shadow:0 0 0 1.5px var(--surface,#fff);white-space:nowrap;pointer-events:none}
+@keyframes lvring{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.av.live::before{animation:none}}
+.fcard{margin:10px 12px;padding:12px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(40,30,90,.08);color:var(--ink)}
+.fch{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fct{padding:2px 9px;border-radius:99px;background:var(--surface2);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.fcard.is-stream .fct{background:#e11d48;color:#fff}
+.fch .fcx{margin-left:auto;color:var(--muted);font-size:12px;font-weight:700;padding:4px 6px}
+.fcb{display:flex;gap:12px;align-items:center}
+.fcb .t{flex:1;min-width:0}.fcb .t b{display:block;font-size:15px;overflow-wrap:anywhere}.fcb .t small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.fcb .fcgo{flex:none;padding:9px 14px;border-radius:99px;background:var(--grad);color:var(--accent-ink,#fff);font-weight:800;font-size:13px;border:0}
+.fcb .fcm{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:800;font-size:18px;background:var(--surface2);color:var(--accent)}
+.fcpeople{display:grid;gap:10px}.fcpeople .row{display:flex;align-items:center;gap:10px}
+.fcstories{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}.fcstories::-webkit-scrollbar{display:none}
+</style>
+<script id="b268js">
+/* Feature cards in the timeline: one card from another part of the app after every 5 posts; tap a streaming avatar to join. */
+(function(){
+ if(typeof renderHome!=='function'||!window.__MK)return;
+ const Q=(s,r)=>(r||document).querySelector(s);
+ const K=window.__MK;
+ const R=n=>'R'+Number(n||0).toLocaleString('en-ZA');
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+ let first=null;try{first=localStorage.getItem('blend_fc0');if(!first){first=dayKey();localStorage.setItem('blend_fc0',first)}}catch(_){first=''}
+ const firstAt=first===dayKey()?3:5;
+ const T={
+  stream(used){const l=LIVES.filter(x=>x.real&&x.u!=='me'&&!used.has(x.id));if(!l.length)return null;const x=pick(l);
+   return{id:x.id,cls:'is-stream',tag:'Streaming now',html:()=>{const y=LIVES.find(z=>z.id===x.id);if(!y)return '';return '<div class="fcb">'+av(y.u,46)+'<span class="t"><b>'+esc(P[y.u].n)+' is streaming</b><small>'+esc(y.title||'Stream')+' · '+fmt(y.viewers||0)+' watching</small></span><button class="fcgo" data-a="liveopen" data-id="'+y.id+'">Join</button></div>'}}},
+  job(used){const l=K.jobList().filter(x=>!used.has(x.id));if(!l.length)return null;const j=pick(l);
+   return{id:j.id,tag:'Job',html:()=>'<div class="fcb"><span class="fcm">'+esc((j.co||'?')[0])+'</span><span class="t"><b>'+esc(j.t)+'</b><small>'+esc(j.co)+' · '+esc(j.type)+'</small><small>'+esc(j.pay||'')+'</small></span><button class="fcgo" data-m="job" data-id="'+j.id+'">View</button></div>'}},
+  service(used){const l=K.svcList().filter(x=>!used.has(x.id));if(!l.length)return null;const p=pick(l);
+   return{id:p.id,tag:'Service',html:()=>'<div class="fcb"><span class="fcm">'+esc((p.n||'?')[0])+'</span><span class="t"><b>'+esc(p.n)+' · '+(+p.rating||0).toFixed(1)+' ★</b><small>'+esc(p.title||p.cat)+'</small><small>'+esc(p.rate||'')+'</small></span><button class="fcgo" data-m="prov" data-id="'+p.id+'">View</button></div>'}},
+  shop(used){const l=K.shopList().filter(x=>!used.has(x.id));if(!l.length)return null;const x=pick(l);
+   return{id:x.id,tag:'For sale',html:()=>'<div class="fcb"><span class="fcm">'+esc((x.cat||'?')[0])+'</span><span class="t"><b>'+esc(x.t)+'</b><small>'+R(x.price)+' · '+esc(x.cond||'')+'</small><small>'+esc((K.PL[x.pl]||{}).n||'')+'</small></span><button class="fcgo" data-m="item" data-id="'+x.id+'">View</button></div>'}},
+  event(used){const l=NEAR.filter(x=>x.kind==='Event'&&!used.has(x.id));if(!l.length)return null;const x=pick(l);
+   return{id:x.id,tag:'Event nearby',html:()=>'<div class="fcb"><span class="fcm">'+I('mappin',22)+'</span><span class="t"><b>'+esc(x.title)+'</b><small>'+esc(x.place)+' · '+esc(x.t)+'</small><small>'+esc(x.text||'')+'</small></span><button class="fcgo" data-fc="explore">See</button></div>'}},
+  people(used){const f=Object.keys(P).filter(u=>u!=='me'&&!S.following.has(u));if(f.length<1)return null;const ps=shuffle(f).slice(0,3);
+   return{id:'ppl'+ps.join(','),tag:'People to follow',html:()=>'<div class="fcpeople">'+ps.map(u=>'<div class="row">'+av(u,38)+'<span class="t" style="flex:1;min-width:0"><b>'+esc(P[u].n)+'</b><br><small style="color:var(--muted)">@'+esc(P[u].h)+'</small></span><button class="fcgo" style="padding:7px 12px" data-a="follow" data-u="'+u+'">'+(S.following.has(u)?'Following':'Follow')+'</button></div>').join('')+'</div>'}},
+  stories(used){if(!STORIES.length)return null;return{id:'stories',tag:'Stories',html:()=>'<div class="fcstories">'+STORIES.slice(0,8).map((s,i)=>'<button class="story" data-a="story" data-i="'+i+'"><span class="ring"><span class="in">'+av(s.u,54)+'</span></span><span class="n">'+esc(P[s.u].h)+'</span></button>').join('')+'</div>'}}
+ };
+ const order=shuffle(Object.keys(T));
+ const SL=new Map(),hidden=new Set(),used=new Set();
+ function build(key,n){
+  const cached=SL.get(key);if(cached)return cached;
+  for(let k=0;k<order.length;k++){const t=order[(n+k)%order.length],c=T[t](used);if(c){c.type=t;used.add(c.id);SL.set(key,c);return c}}
+  return null;
+ }
+ function cards(){
+  const body=Q('#homeBody');if(!body)return;
+  body.querySelectorAll('.fcard').forEach(e=>e.remove());
+  if(S.tb)return;
+  const posts=[...body.children].filter(e=>e.matches&&e.matches('article.post'));
+  let n=0;
+  for(let i=firstAt;i<=posts.length;i+=5,n++){
+   const key=S.feed+':'+n;if(hidden.has(key))continue;
+   const c=build(key,n);if(!c)continue;
+   let h='';try{h=c.html()}catch(_){}
+   if(!h){SL.delete(key);continue}
+   posts[i-1].insertAdjacentHTML('afterend','<div class="fcard '+(c.cls||'')+'" data-fc-key="'+key+'" data-fc-type="'+c.type+'"><div class="fch"><span class="fct">'+c.tag+'</span><button class="fcx" data-fc="hide" aria-label="Hide this card">Hide</button></div>'+h+'</div>')}
+ }
+ const _rh=renderHome;
+ renderHome=function(){const r=_rh.apply(this,arguments);try{cards()}catch(e){console.warn(e)}return r};
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-fc]');
+  if(b){e.preventDefault();e.stopPropagation();
+   if(b.dataset.fc==='hide'){const c=b.closest('.fcard');if(c){hidden.add(c.dataset.fcKey);c.remove()}}
+   else if(b.dataset.fc==='explore')setTab('explore');
+   return}
+  const l=e.target.closest&&e.target.closest('[data-live]');
+  if(l&&!l.closest('[data-m],[data-lx],.fcgo')){e.preventDefault();e.stopPropagation();openLive(l.dataset.live)}
+ },true);
+ /* keep streaming rings fresh when the list of live streams changes */
+ let sig='';setInterval(()=>{if(document.hidden)return;try{const s=LIVES.filter(x=>x.real).map(x=>x.id).join();if(s!==sig){sig=s;if(S.tab==='home'&&!document.querySelector('#scrim:not([hidden]) .sheet'))renderHome()}}catch(_){}},4000);
+ window.__FEEDCARDS={types:T,order,refresh:cards,register(name,fn){T[name]=fn;order.push(name)}};
 })();
 </script>
 </body></html>
