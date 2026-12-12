@@ -281,7 +281,7 @@ html body:not(#fz) nav#nav svg[data-fx]{width:26px!important;height:26px!importa
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: black-and-white and typographic. Imagery is all monochrome, metadata is set in mono, navigation is a row of words with the current one inverted. Colour is reserved for signals: Live and unread. */
+/* Layout: black-and-white and typographic. Imagery is all monochrome, metadata is set in mono, navigation is a row of words with the current one inverted. Colour is reserved for signals: Stream and unread. */
 :root{
   --bg:#F2F2F2; --surface:#ffffff; --surface2:#E8E8E8; --ink:#0D0D0D; --muted:#686868; --line:#D9D9D9;
   --accent:#0D0D0D; --accent-ink:#ffffff; --link:#0D0D0D; --reel:#000; --red:#E5242B;
@@ -587,7 +587,7 @@ select.place{width:100%;height:42px;border-radius:12px;border:1px solid var(--li
 .player .lowb{top:12px;left:56px;bottom:auto}
 .net-low .blob{animation:none}
 .net-low .art{filter:blur(1.5px) saturate(.7)}
-/* Live + gifts */
+/* Stream + gifts */
 .tool.live{background:#e5213b;color:#fff}
 .golive{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:12px 16px 0;padding:14px;border-radius:16px;background:var(--accent);color:var(--accent-ink);text-align:left}
 .golive .gl{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center;flex:none}
@@ -3051,7 +3051,7 @@ const W={id:'',t:0,play:false,speed:1,desc:false,timer:null};
 const SUBS={kabelo:'240K',amara:'96K',tom:'1.2M',priya:'58K',jabu:'410K',lindi:'12K'};
 const CATS=['All','Music','Cooking','Tech','Travel','Photo'];
 const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60,p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):m)+':'+p(r)};
-const vsw=()=>`<div class="vsw"><button data-a="vmode" data-m="watch" aria-pressed="${S.vmode==='watch'}">Watch</button><button data-a="vmode" data-m="clips" aria-pressed="${S.vmode==='clips'}">Clips</button><button data-a="vmode" data-m="live" aria-pressed="${S.vmode==='live'}">Live</button></div>`;
+const vsw=()=>`<div class="vsw"><button data-a="vmode" data-m="watch" aria-pressed="${S.vmode==='watch'}">Watch</button><button data-a="vmode" data-m="clips" aria-pressed="${S.vmode==='clips'}">Clips</button><button data-a="vmode" data-m="live" aria-pressed="${S.vmode==='live'}">Stream</button></div>`;
 const vrow=v=>`<button class="vrow" data-a="vopen" data-id="${v.id}"><span class="thumb sm" style="${art(v.c)}"><span class="vlen">${fmtT(v.len)}</span></span><span class="t"><b>${esc(v.title)}</b><small>${esc(P[v.u].n)}<br>${fmt(v.views)} views · ${v.age}</small></span></button>`;
 function vcard(v){
  const L=S.later.has(v.id);
@@ -3281,7 +3281,7 @@ Object.assign(IC,{
 });
 const PLACES=['Maboneng','Melville','Soweto','Sandton'];
 const NEAR=[
- {id:'n1',place:'Maboneng',kind:'Event',u:'amara',title:'Sunday market on Fox Street',text:'Live marimba from 11, 40 stalls, free entry.',dist:'350 m',t:'Today 11:00'},
+ {id:'n1',place:'Maboneng',kind:'Event',u:'amara',title:'Sunday market on Fox Street',text:'Stream marimba from 11, 40 stalls, free entry.',dist:'350 m',t:'Today 11:00'},
  {id:'n2',place:'Maboneng',kind:'Lost pet',u:'priya',title:'Lost: grey cat, answers to Biscuit',text:'Last seen near Arts on Main. Blue collar tag.',dist:'600 m',t:'2h ago'},
  {id:'n3',place:'Maboneng',kind:'Open now',u:'kabelo',title:'Fritter cart is open',text:'Pap fritters until 4pm, cash or card.',dist:'200 m',t:'Open until 16:00'},
  {id:'n4',place:'Melville',kind:'Open now',u:'lindi',title:'4th Avenue coffee window',text:'Flat whites, no queue right now.',dist:'150 m',t:'Open until 17:00'},
@@ -3328,7 +3328,7 @@ function feedList(){
  return l.slice().sort(r.order==='time'?(a,b)=>mins(a.t)-mins(b.t):(a,b)=>score(b)-score(a));
 }
 function toolsHTML(){
- return `<div class="tools"><button class="tool" data-a="recipe">${I('sliders',16)}Recipe: ${esc(S.recipe.name)}</button><button class="tool live" data-a="livetab">${I('play',14)}Live</button><button class="tool ${S.tb?'on':''}" data-a="tb">${I('timer',16)}${S.tb?'Time-box on':'Time-box'}</button><button class="tool ${S.net!=='online'?'on':''}" data-a="net">${I(S.net==='offline'?'offline':'signal',16)}${{online:'Online',low:'Low data',offline:'Offline'}[S.net]}</button></div>`;
+ return `<div class="tools"><button class="tool" data-a="recipe">${I('sliders',16)}Recipe: ${esc(S.recipe.name)}</button><button class="tool live" data-a="livetab">${I('play',14)}Stream</button><button class="tool ${S.tb?'on':''}" data-a="tb">${I('timer',16)}${S.tb?'Time-box on':'Time-box'}</button><button class="tool ${S.net!=='online'?'on':''}" data-a="net">${I(S.net==='offline'?'offline':'signal',16)}${{online:'Online',low:'Low data',offline:'Offline'}[S.net]}</button></div>`;
 }
 function renderHome(){
  let list=feedList(),end='';
@@ -3490,7 +3490,7 @@ function openCreate(){
  S.newType='text';
  openSheet(`<h3>New post</h3><div class="lb"><div class="create"><div class="chips">${ty.map(([k,i,l])=>`<button class="chip" data-a="ntype" data-k="${k}" aria-pressed="${S.newType===k}">${I(i,16)}${l}</button>`).join('')}</div>
  <textarea id="newText" placeholder="What's happening?" aria-label="Post text"></textarea>
- <button class="chip" data-a="golive" style="align-self:flex-start">${I('play',16)}Go live instead</button>
+ <button class="chip" data-a="golive" style="align-self:flex-start">${I('play',16)}Go stream instead</button>
  <label class="line" id="capRow" hidden>Unlocks on <input type="date" id="capDate" class="sel" min="${d1}" value="${d30}"></label>
  <label class="line">Pin to a place <select id="pinPlace" class="sel"><option value="">Nowhere</option>${PLACES.map(p=>`<option>${p}</option>`).join('')}</select></label>
  <div class="line"><label>Audience <select id="aud"><option>Everyone</option><option>Friends</option><option>Joburg Runners</option></select></label><button class="go" id="goPost" data-a="post2" disabled>Post</button></div></div></div>`);
@@ -3593,7 +3593,7 @@ document.addEventListener('change',e=>{if(e.target.id==='nbPlace'){S.nearPlace=e
 renderBars();setTab('home');
 </script>
 <script>
-/* ---------- Live streams and gifts ---------- */
+/* ---------- Stream streams and gifts ---------- */
 Object.assign(IC,{
  coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>',
  gift:'<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-3 0-5-1-5-3s3-2 5 3c2-5 5-5 5-3s-2 3-5 3z"/>',
@@ -3626,7 +3626,7 @@ const L={active:false,host:false,gifts:true,id:'',u:'',c:200,title:'',viewers:0,
 
 /* list */
 function renderLiveList(){
- $('#s-videos').innerHTML=`<div class="topbar">${vsw()}</div><div class="scroll"><button class="golive" data-a="golive"><span class="gl">${I('play',22)}</span><span><b>Go live</b><small>Start a stream and let viewers send you gifts</small></span></button><div class="uh" style="padding:14px 16px 4px;background:var(--surface);margin-top:12px"><b>Live now</b><small class="q">${LIVES.length} streams</small></div><div class="lgrid">${LIVES.map(l=>`<button class="lcard" data-a="liveopen" data-id="${l.id}"><span class="lart" style="${art(l.c)}"><span class="livebadge">LIVE</span><span class="lview">${fmt(l.viewers)} watching</span></span><b>${esc(l.title)}</b><small>${esc(P[l.u].n)}</small></button>`).join('')}</div></div>`;
+ $('#s-videos').innerHTML=`<div class="topbar">${vsw()}</div><div class="scroll"><button class="golive" data-a="golive"><span class="gl">${I('play',22)}</span><span><b>Go stream</b><small>Start a stream and let viewers send you gifts</small></span></button><div class="uh" style="padding:14px 16px 4px;background:var(--surface);margin-top:12px"><b>Stream now</b><small class="q">${LIVES.length} streams</small></div><div class="lgrid">${LIVES.map(l=>`<button class="lcard" data-a="liveopen" data-id="${l.id}"><span class="lart" style="${art(l.c)}"><span class="livebadge">STREAM</span><span class="lview">${fmt(l.viewers)} watching</span></span><b>${esc(l.title)}</b><small>${esc(P[l.u].n)}</small></button>`).join('')}</div></div>`;
 }
 const _renderVideosBase=renderVideos;
 renderVideos=function(){if(S.vmode==='live')renderLiveList();else _renderVideosBase()};
@@ -3637,7 +3637,7 @@ closePanel=function(){clearInterval(L.timer);L.active=false;_closePanelBase()};
 function roomHTML(){
  const host=L.host,u=host?'me':L.u,name=host?'You':P[u].n;
  return `<div class="lv" id="lv"><div class="lvbg" style="background:linear-gradient(170deg,hsl(${L.c} 60% 26%),hsl(${(L.c+90)%360} 70% 10%))"><div class="blob" style="width:70%;height:40%;left:-10%;top:15%;background:hsl(${L.c} 90% 60%)"></div><div class="blob b2" style="width:60%;height:45%;right:-15%;top:40%;background:hsl(${(L.c+70)%360} 90% 55%)"></div></div>
- <div class="lvtop"><div class="lvhost">${av(u,36)}<div class="t"><b>${esc(name)}</b><small id="lvv">${fmt(L.viewers)} watching</small></div>${host?'':`<button class="pill ${S.following.has(u)?'on':''}" data-a="follow" data-u="${u}" id="lvf">${S.following.has(u)?'Following':'Follow'}</button>`}</div><span class="livebadge">LIVE</span><button class="ib" data-a="liveexit" aria-label="${host?'End live':'Leave'}">${I('close')}</button></div>
+ <div class="lvtop"><div class="lvhost">${av(u,36)}<div class="t"><b>${esc(name)}</b><small id="lvv">${fmt(L.viewers)} watching</small></div>${host?'':`<button class="pill ${S.following.has(u)?'on':''}" data-a="follow" data-u="${u}" id="lvf">${S.following.has(u)?'Following':'Follow'}</button>`}</div><span class="livebadge">STREAM</span><button class="ib" data-a="liveexit" aria-label="${host?'End stream':'Leave'}">${I('close')}</button></div>
  <div class="lvtitle">${esc(L.title)}</div><div id="lvGoal"></div><div class="lowb" style="top:96px;left:16px;bottom:auto">Audio + stills</div><div class="lvban" id="lvBan"></div><div class="lvchat" id="lvChat"></div>
  <div class="lvbar">${host?`<div class="earn"><small>${L.gifts?'Gifts received':'Gifts are off'}</small><b id="lvEarn">0 coins</b></div><button class="lvb" data-a="tops" aria-label="Top gifters">${I('trophy')}</button>`:`<form data-a="lvform"><input id="lvIn" placeholder="Say something" autocomplete="off" aria-label="Chat message"></form><button class="lvb" data-a="tops" aria-label="Top gifters">${I('trophy')}</button><button class="lvb acc" data-a="gift" aria-label="Send a gift">${I('gift')}</button>`}<button class="lvb" data-a="heart" aria-label="Send hearts">${I('heart')}</button></div></div>`;
 }
@@ -3683,18 +3683,18 @@ function liveTick(){
 function mountRoom(){
  closeSheet();clearInterval(L.timer);
  const p=$('#panel');p.hidden=false;p.innerHTML=roomHTML();
- addChat('','Welcome to the live. Be kind in chat.',true);renderGoal();
+ addChat('','Welcome to the stream. Be kind in chat.',true);renderGoal();
  L.timer=setInterval(liveTick,1800);
 }
 function openLive(id){
- if(S.net==='offline'){toast('Live needs a connection');return}
+ if(S.net==='offline'){toast('Stream needs a connection');return}
  const l=LIVES.find(x=>x.id===id);
  Object.assign(L,{active:true,host:false,gifts:true,id,u:l.u,c:l.c,title:l.title,viewers:l.viewers,peak:l.viewers,raised:l.raised,goal:l.goal,goalName:l.goalName,tops:{},last:null,start:Date.now(),hearts:0});
  mountRoom();
 }
 function openGoLive(){
- if(S.net==='offline'){toast('Live needs a connection');return}
- openSheet(`<h3>Go live</h3><div class="lb"><div class="create"><input id="lvTitle" class="sel" placeholder="What is your live about?" value="Chatting with you" aria-label="Live title" style="width:100%"><label class="line">Gifts <select id="lvGifts" class="sel"><option>On</option><option>Off</option></select></label><p class="q">Viewers, chat and gifts in this prototype are simulated.</p><div class="line"><span></span><button class="go" data-a="startlive">Start live</button></div></div></div>`);
+ if(S.net==='offline'){toast('Stream needs a connection');return}
+ openSheet(`<h3>Go stream</h3><div class="lb"><div class="create"><input id="lvTitle" class="sel" placeholder="What is your stream about?" value="Chatting with you" aria-label="Stream title" style="width:100%"><label class="line">Gifts <select id="lvGifts" class="sel"><option>On</option><option>Off</option></select></label><p class="q">Viewers, chat and gifts in this prototype are simulated.</p><div class="line"><span></span><button class="go" data-a="startlive">Start stream</button></div></div></div>`);
 }
 function startHost(){
  const t=($('#lvTitle').value||'').trim()||'Chatting with you',on=$('#lvGifts').value==='On';
@@ -3715,9 +3715,9 @@ function openCoins(){
 function endLive(){
  closeSheet();clearInterval(L.timer);L.active=false;
  const spent=(Date.now()-L.start)/1000,t=topsList(),top=t[0];
- openPanel('Live summary',`<div class="lb"><div style="padding:24px 16px;display:grid;gap:18px"><div><div class="q">You were live for</div><div style="font-family:var(--font-display);font-size:48px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums">${fmtT(spent)}</div></div>
+ openPanel('Stream summary',`<div class="lb"><div style="padding:24px 16px;display:grid;gap:18px"><div><div class="q">You were streaming for</div><div style="font-family:var(--font-display);font-size:48px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums">${fmtT(spent)}</div></div>
  <div class="stats" style="justify-content:flex-start;gap:32px;text-align:left"><div><b>${fmt(L.peak)}</b><small>Peak viewers</small></div><div><b>${fmt(L.raised)}</b><small>Coins received</small></div><div><b>${Math.round(L.peak*.08)}</b><small>New followers</small></div></div>
- <p class="q">${top?'Top gifter: <b>'+esc(top[0])+'</b> with '+fmt(top[1])+' coins.':L.gifts?'No gifts this time.':'Gifts were off for this live.'} Viewers and gifts were simulated.</p><button class="go" data-a="closePanel">Done</button></div></div>`);
+ <p class="q">${top?'Top gifter: <b>'+esc(top[0])+'</b> with '+fmt(top[1])+' coins.':L.gifts?'No gifts this time.':'Gifts were off for this stream.'} Viewers and gifts were simulated.</p><button class="go" data-a="closePanel">Done</button></div></div>`);
 }
 
 document.addEventListener('click',e=>{
@@ -3728,7 +3728,7 @@ document.addEventListener('click',e=>{
  else if(a==='golive')openGoLive();
  else if(a==='startlive')startHost();
  else if(a==='liveexit'){
-  if(L.host)openSheet(`<h3>End your live?</h3><div class="create"><p class="q" style="text-align:center">Your viewers will be disconnected.</p><div class="line"><button class="chip" data-a="closeSheet">Keep going</button><button class="go" data-a="endlive">End live</button></div></div>`);
+  if(L.host)openSheet(`<h3>End your stream?</h3><div class="create"><p class="q" style="text-align:center">Your viewers will be disconnected.</p><div class="line"><button class="chip" data-a="closeSheet">Keep going</button><button class="go" data-a="endlive">End stream</button></div></div>`);
   else closePanel();
  }
  else if(a==='closeSheet')closeSheet();
@@ -3871,7 +3871,7 @@ function renderInbox(){
  const q=D.q.trim().toLowerCase();
  const strip=`<div class="dmsec">Notes</div><div class="dmstrip" id="dmnotes">${['me',...[...FR]].map(u=>{const n=D.notes[u];return `<button class="dmn" data-d="note" data-u="${u}" aria-label="${u==='me'?'Your note':first(u)+'\'s note'}"><span class="ntw"><span class="ntb ${u==='me'&&!n?'add':''}">${esc(n||(u==='me'?'Add note':'…'))}</span></span><span class="dmav ring"><span class="in">${av(u,56)}</span>${u!=='me'&&ONLINE.has(u)?'<i class="dmon"></i>':''}</span><span class="nm">${u==='me'?'Your note':first(u)}</span></button>`}).join('')}</div>`;
  const liveBy=u=>(typeof LIVES!=='undefined'?LIVES.find(l=>l.u===u):null);
- const act=`<div class="dmsec">Active now</div><div class="dmstrip">${[...ONLINE].map(u=>{const lv=liveBy(u);return `<button class="dmn" data-d="${lv?'golive':'actnow'}" data-u="${u}" ${lv?`data-l="${lv.id}"`:''} aria-label="${first(u)}${lv?', live now':', active now'}">${`<span class="dmav ring"><span class="in">${av(u,48)}</span>${lv?'<i class="dmlive">LIVE</i>':'<i class="dmon"></i>'}</span>`}<span class="nm">${first(u)}</span></button>`}).join('')}</div>`;
+ const act=`<div class="dmsec">Active now</div><div class="dmstrip">${[...ONLINE].map(u=>{const lv=liveBy(u);return `<button class="dmn" data-d="${lv?'golive':'actnow'}" data-u="${u}" ${lv?`data-l="${lv.id}"`:''} aria-label="${first(u)}${lv?', stream now':', active now'}">${`<span class="dmav ring"><span class="in">${av(u,48)}</span>${lv?'<i class="dmlive">STREAM</i>':'<i class="dmon"></i>'}</span>`}<span class="nm">${first(u)}</span></button>`}).join('')}</div>`;
  const cnt=k=>TH.filter(t=>!t.arch&&(k==='primary'?t.type==='dm'&&!t.req:k==='groups'?t.type==='group':t.req)&&t.unread).length;
  const tabs=`<div class="dmtabs" role="tablist">${[['primary','Primary'],['groups','Groups'],['req','Requests']].map(([k,l])=>`<button role="tab" data-d="tab" data-k="${k}" aria-selected="${D.tab===k}">${l}${cnt(k)?`<span class="dmcount">${cnt(k)}</span>`:''}</button>`).join('')}</div>`;
  let list=TH.filter(t=>D.arch?t.arch:!t.arch&&(D.tab==='primary'?t.type==='dm'&&!t.req:D.tab==='groups'?t.type==='group':t.req));
@@ -4348,7 +4348,7 @@ function sheet(){
  <div class="dmsetg" style="padding:0 0 8px">Background colour</div>
  <div class="palgrid"><button class="psw none" data-p="pal" data-c="" aria-pressed="${!L.pal}" aria-label="No colour">Off</button>${SWS.map(([n,c])=>`<button class="psw" style="background:${c}" data-p="pal" data-c="${c}" aria-pressed="${L.pal===c}" aria-label="${n}"></button>`).join('')}<label class="psw cust" aria-label="Pick any colour" aria-pressed="${!!L.pal&&!SWS.some(s=>s[1]===L.pal)}"><input type="color" id="pcust" value="${/^#[0-9a-f]{6}$/i.test(L.pal)?L.pal:'#2b8cff'}"></label></div>
  <label class="prow"><span>Background colour strength</span><b id="pv1">${L.str}%</b><small>Lower it to keep the page calm behind text.</small><input type="range" id="pstr" min="0" max="50" value="${L.str}"></label>
- <label class="prow"><span>Accent colour opacity</span><b id="pv2">${L.aop}%</b><small>Fades story rings and live gift banners. Set to 0% to hide them.</small><input type="range" id="paop" min="0" max="100" value="${L.aop}"></label>
+ <label class="prow"><span>Accent colour opacity</span><b id="pv2">${L.aop}%</b><small>Fades story rings and stream gift banners. Set to 0% to hide them.</small><input type="range" id="paop" min="0" max="100" value="${L.aop}"></label>
  <div class="dmsetg" style="padding:0 0 8px">Writing style</div>
  <div class="fontlist">${FONTS.map(([n,f])=>`<button data-p="font" data-f="${esc(f)}" aria-pressed="${L.font===f}" style="${f?'font-family:'+esc(f):''}">${n}</button>`).join('')}</div>
  <p class="q" style="margin-top:0">Fonts come from your device, so some may look different on a phone.</p>
@@ -4513,10 +4513,10 @@ document.addEventListener('click',e=>{
 /* ---------- Browse freely, sign in only to take part ---------- */
 let PEND=null;
 const isIn=()=>A&&A.type!=='guest';
-const GATE={like:'like posts',vlike:'like videos',vdis:'react to videos',heart:'like posts',dbl:'like posts',comments:'comment',follow:'follow people',vsub:'follow channels',vbell:'get channel alerts',join:'join groups',going:'RSVP to events',repost:'repost',save:'save posts',vlater:'save videos',create:'post',post:'post',post2:'post',msgs:'send messages',notif:'see your notifications',liveopen:'watch a live',golive:'watch a live',livetab:'watch a live',startlive:'go live',gift:'send gifts',sendgift:'send gifts',coins:'buy coins',buycoins:'buy coins',revive:'revive a fading post'};
+const GATE={like:'like posts',vlike:'like videos',vdis:'react to videos',heart:'like posts',dbl:'like posts',comments:'comment',follow:'follow people',vsub:'follow channels',vbell:'get channel alerts',join:'join groups',going:'RSVP to events',repost:'repost',save:'save posts',vlater:'save videos',create:'post',post:'post',post2:'post',msgs:'send messages',notif:'see your notifications',liveopen:'watch a stream',golive:'watch a stream',livetab:'watch a stream',startlive:'go stream',gift:'send gifts',sendgift:'send gifts',coins:'buy coins',buycoins:'buy coins',revive:'revive a fading post'};
 function gateFor(b){
  const a=b.dataset.a;
- if(a==='vmode'&&b.dataset.m==='live')return 'watch a live';
+ if(a==='vmode'&&b.dataset.m==='live')return 'watch a stream';
  if(b.dataset.d==='storysend')return 'reply to stories';
  return GATE[a]||'';
 }
@@ -4936,7 +4936,7 @@ function viewActivity(){
  else if(A==='offers')b=M.offers.length?M.offers.map(o=>{const l=getL(o.lid);return `<div class="mkcard"><span class="t"><b>${esc(l.t)}</b><small>Your offer ${R(o.amt)} · asking ${R(l.price)}</small><span class="mkstatus"><i class="mkdot ${o.st==='Accepted'?'g':o.st==='Pending'?'y':''}"></i>${o.st}${o.st==='Countered'?' at '+R(o.counter):''}</span>${o.st!=='Pending'?`<button class="mkbtn sm" style="margin-top:8px" data-m="item" data-id="${l.id}">View item</button>`:''}</span></div>`}).join(''):none('Offers you make show up here.');
  else if(A==='apps')b=M.applied.length?M.applied.map(a=>{const j=[...M.myJobs,...JOBS].find(x=>x.id===a.id);const steps=['Applied','Viewed','Interview'];const k=steps.indexOf(a.st);return `<button class="mkcard" data-m="job" data-id="${j.id}"><span class="mkmono">${esc(j.co[0])}</span><span class="t"><b>${esc(j.t)}</b><small>${esc(j.co)} · ${a.how==='blend'?'via Blend':'outside Blend'}</small>${steps.map((s,i)=>`<span class="mkstatus"><i class="mkdot ${i<=k?'g':''}"></i>${s==='Viewed'?'Viewed by employer':s==='Interview'?'Interview invite':'Application sent'}</span>`).join('')}</span></button>`}).join(''):none('Apply for a job to track it here.');
  else if(A==='quotes')b=[...M.bookings.map(q=>({...q,k:'Booked'})),...M.requests.map(q=>({...q,k:'Quote'}))].map(q=>{const p=[...M.myServices,...SVC].find(x=>x.id===q.pid);return `<button class="mkcard" data-m="prov" data-id="${p.id}"><span class="mkmono">${esc(p.n[0])}</span><span class="t"><b>${esc(p.n)}</b><small>${q.k==='Booked'?q.when:q.d.slice(0,60)}</small><span class="mkstatus"><i class="mkdot ${q.k==='Booked'||q.st!=='Sent'?'g':'y'}"></i>${q.k==='Booked'?'Booked · deposit held':q.st==='Sent'?'Waiting for a quote':'Quote: '+q.st}</span></span></button>`}).join('')||none('Quotes and bookings show up here.');
- else if(A==='mine')b=(M.incoming.filter(i=>i.st==='open').map(i=>{const l=getL(i.lid);return `<div class="mkcard"><span class="t"><b>Offer from ${i.from}</b><small>${esc(l.t)} · ${R(i.amt)} (asking ${R(l.price)})</small><span style="display:flex;gap:8px;margin-top:8px"><button class="mkbtn sm" data-m="inacc" data-id="${i.id}">Accept</button><button class="mkbtn sm ghost" data-m="indec" data-id="${i.id}">Decline</button></span></span></div>`}).join(''))+(M.mine.length?M.mine.map(l=>`<div class="mkcard"><span class="mkth" style="${art(hue(l.id))};width:56px;flex:none">${I(CICON[l.cat]||'tag',22)}</span><span class="t"><b>${esc(l.t)}</b><small>${R(l.price)} · ${esc(PL[l.pl].n)}</small><span class="mkstatus"><i class="mkdot ${l.st==='live'?'g':l.st==='sold'?'':'w'}"></i>${l.st==='live'?'Live':l.st==='sold'?'Sold':'Held for review'}</span><span style="display:flex;gap:8px;margin-top:8px">${l.st==='live'?`<button class="mkbtn sm ghost" data-m="sold" data-id="${l.id}">Mark sold</button>`:''}<button class="mkbtn sm ghost" data-m="del" data-id="${l.id}">Delete</button></span></span></div>`).join(''):none('Your listings show up here. Tap Sell to add one.'));
+ else if(A==='mine')b=(M.incoming.filter(i=>i.st==='open').map(i=>{const l=getL(i.lid);return `<div class="mkcard"><span class="t"><b>Offer from ${i.from}</b><small>${esc(l.t)} · ${R(i.amt)} (asking ${R(l.price)})</small><span style="display:flex;gap:8px;margin-top:8px"><button class="mkbtn sm" data-m="inacc" data-id="${i.id}">Accept</button><button class="mkbtn sm ghost" data-m="indec" data-id="${i.id}">Decline</button></span></span></div>`}).join(''))+(M.mine.length?M.mine.map(l=>`<div class="mkcard"><span class="mkth" style="${art(hue(l.id))};width:56px;flex:none">${I(CICON[l.cat]||'tag',22)}</span><span class="t"><b>${esc(l.t)}</b><small>${R(l.price)} · ${esc(PL[l.pl].n)}</small><span class="mkstatus"><i class="mkdot ${l.st==='live'?'g':l.st==='sold'?'':'w'}"></i>${l.st==='live'?'Stream':l.st==='sold'?'Sold':'Held for review'}</span><span style="display:flex;gap:8px;margin-top:8px">${l.st==='live'?`<button class="mkbtn sm ghost" data-m="sold" data-id="${l.id}">Mark sold</button>`:''}<button class="mkbtn sm ghost" data-m="del" data-id="${l.id}">Delete</button></span></span></div>`).join(''):none('Your listings show up here. Tap Sell to add one.'));
  else b=[...M.saved].map(getL).filter(Boolean).map(l=>`<button class="mkcard" data-m="item" data-id="${l.id}"><span class="mkth" style="${art(hue(l.id))};width:56px;flex:none">${I(CICON[l.cat]||'tag',22)}</span><span class="t"><b>${esc(l.t)}</b><small>${R(l.price)} · ${esc(PL[l.pl].n)}</small></span></button>`).join('')+[...M.savedJobs].map(id=>JOBS.find(x=>x.id===id)).filter(Boolean).map(jobCard).join('')||none('Tap the heart on an item or job to save it.');
  page('Your activity','Orders, applications and more',`<div class="mkact">${T.map(([k,l])=>`<button data-m="actab" data-k="${k}" aria-selected="${A===k}">${l}</button>`).join('')}</div>${b}`);
 }
@@ -5386,7 +5386,7 @@ const toC=(z,c)=>z*rateOf(c);
 const R2=n=>fmtC(n,W.cur);
 const W={cur:'ZAR',bal:510.60,kyc:false,banks:[],cards:[],nid:10,stack:[],pend:null,mode:'tap',merch:0,
  log:[
-  {id:'e1',k:'earn',src:'gift',amt:142,label:'Gifts on your live (Blend keeps 10%)',t:'Yesterday'},
+  {id:'e1',k:'earn',src:'gift',amt:142,label:'Gifts on your stream (Blend keeps 10%)',t:'Yesterday'},
   {id:'e2',k:'earn',src:'views',amt:318.60,label:'212,400 views on your videos',t:'This week'},
   {id:'e3',k:'earn',src:'rewards',amt:50,label:'Blend welcome bonus',t:'3 days ago'}]};
 try{const c=localStorage.getItem('blend-cur');if(c&&CUR[c])W.cur=c}catch(_){}
@@ -5544,7 +5544,7 @@ document.addEventListener('click',e=>{
  switch(a){
  case 'open':go(walletView);break;
  case 'back':back();break;
- case 'try':openSheet(`<h3>Earn demo</h3><div class="lb"><div class="create"><p class="q" style="margin-top:0">See how money arrives. These add pretend earnings.</p><button class="dmopt" data-wl="earn" data-k="gift">${I('gift',20)}<span>Someone gifts you on a live</span></button><button class="dmopt" data-wl="earn" data-k="views">${I('play',20)}<span>Your video gets more views</span></button><button class="dmopt" data-wl="earn" data-k="rewards">${I('sparkle',20)}<span>Blend sends a creator bonus</span></button></div></div>`);break;
+ case 'try':openSheet(`<h3>Earn demo</h3><div class="lb"><div class="create"><p class="q" style="margin-top:0">See how money arrives. These add pretend earnings.</p><button class="dmopt" data-wl="earn" data-k="gift">${I('gift',20)}<span>Someone gifts you on a stream</span></button><button class="dmopt" data-wl="earn" data-k="views">${I('play',20)}<span>Your video gets more views</span></button><button class="dmopt" data-wl="earn" data-k="rewards">${I('sparkle',20)}<span>Blend sends a creator bonus</span></button></div></div>`);break;
  case 'earn':earn(b.dataset.k);redo();break;
  case 'withdraw':withdrawStart();break;
  case 'idgo':W.kyc=true;closeSheet();toast('ID verified (simulated)');if(W.pend==='withdraw'){W.pend=null;withdrawStart()}else redo();break;
@@ -5901,10 +5901,10 @@ const ic=(n,s=20)=>IC[n]?I(n,s):I('list',s);
 const norm=s=>String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const Rr=n=>n?'R'+Number(n).toLocaleString('en'):'Free';
-const LABEL={person:'People',post:'Posts',video:'Videos',clip:'Clips',live:'Live',tag:'Topics',group:'Groups',story:'Stories',listing:'Items for sale',job:'Jobs',talent:'People looking for work',service:'Services',saved:'Saved',mine:'Your posts',hist:'Watch history',thread:'Messages',earn:'Earnings',setting:'Settings and shortcuts'};
+const LABEL={person:'People',post:'Posts',video:'Videos',clip:'Clips',live:'Stream',tag:'Topics',group:'Groups',story:'Stories',listing:'Items for sale',job:'Jobs',talent:'People looking for work',service:'Services',saved:'Saved',mine:'Your posts',hist:'Watch history',thread:'Messages',earn:'Earnings',setting:'Settings and shortcuts'};
 const NAME={home:'Home',videos:'Videos',market:'Market',explore:'Explore',me:'You'};
-const HINT={home:'People, posts, videos, topics, groups and stories',videos:'Videos, clips, live streams, channels and topics',market:'Items for sale, jobs and services',explore:'People, groups, topics, posts and videos',me:'Your posts, saved, history, messages and earnings'};
-const PH={home:'Search Home: people, posts, old videos',videos:'Search videos, clips and live',market:'Search items, jobs and services',explore:'Search people, groups and topics',me:'Search your posts, saved, messages, earnings'};
+const HINT={home:'People, posts, videos, topics, groups and stories',videos:'Videos, clips, streams, channels and topics',market:'Items for sale, jobs and services',explore:'People, groups, topics, posts and videos',me:'Your posts, saved, history, messages and earnings'};
+const PH={home:'Search Home: people, posts, old videos',videos:'Search videos, clips and stream',market:'Search items, jobs and services',explore:'Search people, groups and topics',me:'Search your posts, saved, messages, earnings'};
 const SUG={home:['#goldenhour','amapiano','Amara','running','recipe'],videos:['Music','Cooking','Tech','Travel','live','tutorial'],market:['bike','couch','developer','remote','plumber','cleaning'],explore:['#kasieats','Joburg Runners','Priya','design','#buildinpublic'],me:['earnings','saved','messages','theme','card']};
 const S2={q:'',scope:'page',kind:'all',last:'',recent:[],open:false};
 try{S2.recent=JSON.parse(localStorage.getItem(SK)||'[]').filter(x=>typeof x==='string').slice(0,8)}catch(_){}
@@ -5939,7 +5939,7 @@ const B={
  post:()=>POSTS.map(p=>({k:'post',id:p.id,title:(p.text||'').split('\n')[0].slice(0,90)||'Post',sub:nm(p.u)+' · '+p.t+(p.group?' · '+p.group:''),em:p.type==='video'?'Video post':p.type==='photo'?'Photo post':p.type==='group'?'Group post':'Text post',hay:[[p.text,3],[nm(p.u),2],[P[p.u].h,2],[p.group||'',2],[p.type,1],[(p.comments||[]).map(c=>c.t).join(' '),1]],th:`<span class="sth" style="${art(p.c==null?hue(p.id):p.c)}">${ic(p.type==='video'?'play':p.type==='photo'?'image':p.type==='group'?'users':'text',20)}</span>`,act:p.type==='video'&&p.vid?{a:'vopen',id:p.vid}:{a:'comments',id:p.id}})),
  video:()=>VIDS.map(v=>({k:'video',id:v.id,title:v.title,sub:nm(v.u)+' · '+fmt(v.views)+' views · '+v.age,em:v.cat,hay:[[v.title,3],[v.cat,2],[nm(v.u),2],[P[v.u].h,2],[v.desc,1]],th:`<span class="sth" style="${art(v.c)}"><i>${fmtT(v.len)}</i></span>`,act:{a:'vopen',id:v.id}})),
  clip:()=>REELS.map(r=>({k:'clip',id:r.id,title:r.cap,sub:nm(r.u)+' · '+r.snd,em:fmt(r.likes)+' likes',hay:[[r.cap,3],[nm(r.u),2],[P[r.u].h,2],[r.snd,1.5]],th:`<span class="sth" style="${art(r.c)}">${ic('play',20)}</span>`})),
- live:()=>(typeof LIVES!=='undefined'?LIVES:[]).map(l=>({k:'live',id:l.id,title:l.title,sub:nm(l.u)+' · '+fmt(l.viewers)+' watching',em:'Raising for '+l.goalName,hay:[[l.title,3],[nm(l.u),2],[l.goalName,1.5],['live stream',1]],th:`<span class="sth" style="${art(l.c)}"><i>LIVE</i></span>`,act:{a:'liveopen',id:l.id}})),
+ live:()=>(typeof LIVES!=='undefined'?LIVES:[]).map(l=>({k:'live',id:l.id,title:l.title,sub:nm(l.u)+' · '+fmt(l.viewers)+' watching',em:'Raising for '+l.goalName,hay:[[l.title,3],[nm(l.u),2],[l.goalName,1.5],['stream',1]],th:`<span class="sth" style="${art(l.c)}"><i>STREAM</i></span>`,act:{a:'liveopen',id:l.id}})),
  tag:()=>tagsAll().map(([t,c])=>({k:'tag',id:t,title:t,sub:c||'Used in posts and videos',em:'',hay:[[t,3]],th:'<span class="sth plain round" style="font-size:20px">#</span>'})),
  group:()=>GROUPS.map(g=>({k:'group',id:g.id,title:g.n,sub:g.m,em:S.joined.has(g.id)?'Joined':'',hay:[[g.n,3],['group community',1]],th:`<span class="sth plain">${esc(g.n[0])}</span>`})),
  story:()=>STORIES.map((s,i)=>({k:'story',id:String(i),title:s.t,sub:nm(s.u)+' · story',em:'',hay:[[s.t,3],[nm(s.u),2],[P[s.u].h,2]],th:`<span class="sth round" style="${art(s.c)}"></span>`})),
@@ -6445,11 +6445,11 @@ const CONTACT='';
 const UPDATED='12 November 2026';
 const T={
 terms:['Terms of Use',[
-['Welcome','Blend is a social app for sharing posts, videos, clips and stories, chatting, going live, buying and selling in the Shop, and booking private one-to-one sessions with creators. By using Blend you agree to these terms. If you do not agree, please do not use the app.'],
+['Welcome','Blend is a social app for sharing posts, videos, clips and stories, chatting, streaming, buying and selling in the Shop, and booking private one-to-one sessions with creators. By using Blend you agree to these terms. If you do not agree, please do not use the app.'],
 ['Who can use Blend','You must be 18 or older. You are responsible for your account and for keeping your password safe. Give us true information, and do not pretend to be someone else.'],
 ['What you post','You own what you post. You give Blend permission to store it and show it to other people as part of the app. Only post things you have the right to share. Do not post anything illegal, hateful, threatening, sexual involving minors, scams, or content that harms or harasses others. We may remove content or accounts that break these rules.'],
 ['Safety and reporting','You can report posts, people, lives and listings, and you can block people. We review reports and may remove content, suspend accounts, or limit features.'],
-['Live and calls','When you go live or join a call, other people can see and hear you. Do not record or share other people\'s lives or calls without their permission.'],
+['Stream and calls','When you go live or join a call, other people can see and hear you. Do not record or share other people\'s lives or calls without their permission.'],
 ['Shop and Blend Protect','Sellers are responsible for their listings and for delivering what they sell. Blend takes a fee of 5% of each Shop sale. Blend Protect holds the buyer\'s payment until the buyer confirms delivery or the dispute window ends. Prohibited items cannot be listed.'],
 ['Private Sessions','Creators set their own price for a 15-minute private session and an optional per-minute rate after that. The fan\'s payment is held by Blend until the session ends, then released to the creator. Blend keeps 20% of each session. Creators decide whether to continue past 15 minutes.'],
 ['Gifts and coins','Gifts and coins are digital items with no cash value to the sender. Blend keeps 10% of the value of gifts sent to creators.'],
@@ -6782,7 +6782,7 @@ function liveSync(){
  st.lives.filter(d=>d.uid&&now()-(d.ts||0)<100000&&!st.ban.has(d.uid)&&!st.blocks.has(d.uid)).forEach(d=>{
   const mineP=d.uid===uid,key=mineP?'me':rid(d.uid);
   if(!mineP){P[key]=P[key]||{n:nameOf(d.uid),h:hOf(d.uid),c:hue(d.uid)};P[key].n=nameOf(d.uid);P[key].h=hOf(d.uid)}
-  add.push({id:'rl_'+d.uid,real:true,uid:d.uid,u:key,c:hue(d.uid),title:(d.audio?'🎙️ ':'')+(d.title||'Live'),audio:!!d.audio,viewers:d.viewers||0,raised:0,goal:0,goalName:'',item:d.item||null})
+  add.push({id:'rl_'+d.uid,real:true,uid:d.uid,u:key,c:hue(d.uid),title:(d.audio?'🎙️ ':'')+(d.title||'Stream'),audio:!!d.audio,viewers:d.viewers||0,raised:0,goal:0,goalName:'',item:d.item||null})
  });
  LIVES.unshift(...add);
  try{if(window.__LK)__LK.refresh(add.map(x=>x.id+x.title+x.viewers).join())}catch(e){}
@@ -7861,7 +7861,7 @@ function build(){
  const w=document.createElement('div');w.className='fbta';ta.before(w);w.appendChild(ta);
  w.insertAdjacentHTML('afterend',`<div class="fbaa"><button class="fbaab" data-fb="aa" aria-expanded="false" aria-label="Background colours">Aa</button><div class="fbsw" hidden><button class="sw" data-fb="bg" data-c="" aria-pressed="true" aria-label="No background">✕</button>${BG.map(c=>`<button class="sw" data-fb="bg" data-c="${c}" style="background:${c}" aria-pressed="false" aria-label="Background ${c}"></button>`).join('')}<button class="sw fbmore" data-fb="more" aria-label="More text styles" title="More text styles">+</button></div></div><div class="fbmedia" id="fbmedia" hidden></div>`);
  /* add to your post */
- const items=[['media','image','Photo / video'],['tag','hash','Tag'],['music','music','Music'],['pin','pin','Place'],['cap','lock','Capsule'],['live','play','Go live']];
+ const items=[['media','image','Photo / video'],['tag','hash','Tag'],['music','music','Music'],['pin','pin','Place'],['cap','lock','Capsule'],['live','play','Go stream']];
  const add=document.createElement('div');add.className='fbadd';
  add.innerHTML=`<b>Add to your post</b><div class="fbic">${items.map(([k,i,l])=>`<button data-fb="${k}" aria-pressed="false"><span>${I(i,22)}</span><small>${l}</small></button>`).join('')}</div><input type="file" id="fbfile" accept="image/*,video/*" multiple hidden>`;
  $('#fbmedia').after(add);
@@ -8183,7 +8183,7 @@ function build(){
  h+=`<div class="hmsec">Content &amp; Creator Tools</div><div class="hmgrp">`
   +row('look','pal','Colours','Quick theme colours',`<span class="hmdots">${dots}</span>`)
   +row('comm','people','Community','Groups and shared spaces','<span class="hmpill">Join</span>')
-  +row('studio','chart','Creator Studio','Views, likes and followers','<span class="hmlive"><i></i>Go Live</span>')
+  +row('studio','chart','Creator Studio','Views, likes and followers','<span class="hmlive"><i></i>Go Stream</span>')
   +(inn?row('earn','wallet','My Earnings',''):'')
   +(inn?row('coinw','wallet','Coin Wallet',''):'')
   +(inn?row('pstore','wallet','Premium store',''):'')
@@ -8263,7 +8263,7 @@ new MutationObserver(apply).observe(document.getElementById('nav'),{childList:tr
 
 </script>
 <script>
-/* Watch: "Recent" and "Live" filters plus a Live-now strip. */
+/* Watch: "Recent" and "Stream" filters plus a Live-now strip. */
 (function(){
 const hrs=a=>{a=String(a||'');if(/now/.test(a))return 0;const n=parseInt(a)||1;return /month/.test(a)?n*720:/week/.test(a)?n*168:/day/.test(a)?n*24:n};
 const _rw=renderWatchList;
@@ -8276,7 +8276,7 @@ renderWatchList=function(){
  cats.querySelectorAll('.chip[data-c="All"]').forEach(c=>c.setAttribute('aria-pressed',String(S.cat==='All')));
  const mk=(t,attrs,on)=>{const b=document.createElement('button');b.className='chip';b.textContent=t;for(const k in attrs)b.setAttribute(k,attrs[k]);b.setAttribute('aria-pressed',String(!!on));return b};
  cats.insertBefore(mk('Recent',{'data-a':'cat','data-c':'Recent'},rec),cats.children[1]||null);
- cats.insertBefore(mk('Live now',{'data-a':'vmode','data-m':'live'},false),cats.children[1]||null);
+ cats.insertBefore(mk('Stream now',{'data-a':'vmode','data-m':'live'},false),cats.children[1]||null);
  if(rec){
   const vs=[...root.querySelectorAll('.vc')];
   const byId=id=>VIDS.find(v=>v.id===id);
@@ -8922,7 +8922,7 @@ function send(o,to){if(!R)return;try{R.rm.localParticipant.publishData(enc(o),to
 function mount(){
  const d=document.createElement('div');d.className='lkr';d.id='lkr';
  d.innerHTML='<div class="lkstage" id="lkstage"></div><div class="lkgs" id="lkgs"></div>'+
- '<div class="lktop"><div class="lkh"><b>'+esc(R.title)+'</b><small id="lkcount">Connecting…</small></div><span class="livebadge">LIVE</span><button class="lkx" data-lk="leave" aria-label="Leave">✕</button></div>'+
+ '<div class="lktop"><div class="lkh"><b>'+esc(R.title)+'</b><small id="lkcount">Connecting…</small></div><span class="livebadge">STREAM</span><button class="lkx" data-lk="leave" aria-label="Leave">✕</button></div>'+
  '<div class="lkchat" id="lkchat"></div>'+
  '<div class="lkbar"><form data-lk="form"><input id="lkin" placeholder="Say something" autocomplete="off" aria-label="Chat message"></form><button class="lkb" data-lk="heart" aria-label="Send a heart">♥</button><span id="lkact"></span></div>';
  $('#app').appendChild(d);
@@ -9050,7 +9050,7 @@ function wire(rm,LK){
  rm.on(E.LocalTrackPublished,(pub,p)=>{if(pub.track&&pub.track.kind==='video')attach(pub.track,p.identity,myName()+' (you)',true)});
  rm.on(E.LocalTrackUnpublished,(pub,p)=>{if(pub.track&&pub.track.kind==='video'){try{pub.track.detach().forEach(x=>x.remove())}catch(e){}const t=document.querySelector('[data-lkt="'+CSS.escape(p.identity)+'"]');if(t&&p.identity!==R.host)t.remove()}});
  rm.on(E.ParticipantConnected,()=>{if(R)R.total=(R.total||0)+1;count()});
- rm.on(E.ParticipantDisconnected,p=>{const t=document.querySelector('[data-lkt="'+CSS.escape(p.identity)+'"]');if(t&&p.identity!==R.host)t.remove();if(R)R.reqs=R.reqs.filter(r=>r.id!==p.identity);if(R&&p.identity===R.host&&!R.asHost){toast('The live has ended');cleanup()}else{count();bar()}});
+ rm.on(E.ParticipantDisconnected,p=>{const t=document.querySelector('[data-lkt="'+CSS.escape(p.identity)+'"]');if(t&&p.identity!==R.host)t.remove();if(R)R.reqs=R.reqs.filter(r=>r.id!==p.identity);if(R&&p.identity===R.host&&!R.asHost){toast('The stream has ended');cleanup()}else{count();bar()}});
  rm.on(E.DataReceived,onData);
  rm.on(E.Disconnected,()=>{if(R){toast('Disconnected');cleanup()}});
  rm.on(E.ParticipantPermissionsChanged,(prev,p)=>{if(R&&p===rm.localParticipant&&p.permissions&&p.permissions.canPublish&&!R.asHost&&!R.guest)becomeGuest()});
@@ -9068,9 +9068,9 @@ function cleanup(){
 }
 async function enter(hostUid,title,asHost,item,audio){
  const a=api();
- if(!a||!window.__SB||!__SB.isIn()){if(window.__SB)__SB.signIn(asHost?'go live':'watch a live');return}
+ if(!a||!window.__SB||!__SB.isIn()){if(window.__SB)__SB.signIn(asHost?'go stream':'watch a stream');return}
  if(R)return;
- if(S.net==='offline'){toast('Live needs a connection');return}
+ if(S.net==='offline'){toast('Stream needs a connection');return}
  R={title,audio:!!audio,item:item||null,host:hostUid,asHost,guest:false,reqs:[],guestIds:new Set(),hb:null,rm:null};
  toast('Connecting…');
  try{
@@ -9083,7 +9083,7 @@ async function enter(hostUid,title,asHost,item,audio){
   await rm.connect(t.url,t.token);
   if(asHost){
    if(!R.audio)await rm.localParticipant.setCameraEnabled(true);await rm.localParticipant.setMicrophoneEnabled(true);
-   publishDoc();R.hb=setInterval(publishDoc,10000);addChat('','You are live. Be kind in chat.',true);
+   publishDoc();R.hb=setInterval(publishDoc,10000);addChat('','You are streaming. Be kind in chat.',true);
   }else addChat('','Welcome. Be kind in chat.',true);
   count();
   rm.remoteParticipants.forEach(p=>p.trackPublications.forEach(pub=>{if(pub.track)attach(pub.track,p.identity,p.name)}));
@@ -9094,7 +9094,7 @@ async function enter(hostUid,title,asHost,item,audio){
 }
 function openReqs(){
  if(!R||!R.asHost)return;
- openSheet('<h3>Join requests</h3><div class="lb"><div class="create">'+(R.reqs.length?R.reqs.map(r=>'<div class="row"><div class="t"><b>'+esc(r.n)+'</b><small>wants to join your live</small></div><button class="pill on" data-lk="acc" data-id="'+esc(r.id)+'">Accept</button><button class="pill" data-lk="dec" data-id="'+esc(r.id)+'">Not now</button></div>').join(''):'<p class="q">No requests yet. Viewers tap "Ask to join".</p>')+'<p class="q">Up to '+MAXG+' guests ('+R.guestIds.size+' on stage).</p></div></div>');
+ openSheet('<h3>Join requests</h3><div class="lb"><div class="create">'+(R.reqs.length?R.reqs.map(r=>'<div class="row"><div class="t"><b>'+esc(r.n)+'</b><small>wants to join your stream</small></div><button class="pill on" data-lk="acc" data-id="'+esc(r.id)+'">Accept</button><button class="pill" data-lk="dec" data-id="'+esc(r.id)+'">Not now</button></div>').join(''):'<p class="q">No requests yet. Viewers tap "Ask to join".</p>')+'<p class="q">Up to '+MAXG+' guests ('+R.guestIds.size+' on stage).</p></div></div>');
 }
 async function accept(id){
  if(!R||!R.asHost)return;
@@ -9108,7 +9108,7 @@ async function accept(id){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-lk]');if(!b)return;
  const k=b.dataset.lk;
- if(k==='leave'){if(R&&R.asHost){if(confirm('End your live for everyone?'))cleanup()}else cleanup()}
+ if(k==='leave'){if(R&&R.asHost){if(confirm('End your stream for everyone?'))cleanup()}else cleanup()}
  else if(k==='heart'){heart();send({t:'heart'})}
  else if(k==='ask'){send({t:'req',n:myName()},[R.host]);toast('Asked the host to let you join')}
  else if(k==='reqs')openReqs();
@@ -9133,15 +9133,15 @@ document.addEventListener('submit',e=>{
 const _ol=openLive;
 openLive=function(id){
  if(typeof id==='string'&&id.indexOf('rl_')===0){
-  const a=api();if(a&&id.slice(3)===a.uid()){toast('You are already live');return}
-  const l=(typeof LIVES!=='undefined'?LIVES:[]).find(x=>x.id===id);enter(id.slice(3),(l&&l.title)||'Live',false,l&&l.item,l&&l.audio);return;
+  const a=api();if(a&&id.slice(3)===a.uid()){toast('You are already streaming');return}
+  const l=(typeof LIVES!=='undefined'?LIVES:[]).find(x=>x.id===id);enter(id.slice(3),(l&&l.title)||'Stream',false,l&&l.item,l&&l.audio);return;
  }
  return _ol.apply(this,arguments);
 };
 const _sh=startHost;
 startHost=function(){
  const a=api();
- if(a&&window.__SB&&__SB.isIn()){pendT=($('#lvTitle')&&$('#lvTitle').value||'').trim();openSheet('<h3>How do you want to go live?</h3><div class="lb"><div class="create"><p class="q">Video shows your camera. An audio room is voices only, with listeners and people you invite to speak.</p><button class="go" data-lk="gov">Go live with video</button><button class="go" data-lk="goa" style="margin-top:8px">Start an audio room</button></div></div>');return}
+ if(a&&window.__SB&&__SB.isIn()){pendT=($('#lvTitle')&&$('#lvTitle').value||'').trim();openSheet('<h3>How do you want to go stream?</h3><div class="lb"><div class="create"><p class="q">Video shows your camera. An audio room is voices only, with listeners and people you invite to speak.</p><button class="go" data-lk="gov">Go stream with video</button><button class="go" data-lk="goa" style="margin-top:8px">Start an audio room</button></div></div>');return}
  return _sh.apply(this,arguments);
 };
 window.__LK={info:()=>R?{host:R.host,asHost:R.asHost}:null,start:(title,item)=>{const a=api();if(a)enter(a.uid(),title,true,item)},load:loadLK,refresh(sig){if(sig===last)return;last=sig;try{if(!R&&S.tab==='videos'&&S.vmode==='live'&&!document.querySelector('#scrim:not([hidden]) .sheet'))renderVideos()}catch(e){}},active:()=>!!R};
@@ -9264,9 +9264,9 @@ function livesFor(id){return (typeof LIVES!=='undefined'?LIVES:[]).filter(l=>l.r
 function block(id){
  const l=getLs(id);if(!l)return '';
  const mine=l.s==='me',ls=livesFor(id);
- return '<div class="lsb" id="lsblock" data-id="'+esc(id)+'"><h3>Live</h3>'+
-  (ls.length?ls.map(x=>'<button class="lsrow" data-ls="watch" data-id="'+esc(x.id)+'"><span class="livebadge">LIVE</span><span class="t"><b>'+esc(x.title)+'</b><small>'+esc((x.item.k==='sell'?'Selling live · ':'Live review · ')+(P[x.u]?P[x.u].n:''))+'</small></span><span class="lsw">Watch</span></button>').join(''):'<p class="q" style="color:var(--muted)">No one is live about this item right now.</p>')+
-  '<div style="display:flex;gap:8px;margin-top:8px">'+(mine?'<button class="mkbtn sm" data-ls="go" data-k="sell" data-id="'+esc(id)+'">Sell this live</button>':'')+'<button class="mkbtn sm ghost" data-ls="go" data-k="review" data-id="'+esc(id)+'">Review it live</button></div></div>';
+ return '<div class="lsb" id="lsblock" data-id="'+esc(id)+'"><h3>Stream</h3>'+
+  (ls.length?ls.map(x=>'<button class="lsrow" data-ls="watch" data-id="'+esc(x.id)+'"><span class="livebadge">STREAM</span><span class="t"><b>'+esc(x.title)+'</b><small>'+esc((x.item.k==='sell'?'Selling stream · ':'Stream review · ')+(P[x.u]?P[x.u].n:''))+'</small></span><span class="lsw">Watch</span></button>').join(''):'<p class="q" style="color:var(--muted)">No one is streaming about this item right now.</p>')+
+  '<div style="display:flex;gap:8px;margin-top:8px">'+(mine?'<button class="mkbtn sm" data-ls="go" data-k="sell" data-id="'+esc(id)+'">Sell this stream</button>':'')+'<button class="mkbtn sm ghost" data-ls="go" data-k="review" data-id="'+esc(id)+'">Review it stream</button></div></div>';
 }
 function fill(){
  const old=$('#lsblock');if(!old||!cur)return;
@@ -9285,23 +9285,23 @@ window.__LSopen=id=>{const x=document.createElement('button');x.dataset.m='item'
 function startSheet(id,k){
  const l=getLs(id);if(!l)return;
  const t=k==='sell'?'Selling '+l.t+' live':'Reviewing '+l.t;
- openSheet('<h3>'+(k==='sell'?'Sell this live':'Review it live')+'</h3><div class="lb"><div class="create"><input id="lsTitle" class="sel" value="'+esc(t)+'" maxlength="80" aria-label="Live title" style="width:100%"><p class="q">'+(k==='sell'?'Viewers can watch, chat and tap the item to make an offer.':'Your live shows on this item’s page so buyers can watch your review.')+'</p><button class="go" data-ls="start" data-k="'+k+'" data-id="'+esc(id)+'">Go live</button></div></div>');
+ openSheet('<h3>'+(k==='sell'?'Sell this stream':'Review it stream')+'</h3><div class="lb"><div class="create"><input id="lsTitle" class="sel" value="'+esc(t)+'" maxlength="80" aria-label="Stream title" style="width:100%"><p class="q">'+(k==='sell'?'Viewers can watch, chat and tap the item to make an offer.':'Your stream shows on this item’s page so buyers can watch your review.')+'</p><button class="go" data-ls="start" data-k="'+k+'" data-id="'+esc(id)+'">Go stream</button></div></div>');
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-ls]');if(!b)return;
  const a=b.dataset.ls;
  if(a==='go'){
-  if(!window.__SB||!__SB.isIn()){__SB&&__SB.signIn('go live');return}
+  if(!window.__SB||!__SB.isIn()){__SB&&__SB.signIn('go stream');return}
   startSheet(b.dataset.id,b.dataset.k);
  }else if(a==='start'){
-  const l=getLs(b.dataset.id),t=(($('#lsTitle')||{}).value||'').trim()||'Live';
+  const l=getLs(b.dataset.id),t=(($('#lsTitle')||{}).value||'').trim()||'Stream';
   closeSheet();
   if(l&&window.__LK)__LK.start(t,{id:l.id,t:l.t,price:l.price,k:b.dataset.k});
  }else if(a==='watch'){
   openLive(b.dataset.id);
  }
 },true);
-/* tags on the Live list */
+/* tags on the Stream list */
 const _rv=renderVideos;
 renderVideos=function(){
  const r=_rv.apply(this,arguments);
@@ -9442,7 +9442,7 @@ function stats(cu){
  const a=A(),done=a.st.presp.filter(r=>r.creator===cu&&r.st==='end'),rate=a.st.psess.filter(s=>s.creator===cu&&s.rate);
  return{n:done.length,avg:rate.length?rate.reduce((t,s)=>t+s.rate,0)/rate.length:0,nr:rate.length};
 }
-const STT={requested:'Waiting for reply',accepted:'Accepted',live:'Live now',ended:'Finished',declined:'Declined · refunded',expired:'Expired · refunded',cancelled:'Cancelled · refunded'};
+const STT={requested:'Waiting for reply',accepted:'Accepted',live:'Stream now',ended:'Finished',declined:'Declined · refunded',expired:'Expired · refunded',cancelled:'Cancelled · refunded'};
 function card(x){
  const a=A(),st=stat(x),isC=x.mine==='creator',who=a.nameOf(isC?x.s.fan:x.s.creator),s=x.s;
  let money='',btn='';
@@ -9610,11 +9610,11 @@ const CONTACT='';
 const UPDATED='12 November 2026';
 const T={
 terms:['Terms of Use',[
-['Welcome','Blend is a social app for sharing posts, videos, clips and stories, chatting, going live, buying and selling in the Shop, and booking private one-to-one sessions with creators. By using Blend you agree to these terms. If you do not agree, please do not use the app.'],
+['Welcome','Blend is a social app for sharing posts, videos, clips and stories, chatting, streaming, buying and selling in the Shop, and booking private one-to-one sessions with creators. By using Blend you agree to these terms. If you do not agree, please do not use the app.'],
 ['Who can use Blend','You must be 18 or older. You are responsible for your account and for keeping your password safe. Give us true information, and do not pretend to be someone else.'],
 ['What you post','You own what you post. You give Blend permission to store it and show it to other people as part of the app. Only post things you have the right to share. Do not post anything illegal, hateful, threatening, sexual involving minors, scams, or content that harms or harasses others. We may remove content or accounts that break these rules.'],
 ['Safety and reporting','You can report posts, people, lives and listings, and you can block people. We review reports and may remove content, suspend accounts, or limit features.'],
-['Live and calls','When you go live or join a call, other people can see and hear you. Do not record or share other people\'s lives or calls without their permission.'],
+['Stream and calls','When you go live or join a call, other people can see and hear you. Do not record or share other people\'s lives or calls without their permission.'],
 ['Shop and Blend Protect','Sellers are responsible for their listings and for delivering what they sell. Blend takes a fee of 5% of each Shop sale. Blend Protect holds the buyer\'s payment until the buyer confirms delivery or the dispute window ends. Prohibited items cannot be listed.'],
 ['Private Sessions','Creators set their own price for a 15-minute private session and an optional per-minute rate after that. The fan\'s payment is held by Blend until the session ends, then released to the creator. Blend keeps 20% of each session. Creators decide whether to continue past 15 minutes.'],
 ['Gifts and coins','Gifts and coins are digital items with no cash value to the sender. Blend keeps 10% of the value of gifts sent to creators.'],
@@ -10341,7 +10341,7 @@ function purgeP(){
 purge();purgeP();
 const _rh=renderHome;
 renderHome=function(){purge();return _rh.apply(this,arguments)};
-/* wider search: posts, shop items and live rooms join People/Groups/Videos */
+/* wider search: posts, shop items and stream rooms join People/Groups/Videos */
 const _re=renderExplore;
 renderExplore=function(){
  const hid={};try{Object.keys(P).forEach(k=>{if(k!=='me'&&!/^r_/.test(k)){hid[k]=P[k];delete P[k]}})}catch(e){}
@@ -10357,10 +10357,10 @@ renderExplore=function(){
  let it=[];try{it=((window.__MK&&__MK.LST)||[]).filter(x=>x.real&&(m(x.t)||m(x.title)||m(x.cat)||m(x.desc))).slice(0,6)}catch(e){}
  if(it.length)h+='<div class="sec"><h3>Shop and market</h3>'+it.map(x=>'<div class="row"><div class="t"><b>'+esc(x.t||x.title||'Item')+'</b><small>'+(x.price?'R'+Number(x.price).toLocaleString('en-ZA')+' · ':'')+esc(x.cat||'')+'</small></div></div>').join('')+'</div>';
  const lv=(typeof LIVES!=='undefined'?LIVES:[]).filter(l=>l.real&&m(l.title)).slice(0,4);
- if(lv.length)h+='<div class="sec"><h3>Live now</h3>'+lv.map(l=>'<div class="row" data-pg="live" data-id="'+esc(l.id)+'"><div class="t"><b>'+esc(l.title)+'</b><small>Live now</small></div></div>').join('')+'</div>';
+ if(lv.length)h+='<div class="sec"><h3>Stream now</h3>'+lv.map(l=>'<div class="row" data-pg="live" data-id="'+esc(l.id)+'"><div class="t"><b>'+esc(l.title)+'</b><small>Stream now</small></div></div>').join('')+'</div>';
  if(h){if(box.querySelector('.empty'))box.innerHTML=h;else box.insertAdjacentHTML('beforeend',h)}
 };
-const qi=document.getElementById('q');if(qi)qi.placeholder='Search people, posts, videos, shop and live';
+const qi=document.getElementById('q');if(qi)qi.placeholder='Search people, posts, videos, shop and stream';
 document.addEventListener('click',e=>{
  const r=e.target.closest('[data-pg]');if(!r)return;
  e.preventDefault();e.stopPropagation();
@@ -10370,7 +10370,7 @@ document.addEventListener('click',e=>{
 const _rv=renderVideos;
 renderVideos=function(){
  const r=_rv.apply(this,arguments);
- try{if(S.vmode==='clips'&&!REELS.length){const v=document.getElementById('s-videos')||document.body;if(!document.getElementById('pgce'))v.insertAdjacentHTML('beforeend','<div id="pgce" style="position:absolute;inset:0;z-index:6;background:#000;color:#fff;text-align:center"><div style="display:flex;gap:18px;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 0;font-size:22px;font-weight:700"><span data-a="vmode" data-m="watch" style="opacity:.55">Watch</span><span>Clips</span><span data-a="vmode" data-m="live" style="opacity:.55">Live</span></div><p style="opacity:.8;padding:30vh 30px 0">No clips yet. Tap “+ Clip” to post the first one.</p></div>')}else{const e=document.getElementById('pgce');e&&e.remove()}}catch(e){}
+ try{if(S.vmode==='clips'&&!REELS.length){const v=document.getElementById('s-videos')||document.body;if(!document.getElementById('pgce'))v.insertAdjacentHTML('beforeend','<div id="pgce" style="position:absolute;inset:0;z-index:6;background:#000;color:#fff;text-align:center"><div style="display:flex;gap:18px;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 0;font-size:22px;font-weight:700"><span data-a="vmode" data-m="watch" style="opacity:.55">Watch</span><span>Clips</span><span data-a="vmode" data-m="live" style="opacity:.55">Stream</span></div><p style="opacity:.8;padding:30vh 30px 0">No clips yet. Tap “+ Clip” to post the first one.</p></div>')}else{const e=document.getElementById('pgce');e&&e.remove()}}catch(e){}
  return r;
 };
 window.__PG={purge};
@@ -10436,9 +10436,9 @@ async function sai(){
 /* ---------- Owner links (plain web addresses, no secrets) ---------- */
 const P='https://supabase.com/dashboard/project/huarbxmwpnvpwnolyzxm';
 const LINKS=[
- ['Blend app',[['Live site','https://dennyafrika.github.io/Blend','Open Blend as users see it'],['Upload a new build','https://github.com/dennyafrika/Blend/upload/main','Add index.html, then Commit changes'],['Build progress','https://github.com/dennyafrika/Blend/actions','Wait for the green tick'],['GitHub repository','https://github.com/dennyafrika/Blend','All the code and history']]],
+ ['Blend app',[['Stream site','https://dennyafrika.github.io/Blend','Open Blend as users see it'],['Upload a new build','https://github.com/dennyafrika/Blend/upload/main','Add index.html, then Commit changes'],['Build progress','https://github.com/dennyafrika/Blend/actions','Wait for the green tick'],['GitHub repository','https://github.com/dennyafrika/Blend','All the code and history']]],
  ['Supabase (database)',[['Dashboard','https://supabase.com/dashboard/project/huarbxmwpnvpwnolyzxm','Project home'],['Run SQL',P+'/sql/new','Paste and run SQL files'],['Tables',P+'/editor','Browse the data'],['Accounts',P+'/auth/users','Sign-ups and emails'],['Secrets',P+'/functions/secrets','Where API keys go. Type them here yourself'],['Billing and usage','https://supabase.com/dashboard/org/_/billing','Plan, upgrade and quota']]],
- ['Services',[['Anthropic console','https://console.anthropic.com','AI keys and usage'],['LiveKit','https://cloud.livekit.io','Live video and calls'],['Paystack','https://dashboard.paystack.com','Payments. Account to be opened later']]]
+ ['Services',[['Anthropic console','https://console.anthropic.com','AI keys and usage'],['LiveKit','https://cloud.livekit.io','Stream video and calls'],['Paystack','https://dashboard.paystack.com','Payments. Account to be opened later']]]
 ];
 function links(dash){
  sheet((dash?back():'')+'<h3>Owner links</h3><p class="ernp">One tap to the places you manage Blend from. They open in a new tab.</p>'+LINKS.map(([t,l])=>'<div class="ernsec">'+t+'</div><div class="erncard">'+l.map(([n,u,d])=>`<a class="ernrow ernlinkrow" href="${u}" target="_blank" rel="noopener noreferrer"><span class="ernt">${esc(n)}<small>${esc(d)}</small></span><span class="ernchev">↗</span></a>`).join('')+'</div>').join(''));
@@ -10476,7 +10476,7 @@ async function owner_(view,arg){
  <div class="erncard"><div class="ernrow"><span class="ernt">All monetisation<small>${D.global?'Master switch is ON':'Master switch is OFF: no new money activity'}</small></span><span class="ernchip ${D.global?'on':''}">${D.global?'ON':'OFF'}</span></div>
  <div class="ernbtns">${D.global?'<button data-e="gask" data-ea="0">Turn everything off</button>':''}<button class="p" data-e="gask" data-ea="1">Turn on all ready products</button></div></div>
  <p class="ernp">${on} of ${D.products.length} products are on.</p>`;
- h+=`<div class="ernsec">People and network</div><div class="erncard"><button class="ernrow" data-e="adm" data-ea="analytics"><span class="ernt">Analytics</span><span class="ernchev">›</span></button><button class="ernrow" data-e="adm" data-ea="accounts"><span class="ernt">Accounts</span><span class="ernchev">›</span></button><button class="ernrow" data-e="adm" data-ea="reach"><span class="ernt">Feed reach</span><span class="ernchev">›</span></button><button class="ernrow" data-e="adm" data-ea="activity"><span class="ernt">Live activity</span><span class="ernchev">›</span></button></div>`;
+ h+=`<div class="ernsec">People and network</div><div class="erncard"><button class="ernrow" data-e="adm" data-ea="analytics"><span class="ernt">Analytics</span><span class="ernchev">›</span></button><button class="ernrow" data-e="adm" data-ea="accounts"><span class="ernt">Accounts</span><span class="ernchev">›</span></button><button class="ernrow" data-e="adm" data-ea="reach"><span class="ernt">Feed reach</span><span class="ernchev">›</span></button><button class="ernrow" data-e="adm" data-ea="activity"><span class="ernt">Stream activity</span><span class="ernchev">›</span></button></div>`;
  for(const k of ['social','commerce','business']){
   h+=`<div class="ernsec">${ECO[k]}</div><div class="erncard">`+D.products.filter(p=>p.ecosystem===k).map(p=>`<button class="ernrow" data-e="prod" data-ea="${esc(p.code)}"><span class="ernt">${esc(p.label)}</span><span class="ernchip ${p.status}">${ST[p.status]||esc(p.status)}</span></button>`).join('')+'</div>';
  }
@@ -10623,17 +10623,17 @@ async function reach(){
  catch(e){const el=document.getElementById('rcl');if(el)el.innerHTML='<div class="ernrow"><span class="ernt">Could not load. Run the owner SQL first.</span></div>'}
 }
 async function activity(){
- sheet(back('home','Dashboard')+'<h3>Live activity</h3><p class="ernp">Loading…</p>');
+ sheet(back('home','Dashboard')+'<h3>Stream activity</h3><p class="ernp">Loading…</p>');
  try{const sb=await dbc();const day=new Date(Date.now()-864e5).toISOString();
   const c=(col,since)=>{let q=sb.from('docs').select('id',{count:'exact',head:true}).eq('col',col);if(since)q=q.gte('updated_at',since);return q};
   const [au,nu,pt,pa,lu,la]=await Promise.all([c('users'),c('users',day),c('posts',day),c('posts'),
    sb.from('docs').select('id,data,updated_at').eq('col','users').order('updated_at',{ascending:false}).limit(5),
    sb.from('audit_log').select('*').order('id',{ascending:false}).limit(8)]);
   const n=x=>x.count==null?'?':x.count;
-  sheet(back('home','Dashboard')+`<h3>Live activity</h3><div class="erncard"><div class="ernrow"><span class="ernt">Accounts</span><b>${n(au)}</b></div><div class="ernrow"><span class="ernt">New in 24 hours</span><b>${n(nu)}</b></div><div class="ernrow"><span class="ernt">Posts in 24 hours</span><b>${n(pt)}</b></div><div class="ernrow"><span class="ernt">Posts in total</span><b>${n(pa)}</b></div></div>
+  sheet(back('home','Dashboard')+`<h3>Stream activity</h3><div class="erncard"><div class="ernrow"><span class="ernt">Accounts</span><b>${n(au)}</b></div><div class="ernrow"><span class="ernt">New in 24 hours</span><b>${n(nu)}</b></div><div class="ernrow"><span class="ernt">Posts in 24 hours</span><b>${n(pt)}</b></div><div class="ernrow"><span class="ernt">Posts in total</span><b>${n(pa)}</b></div></div>
   <div class="ernsec">Newest accounts</div><div class="erncard">`+((lu.data||[]).map(rowU).join('')||'<div class="ernrow"><span class="ernt">None</span></div>')+`</div>
   <div class="ernsec">Your recent actions</div><div class="erncard">`+((la.data||[]).map(a=>`<div class="ernrow"><span class="ernt">${esc(String(a.action).replace(/_/g,' '))}<small>${esc(new Date(a.at).toLocaleString())}</small></span></div>`).join('')||'<div class="ernrow"><span class="ernt">Nothing yet</span></div>')+'</div>');
- }catch(e){sheet(back('home','Dashboard')+'<h3>Live activity</h3><p class="ernp">Could not load. Run the owner SQL first.</p>')}
+ }catch(e){sheet(back('home','Dashboard')+'<h3>Stream activity</h3><p class="ernp">Could not load. Run the owner SQL first.</p>')}
 }
 function open(v){ if(v==='analytics')return window.__ANA&&__ANA.open(); if(v==='accounts')return accounts(); if(v==='reach')return reach(); if(v==='activity')return activity() }
 let timer;
@@ -10753,7 +10753,7 @@ const sheet=h=>openSheet('<div class="ern">'+h+'</div>');
 const R=c=>'R'+(Number(c||0)/100).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
 const N=x=>Number(x||0).toLocaleString('en-ZA');
 const cn=c=>c==='Other'?'Other (small groups)':(window.__DMG?__DMG.cname(c):c);
-const PN={live_gifts:'Live gifts',live_streaming:'Live streaming',private_sessions:'Private sessions',marketplace_payments:'Shop sales',creator_subscriptions:'Creator subscriptions',premium_memberships:'Premium memberships',promoted_content:'Promoted content',advertising:'Advertising'};
+const PN={live_gifts:'Stream gifts',live_streaming:'Stream streaming',private_sessions:'Private sessions',marketplace_payments:'Shop sales',creator_subscriptions:'Creator subscriptions',premium_memberships:'Premium memberships',promoted_content:'Promoted content',advertising:'Advertising'};
 let D=null,days=30;
 const tz='Africa/Johannesburg';
 const dstr=d=>d.toLocaleDateString('en-CA',{timeZone:tz});
@@ -11239,7 +11239,7 @@ const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 const at=(n,h,m)=>{const d=day(n);d.setHours(h,m||0,0,0);return d.toISOString()};
 const SAMPLES=()=>[
  {id:'s1',kind:'event',title:'Sunday Food Market',area:'Maboneng',venue:'Rooftop lot',starts_at:at(1,10),category:'Market',price_text:'Free',details:'Street food, fresh bread and live acoustic music. Sample listing.'},
- {id:'s2',kind:'event',title:'Live Jazz Night',area:'Melville',venue:'The Corner Room',starts_at:at(2,19,30),category:'Music',price_text:'R150',details:'Three local acts. Pay at the door. Sample listing.',tag:'SELLING FAST'},
+ {id:'s2',kind:'event',title:'Stream Jazz Night',area:'Melville',venue:'The Corner Room',starts_at:at(2,19,30),category:'Music',price_text:'R150',details:'Three local acts. Pay at the door. Sample listing.',tag:'SELLING FAST'},
  {id:'s3',kind:'hangout',title:'Sunrise walk and coffee',area:'Sandton',venue:'Nelson Mandela Square',starts_at:at(0,18,30),category:'Outdoor',price_text:'Free',details:'Easy 5 km, all paces. Meet at the fountain. Sample listing.'},
  {id:'s4',kind:'hangout',title:'Board games meetup',area:'Soweto',venue:'Vilakazi Street cafe',starts_at:at(3,16),category:'Party',price_text:'Free',details:'Bring a game or just come along. Sample listing.'},
  {id:'s5',kind:'festival',title:'Joburg Art Weekend',area:'Maboneng',venue:'Various galleries',starts_at:at(5,11),category:'Art',price_text:'Free',details:'Open studios and street murals across the district. Sample listing.'},
@@ -11838,7 +11838,7 @@ html body:not(#fz) #s-home .tools:not(#x):not(#y){gap:5px!important;justify-cont
 html body:not(#fz) #s-home .tools:not(#x):not(#y)>.tool{flex:1 1 auto!important;justify-content:center!important;padding-left:6px!important;padding-right:6px!important}
 </style>
 <script id="b200js">
-/* make the Recipe/Live/Time-box/Online row start and end exactly where For you / Explore do */
+/* make the Recipe/Stream/Time-box/Online row start and end exactly where For you / Explore do */
 (function(){
  function fit(){
   const seg=document.querySelector('#s-home .seg'),t=document.querySelector('#s-home .tools');
@@ -12094,7 +12094,7 @@ html body:not(#fz) #cxwrap .cxfonts,html body:not(#fz) #cxwrap .cxrow,html body:
   row.innerHTML='<button type="button" class="tb2 aa" data-t2="aa" aria-label="Text size" aria-expanded="false">Aa</button>'
    +'<button type="button" class="tb2" data-t2="pin" aria-label="Location">'+IC.pin+'</button>'
    +'<button type="button" class="tb2 col" data-t2="col" aria-label="Change colours"></button>'
-   +'<button type="button" class="tb2" data-t2="live" aria-label="Go live">'+IC.live+'</button>'
+   +'<button type="button" class="tb2" data-t2="live" aria-label="Go stream">'+IC.live+'</button>'
    +'<button type="button" class="tb2" data-t2="evt" aria-label="Host an event">'+IC.evt+'</button>'
    +'<div class="aasz" hidden><button type="button" data-t2="sm" aria-label="Smaller text">A−</button><span class="dots"><i></i><i></i><i></i><i></i></span><button type="button" data-t2="lg" aria-label="Bigger text">A+</button></div>';
   w.after(row);
@@ -12312,7 +12312,7 @@ html body:not(#fz) .fb .fbpost:not(:disabled),html body:not(#fz) .fb #goPost:not
  };
  const M=window.__post={dest:'Home feed',aud:'Everyone',people:[]};
  const AUD=[['Everyone','pub','Public','Anyone can see it'],['Friends','fr','Friends','People you follow back'],['Friends of friends','fof','Friends of friends','Your friends and theirs'],['hide','hide','Hide from specific people','Pick who can’t see it'],['only','only','Only specific people','Pick who can see it']];
- const DEST=[['Home feed','home','Home feed','Your timeline'],['Clips','clip','Clips','Short vertical videos'],['Watch','watch','Watch','Longer videos'],['live','live','Go live','Start a live stream']];
+ const DEST=[['Home feed','home','Home feed','Your timeline'],['Clips','clip','Clips','Short vertical videos'],['Watch','watch','Watch','Longer videos'],['live','live','Go stream','Start a stream']];
  const aud=()=>$('#aud');
  function setAud(v){const a=aud();if(!a)return;if(![...a.options].some(o=>o.value===v||o.text===v))a.add(new Option(v,v));a.value=v;M.aud=v;a.dispatchEvent(new Event('change',{bubbles:true}));const b=$('.fbaudb span');if(b)b.textContent=v.replace(/^Hide from.*/,'Hide from…').replace(/^Only .*people.*/,'Only some').replace('Friends of friends','Friends+')}
  function pop(){let p=$('.fbpop');if(!p){p=document.createElement('div');p.className='fbpop';p.hidden=true;const sh=$('#scrim .sheet');if(sh)sh.appendChild(p)}return p}
@@ -13003,10 +13003,11 @@ html body:not(#fz) :is(.clnew,.clback,.lkitem,.psbar,.rtreel,#vmc .vb,.playbadge
 html[data-halo] body:not(#fz) .reeltag .vsw button:not(#q1):not(#q2):not(#q3):not(#q4){background:rgba(20,15,32,.82)!important}
 </style>
 <style id="b262css">
-html body:not(#fz) .aimenu:not(#a):not(#b){gap:4px 2px;padding:4px;margin:10px 0 2px;border-radius:22px;background:var(--surface2)!important;border:1px solid var(--line)}
-html body:not(#fz) .aimenu:not(#a):not(#b) button:not(#c):not(#d){justify-content:center;text-align:center;gap:7px;padding:11px 6px;border-radius:18px;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;font-size:14px;font-weight:600;white-space:nowrap;min-width:0}
+html body:not(#fz) .aimenu:not(#a):not(#b){gap:8px;padding:3px;margin:10px 0 2px;border-radius:22px;background:var(--surface2)!important;border:0}
+html body:not(#fz) .aimenu:not(#a):not(#b) button:not(#c):not(#d){justify-content:center;text-align:center;gap:7px;height:38px;padding:0 6px;border-radius:18px;border:0!important;background:linear-gradient(var(--surface),var(--surface2))!important;color:var(--muted)!important;font-size:13.5px;font-weight:600;white-space:nowrap;min-width:0;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 color-mix(in srgb,var(--accent) 10%,transparent),0 6px 14px color-mix(in srgb,var(--accent) 18%,transparent)!important}
 html body:not(#fz) .aimenu:not(#a):not(#b) button:not(#c):not(#d) span{overflow:hidden;text-overflow:ellipsis}
-html body:not(#fz) .aimenu:not(#a):not(#b) button:not(#c):not(#d):active{background:var(--surface)!important;color:var(--ink)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important}
-html body:not(#fz) .aimenu:not(#a):not(#b) button:not(#c):not(#d) svg{width:17px;height:17px}
+html body:not(#fz) .aimenu:not(#a):not(#b) button:not(#c):not(#d):active{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 80%,#000))!important;color:#fff!important;font-weight:800;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.28),0 9px 20px color-mix(in srgb,var(--accent) 32%,transparent)!important}
+html body:not(#fz) .aimenu:not(#a):not(#b) button:not(#c):not(#d):active svg{stroke:#fff!important}
+html body:not(#fz) .aimenu:not(#a):not(#b) button:not(#c):not(#d) svg{width:16px;height:16px}
 </style>
 </body></html>
