@@ -13050,6 +13050,7 @@ html body:not(#fz) .fb .fbpost:not(#a):not(#b)::before{background:#fff!important
  const cache=new Map();
  function score(p){
   if(!p)return 0;
+  if(p.aiEnh===true||p.aiEnhanced===true)return 0;
   if(p.ai===true||p.aiMade===true)return 1;
   const key=p.id+'|'+(p.text||'').length;if(cache.has(key))return cache.get(key);
   const t=String(p.text||'');let s=0;
@@ -13065,7 +13066,9 @@ html body:not(#fz) .fb .fbpost:not(#a):not(#b)::before{background:#fff!important
  const hash=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return (h%1000)/1000};
  const level=()=>{const v=S&&S.recipe&&S.recipe.ai;return typeof v==='number'?v:100};
  const aiLbl=v=>v===0?'Hidden':v<40?'Rarely':v<=60?'Some':v<100?'Most':'All';
- const keep=p=>{const v=level();if(v>=100||p.u==='me'||!isAI(p))return true;if(v<=0)return false;return hash(p.id)<v/100};
+ const cat=p=>{const m=[].concat(p.media||[],p.mset||[]);if(p.vid||m.some(x=>x&&(x.k==='video'||/video/i.test(String(x.type||x.t||'')))))return 'vid';if(m.length||p.img||p.type==='photo'||p.type==='image')return 'img';return 'txt'};
+ const catOn=p=>{const c=S&&S.recipe&&S.recipe.aic;return !c||c[cat(p)]!==false};
+ const keep=p=>{if(p.u==='me'||!isAI(p))return true;if(!catOn(p))return false;const v=level();if(v>=100)return true;if(v<=0)return false;return hash(p.id)<v/100};
  const _fl=feedList;feedList=function(){return _fl.apply(this,arguments).filter(keep)};
  const _why=why;why=function(p){const w=_why.apply(this,arguments);return isAI(p)?w+' · Looks AI-made':w};
  const _or=openRecipe;
@@ -13073,7 +13076,7 @@ html body:not(#fz) .fb .fbpost:not(#a):not(#b)::before{background:#fff!important
   _or.apply(this,arguments);
   const n=document.getElementById('sl-news');if(!n||document.getElementById('sl-ai'))return;
   const row=n.closest('.sl'),v=level();
-  row.insertAdjacentHTML('afterend','<div class="sl"><label for="sl-ai">AI content<span id="rv-ai">'+aiLbl(v)+'</span></label><input type="range" id="sl-ai" data-ai="1" min="0" max="100" step="10" value="'+v+'" aria-describedby="aihint"></div><p class="q" id="aihint">Slide down to hide posts, pictures and videos that look AI-made, up to keep them all. Blend does its best to spot them, but it cannot catch everything.</p>');
+  row.insertAdjacentHTML('afterend','<div class="sl"><label for="sl-ai">AI content<span id="rv-ai">'+aiLbl(v)+'</span></label><input type="range" id="sl-ai" data-ai="1" min="0" max="100" step="10" value="'+v+'" aria-describedby="aihint"></div><p class="q" id="aihint">Slide down to hide posts, pictures and videos that look AI-made, up to keep them all. Blend does its best to spot them, but it cannot catch everything. Posts only polished with AI (like a colour fix) are not counted as AI-made.</p><div class="aicats" role="group" aria-label="AI content types I am happy to see">'+[['img','Images'],['vid','Videos'],['txt','Text']].map(c=>'<label class="aic"><input type="checkbox" data-aic="'+c[0]+'"'+(catOn({vid:c[0]==='vid'?1:0,media:c[0]==='img'?[{}]:[]})?' checked':'')+'><span>'+c[1]+'</span></label>').join('')+'</div>');
  };
  document.addEventListener('input',e=>{
   const t=e.target;if(!t||!t.dataset||!t.dataset.ai)return;
@@ -13081,7 +13084,8 @@ html body:not(#fz) .fb .fbpost:not(#a):not(#b)::before{background:#fff!important
   const l=document.getElementById('rv-ai');if(l)l.textContent=aiLbl(+t.value);
   try{renderHome()}catch(_){}
  });
- window.__AIF={score,isAI,level};
+ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.aic)return;const c=Object.assign({img:true,vid:true,txt:true},S.recipe&&S.recipe.aic);c[t.dataset.aic]=t.checked;S.recipe=Object.assign({},S.recipe,{aic:c,name:'Custom'});try{renderHome()}catch(_){}});
+ window.__AIF={score,isAI,level,cat};
 })();
 </script>
 <style id="b264css">
@@ -13362,10 +13366,15 @@ html body:not(#fz) .av.live:not(#a){position:relative;overflow:visible!important
   stories(used){if(!STORIES.length)return null;return{id:'stories',tag:'Stories',html:()=>'<div class="fcstories">'+STORIES.slice(0,8).map((s,i)=>'<button class="story" data-a="story" data-i="'+i+'"><span class="ring"><span class="in">'+av(s.u,54)+'</span></span><span class="n">'+esc(P[s.u].h)+'</span></button>').join('')+'</div>'}}
  };
  const order=shuffle(Object.keys(T));
+ const GAP=[5,6,5,4,5,5,6,4];
+ const OFF=()=>{try{return new Set(JSON.parse(localStorage.getItem('blend_fcoff')||'[]'))}catch(_){return new Set()}};
  const SL=new Map(),hidden=new Set(),used=new Set();
  function build(key,n){
-  const cached=SL.get(key);if(cached)return cached;
-  for(let k=0;k<order.length;k++){const t=order[(n+k)%order.length],c=T[t](used);if(c){c.type=t;used.add(c.id);SL.set(key,c);return c}}
+  const off=OFF(),cached=SL.get(key);if(cached&&!off.has(cached.type))return cached;
+  for(let r=0;r<2;r++){
+   for(let k=0;k<order.length;k++){const t=order[(n+k)%order.length];if(off.has(t))continue;const c=T[t](used);if(c){c.type=t;used.add(c.id);SL.set(key,c);return c}}
+   used.clear()/* everything has been shown once: start a fresh rotation */
+  }
   return null;
  }
  function cards(){
@@ -13374,7 +13383,7 @@ html body:not(#fz) .av.live:not(#a){position:relative;overflow:visible!important
   if(S.tb)return;
   const posts=[...body.children].filter(e=>e.matches&&e.matches('article.post'));
   let n=0;
-  for(let i=firstAt;i<=posts.length;i+=5,n++){
+  for(let i=firstAt;i<=posts.length;i+=GAP[n%GAP.length],n++){
    const key=S.feed+':'+n;if(hidden.has(key))continue;
    const c=build(key,n);if(!c)continue;
    let h='';try{h=c.html()}catch(_){}
@@ -13394,7 +13403,7 @@ html body:not(#fz) .av.live:not(#a){position:relative;overflow:visible!important
  },true);
  /* keep streaming rings fresh when the list of live streams changes */
  let sig='';setInterval(()=>{if(document.hidden)return;try{const s=LIVES.filter(x=>x.real).map(x=>x.id).join();if(s!==sig){sig=s;if(S.tab==='home'&&!document.querySelector('#scrim:not([hidden]) .sheet'))renderHome()}}catch(_){}},4000);
- window.__FEEDCARDS={types:T,order,refresh:cards,register(name,fn){T[name]=fn;order.push(name)}};
+ window.__FEEDCARDS={types:T,order,refresh:cards,off:OFF,register(name,fn){T[name]=fn;order.push(name)}};
 })();
 </script>
 <style id="b269css">
@@ -13505,7 +13514,7 @@ html.bold:not(#a):not(#b) #story .sx input,html.bold:not(#a):not(#b) #story .sx 
 (function(){
 const KEY='blend_bold';const get=()=>{try{return localStorage.getItem(KEY)!=='0'}catch(_){return true}};
 const apply=()=>document.documentElement.classList.toggle('bold',get());apply();
-const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-bd]'))return;const g=m.querySelector('.hmgrp:nth-of-type(2)')||m.querySelector('.hmgrp:last-of-type');if(!g)return;
+const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-bd]'))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;
  const r=document.createElement('div');r.className='hmr';r.setAttribute('role','menuitem');r.tabIndex=0;r.dataset.bd='1';r.innerHTML=`<span class="hi">✦</span><span class="hmt"><b>Bold design</b><small>Colourful bold look. Turn off for the calm look</small></span><span class="hmpill bdsw">${get()?'On':'Off'}</span>`;g.appendChild(r)};
 new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const r=e.target.closest('.hamenu [data-bd]');if(!r)return;e.stopPropagation();e.preventDefault();try{localStorage.setItem(KEY,get()?'0':'1')}catch(_){}apply();r.querySelector('.bdsw').textContent=get()?'On':'Off'},true);
@@ -13567,9 +13576,37 @@ const put=()=>{
  const row=document.querySelector('.tools');
  if(row&&!row.querySelector('.plainbtn')){const b=document.createElement('button');b.className='tool plainbtn';b.setAttribute('aria-pressed',String(on()));b.innerHTML='<span>'+(on()?'Plain ✓':'Plain')+'</span>';row.appendChild(b);ap()}
  const m=document.querySelector('.hamenu');
- if(m&&!m.querySelector('[data-pl]')){const g=m.querySelector('.hmgrp:nth-of-type(2)')||m.querySelector('.hmgrp:last-of-type');if(g){const r=document.createElement('div');r.className='hmr';r.setAttribute('role','menuitem');r.tabIndex=0;r.dataset.pl='1';r.innerHTML='<span class="hi">☰</span><span class="hmt"><b>Plain timeline</b><small>Hide everyone’s colours and fonts</small></span><span class="hmpill">'+(on()?'On':'Off')+'</span>';g.appendChild(r)}}
+ if(m&&!m.querySelector('[data-pl]')){const g=[...m.querySelectorAll('.hmgrp')].pop();if(g){const r=document.createElement('div');r.className='hmr';r.setAttribute('role','menuitem');r.tabIndex=0;r.dataset.pl='1';r.innerHTML='<span class="hi">☰</span><span class="hmt"><b>Plain timeline</b><small>Hide everyone’s colours and fonts</small></span><span class="hmpill">'+(on()?'On':'Off')+'</span>';g.appendChild(r)}}
 };
 new MutationObserver(put).observe(document.body,{childList:true,subtree:true});put();
+})();
+</script>
+<style id="b275css">
+.aicats{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.aicats .aic{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-weight:700;font-size:14px;cursor:pointer}
+.aicats .aic input{width:18px;height:18px;accent-color:var(--accent)}
+.fctog{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);font-weight:700}
+.fctog input{width:22px;height:22px;accent-color:var(--accent)}
+</style>
+<script id="b275js">
+(function(){
+const TYPES=[['stream','Live streams'],['job','Jobs'],['service','Services'],['shop','Things for sale'],['event','Events nearby'],['people','People to follow'],['stories','Stories']];
+const off=()=>{try{return new Set(JSON.parse(localStorage.getItem('blend_fcoff')||'[]'))}catch(_){return new Set()}};
+const sv=s=>{try{localStorage.setItem('blend_fcoff',JSON.stringify([...s]))}catch(_){}};
+const stats=()=>{try{return JSON.parse(localStorage.getItem('blend_fcstats')||'{}')}catch(_){return{}}};
+function openPrefs(){
+ const o=off();
+ openSheet('<h3>Timeline suggestions</h3><div class="lb" style="padding:0 20px 20px"><p class="q" style="margin-top:0">Every few posts Blend shows something from another part of the app. Switch off the kinds you do not want.</p>'+TYPES.map(t=>'<label class="fctog"><span>'+t[1]+'</span><input type="checkbox" data-fcpref="'+t[0]+'"'+(o.has(t[0])?'':' checked')+'></label>').join('')+'<p class="q">Ads, when they arrive, will always be labelled “Sponsored”.</p></div>');
+}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.fcpref)return;const o=off();if(t.checked)o.delete(t.dataset.fcpref);else o.add(t.dataset.fcpref);sv(o);try{renderHome()}catch(_){}});
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.hamenu [data-fcp]');if(r){e.preventDefault();e.stopPropagation();document.body.click();setTimeout(openPrefs,60);return}
+ const g=e.target.closest('.fcard .fcgo');if(g){const c=g.closest('.fcard'),k=c&&c.dataset.fcType;if(k){const s=stats();s[k]=(s[k]||0)+1;try{localStorage.setItem('blend_fcstats',JSON.stringify(s))}catch(_){}}}
+},true);
+const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-fcp]'))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;
+ const r=document.createElement('div');r.className='hmr';r.setAttribute('role','menuitem');r.tabIndex=0;r.dataset.fcp='1';r.innerHTML='<span class="hi">✦</span><span class="hmt"><b>Timeline suggestions</b><small>Choose what appears between posts</small></span>';g.appendChild(r)};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+window.__FCSTATS=stats;
 })();
 </script>
 </body></html>
