@@ -13405,4 +13405,13 @@ html body :is(.act,.views,.fct,.lview,.pgn,.lheat,.stats b,.mkcount){font-varian
  .sheet{animation:none}
 }
 </style>
+<script id="b270js">
+/* No floating emoji button on the Assistant and Market pages (it stays in chats, comments and posting). */
+document.addEventListener('focusin',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('#s-market,#mkpg')||/^ask anything/i.test(t.placeholder||'')||(t.closest('#panel')&&/assistant/i.test(((t.closest('#panel').querySelector('.dmhead b')||{}).textContent)||''))){
+  t.dataset.noej='';var n=document.getElementById('ejb');if(n)n.remove();
+ }
+},true);
+</script>
 </body></html>
