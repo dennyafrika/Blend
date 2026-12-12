@@ -13016,4 +13016,47 @@ html body:not(#fz) .fb .fbpost:not(#a):not(#b)::before{background:currentColor!i
 html body:not(#fz) .fb .fbpost:not(#a):not(#b){color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body:not(#fz) .fb .fbpost:not(#a):not(#b)::before{background:#fff!important}
 </style>
+<script id="b264js">
+/* AI content slider in the feed recipe: 0 = hide AI-looking posts, 100 = show all, in between = a share of them */
+(function(){
+ const STRONG=/\bas an ai\b|language model|(generated|made|created|produced|written) (by|with|using|from) (an? )?(ai|chatgpt|gpt|midjourney|sora|dall[- ]?e|gemini|claude)|\bai[- ](generated|made|created|art|image|video|written|music|photo)|#(ai|aiart|aigenerated|aiimage|aiimages|aivideo|aiartwork|aigenerative|aiphotography|aimusic|aiwritten|midjourney|dalle|dalle3|stablediffusion|sora|soraai|veo|veo3|runway|firefly|chatgpt|generativeart|promptengineering)\b|\b(midjourney|dall[- ]?e|stable diffusion|sora|kling|runway ml|pika labs)\b|\bprompt:/i;
+ const PHR=[/\bdelve\b/i,/\btapestry\b/i,/\btestament to\b/i,/fast-paced world/i,/ever-(evolving|changing) (world|landscape)/i,/\bgame[- ]?changer\b/i,/unlock (the )?(power|potential|secrets?)/i,/navigate the (landscape|complexit)/i,/it'?s (important|worth) (to note|noting)/i,/\bin conclusion\b/i,/\bembark on\b/i,/\brealm of\b/i,/\bseamless(ly)?\b/i,/elevate your/i,/harness the/i,/let'?s dive (in|into)/i,/here'?s (a |the )?(breakdown|list|guide)/i,/not just [^.]{3,40}, but/i,/in (today'?s|the) digital (age|era)/i];
+ const MEDIA=/(^|[^a-z])(ai|midjourney|dalle|sora|runway|kling|veo|firefly|genai|generated)([^a-z]|$)/i;
+ const cache=new Map();
+ function score(p){
+  if(!p)return 0;
+  if(p.ai===true||p.aiMade===true)return 1;
+  const key=p.id+'|'+(p.text||'').length;if(cache.has(key))return cache.get(key);
+  const t=String(p.text||'');let s=0;
+  if(STRONG.test(t))s+=.9;
+  let n=0;PHR.forEach(r=>{if(r.test(t))n++});s+=Math.min(.6,n*.25);
+  if(t.length>80&&(t.match(/—/g)||[]).length>=2)s+=.2;
+  if((t.match(/^\s*(?:[\u{1F300}-\u{1FAFF}\u2600-\u27BF]|[-•*]|\d+[.)])\s*\S/gmu)||[]).length>=3&&t.length>120)s+=.2;
+  const m=[].concat(p.media||[],p.mset||[],p.vid?[p.vid]:[]);
+  if(m.some(x=>x&&MEDIA.test(String(x.name||x.n||''))))s+=.7;
+  s=Math.min(1,s);cache.set(key,s);return s;
+ }
+ const isAI=p=>score(p)>=.5;
+ const hash=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return (h%1000)/1000};
+ const level=()=>{const v=S&&S.recipe&&S.recipe.ai;return typeof v==='number'?v:100};
+ const aiLbl=v=>v===0?'Hidden':v<40?'Rarely':v<=60?'Some':v<100?'Most':'All';
+ const keep=p=>{const v=level();if(v>=100||p.u==='me'||!isAI(p))return true;if(v<=0)return false;return hash(p.id)<v/100};
+ const _fl=feedList;feedList=function(){return _fl.apply(this,arguments).filter(keep)};
+ const _why=why;why=function(p){const w=_why.apply(this,arguments);return isAI(p)?w+' · Looks AI-made':w};
+ const _or=openRecipe;
+ openRecipe=function(){
+  _or.apply(this,arguments);
+  const n=document.getElementById('sl-news');if(!n||document.getElementById('sl-ai'))return;
+  const row=n.closest('.sl'),v=level();
+  row.insertAdjacentHTML('afterend','<div class="sl"><label for="sl-ai">AI content<span id="rv-ai">'+aiLbl(v)+'</span></label><input type="range" id="sl-ai" data-ai="1" min="0" max="100" step="10" value="'+v+'" aria-describedby="aihint"></div><p class="q" id="aihint">Slide down to hide posts, pictures and videos that look AI-made, up to keep them all. Blend does its best to spot them, but it cannot catch everything.</p>');
+ };
+ document.addEventListener('input',e=>{
+  const t=e.target;if(!t||!t.dataset||!t.dataset.ai)return;
+  S.recipe=Object.assign({},S.recipe,{ai:+t.value,name:'Custom'});
+  const l=document.getElementById('rv-ai');if(l)l.textContent=aiLbl(+t.value);
+  try{renderHome()}catch(_){}
+ });
+ window.__AIF={score,isAI,level};
+})();
+</script>
 </body></html>
