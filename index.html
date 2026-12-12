@@ -6782,7 +6782,7 @@ function liveSync(){
  st.lives.filter(d=>d.uid&&now()-(d.ts||0)<100000&&!st.ban.has(d.uid)&&!st.blocks.has(d.uid)).forEach(d=>{
   const mineP=d.uid===uid,key=mineP?'me':rid(d.uid);
   if(!mineP){P[key]=P[key]||{n:nameOf(d.uid),h:hOf(d.uid),c:hue(d.uid)};P[key].n=nameOf(d.uid);P[key].h=hOf(d.uid)}
-  add.push({id:'rl_'+d.uid,real:true,uid:d.uid,u:key,c:hue(d.uid),title:(d.audio?'🎙️ ':'')+(d.title||'Stream'),audio:!!d.audio,viewers:d.viewers||0,raised:0,goal:0,goalName:'',item:d.item||null})
+  add.push({id:'rl_'+d.uid,real:true,uid:d.uid,u:key,c:hue(d.uid),title:(d.audio?'🎙️ ':'')+(d.title||'Stream'),audio:!!d.audio,viewers:d.viewers||0,chat:d.chat||0,raised:0,goal:0,goalName:'',item:d.item||null})
  });
  LIVES.unshift(...add);
  try{if(window.__LK)__LK.refresh(add.map(x=>x.id+x.title+x.viewers).join())}catch(e){}
@@ -8942,9 +8942,14 @@ function bar(){
  else if(R.guest)b.innerHTML='<button class="lkb wide" data-lk="offstage">Leave stage</button>';
  else b.innerHTML='<button class="lkb wide" data-lk="ask">'+(R.audio?'Ask to speak':'Ask to join')+'</button>';
 }
-function addChat(n,x,sys){
+function cpm(){if(!R||!R.ct)return 0;const t=Date.now()-60000;R.ct=R.ct.filter(z=>z>t);return R.ct.length}
+function addChat(n,x,sys,lv,id){
  const c=$('#lkchat');if(!c)return;
- const e=document.createElement('div');e.className='lkm'+(sys?' sys':'');e.innerHTML=(n?'<b>'+esc(n)+'</b> ':'')+esc(x);c.appendChild(e);
+ if(!sys&&window.__LKX&&window.__LKX.drop(n,id))return;
+ if(!sys&&R)(R.ct=R.ct||[]).push(Date.now());
+ const e=document.createElement('div');e.className='lkm'+(sys?' sys':'');
+ if(!sys&&n){e.dataset.id=id||'';e.dataset.n=n;e.dataset.t=String(x).slice(0,140)}
+ e.innerHTML=(n?(!sys&&window.__LKX?window.__LKX.badge(n,id,lv):'')+'<b>'+esc(n)+'</b> ':'')+esc(x);c.appendChild(e);
  while(c.children.length>40)c.firstChild.remove();c.scrollTop=c.scrollHeight;
 }
 function heart(){
@@ -8999,7 +9004,8 @@ async function toggle(kind){
 function onData(data,p){
  let o;try{o=JSON.parse(new TextDecoder().decode(data))}catch(e){return}
  const who=(p&&(p.name||p.identity))||'Someone';
- if(o.t==='chat')addChat(o.n||who,String(o.x||'').slice(0,300));
+ if(o.t&&String(o.t).indexOf('x_')===0){if(window.__LKX)window.__LKX.on(o,p);return}
+ if(o.t==='chat')addChat(o.n||who,String(o.x||'').slice(0,300),false,(+o.lv|0)||0,p&&p.identity);
  else if(o.t==='heart')heart();
  else if(o.t==='req'&&R&&R.asHost){if(!R.reqs.some(r=>r.id===p.identity)&&!(R.guestIds&&R.guestIds.has(p.identity))){R.reqs.push({id:p.identity,n:o.n||who});bar();toast((o.n||who)+' wants to join')}}
  else if(o.t==='no')toast('The host said not now');
@@ -9057,7 +9063,7 @@ function wire(rm,LK){
 }
 function publishDoc(){
  const a=api();if(!a||!R||!R.asHost)return;
- a.guard(()=>a.col('lives').doc(a.uid()).set({uid:a.uid(),title:R.title,item:R.item||null,audio:!!R.audio,ts:a.now(),viewers:R.rm.remoteParticipants.size,total:Math.max(R.total||0,R.rm.remoteParticipants.size)}));
+ a.guard(()=>a.col('lives').doc(a.uid()).set({uid:a.uid(),title:R.title,item:R.item||null,audio:!!R.audio,ts:a.now(),viewers:R.rm.remoteParticipants.size,chat:cpm(),total:Math.max(R.total||0,R.rm.remoteParticipants.size)}));
 }
 function cleanup(){
  const r=R;R=null;if(!r)return;
@@ -9127,8 +9133,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
  const f=e.target.closest&&e.target.closest('[data-lk="form"]');if(!f)return;
  e.preventDefault();e.stopPropagation();
- const i=$('#lkin'),v=(i.value||'').trim();if(!v||!R)return;i.value='';
- addChat(myName(),v.slice(0,300));send({t:'chat',n:myName(),x:v.slice(0,300)});
+ const i=$('#lkin'),v=(i.value||'').trim();if(!v||!R)return;
+ if(window.__LKX&&!window.__LKX.gate())return;i.value='';
+ const lv=window.__LKX?window.__LKX.lv():0,mid=R.rm&&R.rm.localParticipant&&R.rm.localParticipant.identity;
+ addChat(myName(),v.slice(0,300),false,lv,mid);send({t:'chat',n:myName(),x:v.slice(0,300),lv});
 },true);
 const _ol=openLive;
 openLive=function(id){
@@ -9144,7 +9152,7 @@ startHost=function(){
  if(a&&window.__SB&&__SB.isIn()){pendT=($('#lvTitle')&&$('#lvTitle').value||'').trim();openSheet('<h3>How do you want to go stream?</h3><div class="lb"><div class="create"><p class="q">Video shows your camera. An audio room is voices only, with listeners and people you invite to speak.</p><button class="go" data-lk="gov">Go stream with video</button><button class="go" data-lk="goa" style="margin-top:8px">Start an audio room</button></div></div>');return}
  return _sh.apply(this,arguments);
 };
-window.__LK={info:()=>R?{host:R.host,asHost:R.asHost}:null,start:(title,item)=>{const a=api();if(a)enter(a.uid(),title,true,item)},load:loadLK,refresh(sig){if(sig===last)return;last=sig;try{if(!R&&S.tab==='videos'&&S.vmode==='live'&&!document.querySelector('#scrim:not([hidden]) .sheet'))renderVideos()}catch(e){}},active:()=>!!R};
+window.__LK={send:(o,to)=>send(o,to),me:()=>R&&R.rm?{host:R.host,asHost:R.asHost,id:R.rm.localParticipant.identity,title:R.title,name:myName()}:null,info:()=>R?{host:R.host,asHost:R.asHost}:null,start:(title,item)=>{const a=api();if(a)enter(a.uid(),title,true,item)},load:loadLK,refresh(sig){if(sig===last)return;last=sig;try{if(!R&&S.tab==='videos'&&S.vmode==='live'&&!document.querySelector('#scrim:not([hidden]) .sheet'))renderVideos()}catch(e){}},active:()=>!!R};
 })();
 
 </script>
@@ -13142,4 +13150,153 @@ html body:not(#fz) .mkpager:not(#a):not(#b):not(#c) .pgn:disabled:not(#x){opacit
 .ppedit{display:flex;gap:8px;margin:10px 0 0}
 .ppedit button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:13px}
 </style>
+<style id="b267css">
+.lvl{display:inline-block;min-width:18px;padding:0 5px;margin-right:5px;border-radius:7px;font-size:10.5px;font-weight:800;line-height:16px;text-align:center;color:#fff;vertical-align:1px;text-shadow:none;background:#6b7280}
+.lvl.t1{background:#2f9e6b}.lvl.t2{background:#3b82f6}.lvl.t3{background:#7c4dff}.lvl.t4{background:#f5a524;color:#2a1a00}
+.lvl.host{background:#e11d48;letter-spacing:.04em}.lvl.mod{background:#16a34a;letter-spacing:.04em}
+.lkpin{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:5;padding:7px 10px;border-radius:10px;border-left:3px solid var(--accent);background:rgba(0,0,0,.5);color:#fff;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.lkpin[hidden]{display:none}.lkpin button{margin-left:auto;color:#fff;font-size:18px;line-height:1;padding:0 4px}
+.lkxp{position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 108px);z-index:5;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:800}
+.lkm[data-id]{cursor:default}.lkr.canmod .lkm[data-id]{cursor:pointer}
+.lcats{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 4px;scrollbar-width:none;background:var(--surface)}.lcats::-webkit-scrollbar{display:none}.lcats .chip{flex:none}
+.lcard{position:relative}
+.lhot{position:absolute;right:8px;top:8px;padding:2px 8px;border-radius:99px;background:#f97316;color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em}
+.lheat{display:block;color:var(--muted);font-size:12px}
+.lclips{padding:6px 16px 16px;background:var(--surface)}.lclips .row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.lclips .t{flex:1;min-width:0}.lclips small{color:var(--muted)}
+.xpbar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:8px 0}.xpbar i{display:block;height:100%;background:var(--grad)}
+.xplist{display:grid;gap:6px;margin:10px 0}.xplist .row{display:flex;gap:10px;align-items:center}
+</style>
+<script id="b267js">
+/* Stream upgrades for real video rooms: viewer levels + badges, chat tools (slow mode, pin, moderators, time-out),
+   "hot now" ranking from real chat activity, clip this moment. XP is for badges only, never money. */
+(function(){
+ if(!window.__LK||typeof renderLiveList!=='function')return;
+ const Q=(s,r)=>(r||document).querySelector(s);
+ const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+ const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(_){return d}};
+ const XPK='blend_xp',CLK='blend_sclips';
+ let X=Object.assign({xp:0,day:'',streak:0},ld(XPK,{}));
+ const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ const need=n=>25*n*(n-1),lvlOf=xp=>Math.min(50,Math.floor((1+Math.sqrt(1+4*xp/25))/2));
+ const tier=n=>n<5?0:n<10?1:n<20?2:n<35?3:4,TN=['Newcomer','Regular','Supporter','Champion','Legend'];
+ const pill=(n,c,t)=>'<span class="lvl '+(c||'t'+tier(n))+'">'+(t||n)+'</span>';
+ function addXP(n){const b=lvlOf(X.xp);X.xp+=n;sv(XPK,X);const a=lvlOf(X.xp);if(a>b){try{toast('Level up! You are now level '+a+' ('+TN[tier(a)]+')')}catch(_){}}paintXP()}
+ const RS={slow:0,pin:null,mods:new Set(),out:new Map(),last:0};
+ const me=()=>window.__LK.me();
+ const isMod=()=>{const m=me();return !!m&&(m.asHost||RS.mods.has(m.id))};
+ window.__LKX={
+  lv:()=>lvlOf(X.xp),
+  badge(n,id,lv){const m=me();let h='';
+   if(m&&(id===m.host||(m.asHost&&id===m.id)))h+=pill(0,'host','HOST');
+   else{if(RS.mods.has(id))h+=pill(0,'mod','MOD');if(lv)h+=pill(Math.min(50,lv))}
+   return h},
+  drop(n,id){const u=RS.out.get(id);return !!u&&u>Date.now()},
+  gate(){const m=me();if(!m)return true;
+   const u=RS.out.get(m.id);if(u&&u>Date.now()){toast('You are timed out for a few minutes');return false}
+   if(RS.slow&&!isMod()){const w=RS.slow*1000-(Date.now()-RS.last);if(w>0){toast('Slow mode: wait '+Math.ceil(w/1000)+' s');return false}}
+   RS.last=Date.now();addXP(2);return true},
+  on(o,p){const m=me();if(!m)return;const fromHost=p&&p.identity===m.host;
+   if(o.t==='x_state'&&fromHost){RS.slow=Math.max(0,Math.min(300,+o.slow|0));RS.pin=o.pin&&o.pin.t?{n:String(o.pin.n||'').slice(0,40),t:String(o.pin.t).slice(0,140)}:null;RS.mods=new Set((o.mods||[]).slice(0,30).map(String));
+    (o.out||[]).forEach(a=>{if(a&&a[0])RS.out.set(String(a[0]),+a[1]||0)});renderPin();slowUI();modClass()}
+   else if(o.t==='x_out'&&fromHost){RS.out.set(String(o.id),+o.until||0)}
+   else if(o.t==='x_modreq'&&m.asHost&&p&&RS.mods.has(p.identity)&&o.act==='out'&&o.id&&o.id!==m.id)doOut(String(o.id),String(o.n||''))}
+ };
+ function broadcast(){const m=me();if(!m||!m.asHost)return;const now=Date.now();
+  window.__LK.send({t:'x_state',slow:RS.slow,pin:RS.pin,mods:[...RS.mods],out:[...RS.out].filter(a=>a[1]>now)})}
+ function doOut(id,n){const m=me();if(!m||!m.asHost)return;const u=Date.now()+300000;RS.out.set(id,u);window.__LK.send({t:'x_out',id,until:u});broadcast();sysMsg((n||'Someone')+' was timed out for 5 minutes')}
+ function sysMsg(t){const c=Q('#lkchat');if(!c)return;const e=document.createElement('div');e.className='lkm sys';e.textContent=t;c.appendChild(e);c.scrollTop=c.scrollHeight}
+ function renderPin(){const p=Q('#lkpin');if(!p)return;const m=me();
+  if(!RS.pin){p.hidden=true;p.innerHTML='';return}
+  p.hidden=false;p.innerHTML='<span aria-hidden="true">📌</span><span><b>'+esc(RS.pin.n)+'</b> '+esc(RS.pin.t)+'</span>'+(m&&m.asHost?'<button type="button" data-lx="unpin" aria-label="Unpin">×</button>':'')}
+ function slowUI(){const i=Q('#lkin');if(i)i.placeholder=RS.slow&&!isMod()?'Slow mode: '+RS.slow+'s':'Say something'}
+ function modClass(){const r=Q('#lkr');if(r)r.classList.toggle('canmod',isMod())}
+ function paintXP(){const b=Q('#lkxp');if(!b)return;const n=lvlOf(X.xp),lo=need(n),hi=need(n+1);b.textContent='Lv '+n+(n<50?' · '+(X.xp-lo)+'/'+(hi-lo):'')}
+ /* room lifecycle: set up when the room appears, tear down when it goes */
+ let tm=0,watch=0;
+ function setup(r){
+  const m=me();if(!m)return;r.dataset.x='1';
+  r.insertAdjacentHTML('beforeend','<div class="lkpin" id="lkpin" hidden></div>');
+  const bar=Q('.lkbar',r),clip='<button class="lkb" data-lx="clip" aria-label="Clip this moment">✂</button>';
+  if(bar){const f=Q('form',bar);if(f)f.insertAdjacentHTML('afterend',clip+(m.asHost?'<button class="lkb" data-lx="tools" aria-label="Chat tools">🛡</button>':''))}
+  if(!m.asHost){r.insertAdjacentHTML('beforeend','<button class="lkxp" id="lkxp" data-lx="level" aria-label="Your level"></button>');
+   const d=dk(new Date());if(X.day!==d){const y=dk(new Date(Date.now()-864e5));X.streak=X.day===y?X.streak+1:1;X.day=d;const b=20+Math.min(X.streak,7)*2;addXP(b);toast('Daily reward: +'+b+' XP · day '+X.streak+' streak')}}
+  Object.assign(RS,{slow:0,pin:null,mods:new Set(),out:new Map(),last:0});watch=0;
+  paintXP();renderPin();slowUI();modClass();
+  clearInterval(tm);tm=setInterval(()=>{if(document.hidden)return;const mm=me();if(!mm){return}
+   if(mm.asHost)broadcast();else{watch+=10;if(watch>=30){watch=0;addXP(1)}}},10000);
+  if(m.asHost)setTimeout(broadcast,1500)}
+ let q=0;
+ new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const r=Q('#lkr');
+  if(r&&!r.dataset.x)setup(r);else if(!r&&tm){clearInterval(tm);tm=0}})}).observe(document.getElementById('app')||document.body,{childList:true});
+ /* sheets */
+ const sheet=(t,h)=>openSheet('<h3>'+t+'</h3><div class="lb"><div class="create">'+h+'</div></div>');
+ const nm=m=>m&&esc(m);
+ function toolsSheet(){
+  sheet('Chat tools','<p class="q" style="margin-top:0">Slow mode</p><div class="chips">'+[0,5,10,30,60].map(s=>'<button class="chip" data-lx="slow" data-s="'+s+'" aria-pressed="'+(RS.slow===s)+'">'+(s?s+' s':'Off')+'</button>').join('')+'</div>'
+  +'<p class="q">Pinned message</p><div class="line"><input id="lxPin" class="sel" maxlength="140" placeholder="Pin a message for everyone" value="'+(RS.pin?esc(RS.pin.t):'')+'" style="flex:1;min-width:0"><button class="go" data-lx="pinset">Pin</button></div>'
+  +'<p class="q">Tip: tap any message in the chat to pin it, make the person a moderator or time them out for 5 minutes. Moderators are not slowed down and can time people out.</p>')}
+ function msgSheet(el){
+  const id=el.dataset.id,n=el.dataset.n,t=el.dataset.t||'',m=me(),mod=RS.mods.has(id);
+  if(!id||(m&&id===m.id)||(m&&id===m.host))return;
+  sheet('@'+esc(n),'<p class="q" style="margin-top:0">“'+esc(t)+'”</p><div class="gifts" style="grid-template-columns:1fr">'
+   +(m.asHost?'<button class="chip" data-lx="pinmsg" data-n="'+esc(n)+'" data-t="'+esc(t)+'">Pin this message</button><button class="chip" data-lx="'+(mod?'unmod':'mod')+'" data-id="'+esc(id)+'">'+(mod?'Remove moderator':'Make moderator')+'</button>':'')
+   +'<button class="chip" data-lx="timeout" data-id="'+esc(id)+'" data-n="'+esc(n)+'">Time out for 5 minutes</button></div>')}
+ function levelSheet(){
+  const n=lvlOf(X.xp),lo=need(n),hi=need(n+1),pct=n>=50?100:Math.round((X.xp-lo)/(hi-lo)*100);
+  sheet('Your level','<div style="display:flex;gap:10px;align-items:center"><b style="font-size:34px;font-family:var(--font-display)">'+n+'</b><div><b>'+TN[tier(n)]+'</b><div class="q" style="margin:0">'+X.xp+' XP · '+(X.streak||0)+' day streak</div></div></div><div class="xpbar"><i style="width:'+pct+'%"></i></div>'
+  +'<p class="q" style="margin:0">'+(n>=50?'Top level reached.':(hi-X.xp)+' XP to level '+(n+1))+'</p>'
+  +'<div class="xplist">'+TN.map((t,i)=>{const f=[1,5,10,20,35][i];return '<div class="row">'+pill(f)+'<span>'+t+' · from level '+f+'</span><b style="margin-left:auto">'+(n>=f?'Unlocked':'')+'</b></div>'}).join('')+'</div>'
+  +'<p class="q">Earn XP by watching (+1 every 30 seconds), chatting (+2), clipping moments (+3) and visiting daily (+20, more with a streak). XP only unlocks badges next to your name. It is never money.</p>')}
+ let clipLen=30;const clips=()=>ld(CLK,[]);
+ function clipSheet(){
+  const m=me();
+  sheet('Clip this moment','<p class="q" style="margin-top:0">Pick how far back to clip.</p><div class="chips">'+[15,30,60].map(s=>'<button class="chip" data-lx="cl" data-s="'+s+'" aria-pressed="'+(s===30)+'">'+s+' s</button>').join('')+'</div><input id="lxClipT" class="sel" maxlength="60" value="'+esc(('Moment from '+(m?m.title:'the stream'))).slice(0,60)+'" aria-label="Clip title" style="width:100%;margin-top:10px"><button class="go" data-lx="clipsave" style="margin-top:12px;width:100%">Save clip</button><p class="q">For now this saves a bookmark of the moment. Saving the actual video comes later.</p>')}
+ document.addEventListener('click',e=>{
+  const mg=e.target.closest&&e.target.closest('.lkr.canmod .lkm[data-id]');
+  if(mg){e.stopPropagation();msgSheet(mg);return}
+  const b=e.target.closest&&e.target.closest('[data-lx]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const k=b.dataset.lx,m=me();
+  if(k==='tools'&&m&&m.asHost)toolsSheet();
+  else if(k==='level')levelSheet();
+  else if(k==='clip'){clipLen=30;clipSheet()}
+  else if(k==='cl'){clipLen=+b.dataset.s;b.parentElement.querySelectorAll('[data-lx=cl]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+  else if(k==='clipsave'){const t=((Q('#lxClipT')||{}).value||'').trim()||'Clip';const a=clips();a.unshift({id:Date.now(),t:Date.now(),title:t,stream:m?m.title:'',host:m?(m.asHost?'You':(m.title||'')):'',len:clipLen});sv(CLK,a.slice(0,50));closeSheet();addXP(3);toast('Clip saved to your clips')}
+  else if(!m||!m.asHost&&k!=='timeout'&&k!=='cat'&&k!=='delclip'){}
+  else if(k==='slow'){RS.slow=+b.dataset.s;sysMsg(RS.slow?'Slow mode is on: one message every '+RS.slow+' seconds':'Slow mode is off');slowUI();broadcast();toolsSheet()}
+  else if(k==='pinset'){const v=((Q('#lxPin')||{}).value||'').trim();RS.pin=v?{n:m.name,t:v}:null;renderPin();broadcast();closeSheet()}
+  else if(k==='pinmsg'){RS.pin={n:b.dataset.n,t:b.dataset.t};renderPin();broadcast();closeSheet();toast('Message pinned')}
+  else if(k==='unpin'){RS.pin=null;renderPin();broadcast()}
+  else if(k==='mod'){RS.mods.add(b.dataset.id);broadcast();modClass();closeSheet();toast('Moderator added')}
+  else if(k==='unmod'){RS.mods.delete(b.dataset.id);broadcast();modClass();closeSheet()}
+ },true);
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-lx="timeout"],[data-lx="cat"],[data-lx="delclip"]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const k=b.dataset.lx,m=me();
+  if(k==='timeout'&&m){if(m.asHost)doOut(b.dataset.id,b.dataset.n);else if(RS.mods.has(m.id))window.__LK.send({t:'x_modreq',act:'out',id:b.dataset.id,n:b.dataset.n},[m.host]);closeSheet()}
+  else if(k==='cat'){window.__lcat=b.dataset.c;renderLiveList()}
+  else if(k==='delclip'){sv(CLK,clips().filter(x=>String(x.id)!==b.dataset.i));renderLiveList()}
+ },true);
+ /* hot now: ranked by real chat activity per viewer, with viewer growth as a tie-break */
+ const CL=['All','Hot now','Video','Audio','Selling'];
+ const catOf=l=>l.audio?'Audio':(l.item&&l.item.k==='sell')?'Selling':'Video';
+ const _rl=renderLiveList;
+ renderLiveList=function(){
+  _rl.apply(this,arguments);
+  const sc=Q('#s-videos .scroll'),grid=sc&&Q('.lgrid',sc);if(!sc)return;
+  if(grid&&!Q('.lcats',sc)&&grid.querySelector('.lcard')){
+   const rows=[];
+   grid.querySelectorAll('.lcard').forEach(c=>{const l=LIVES.find(x=>x.id===c.dataset.id);if(!l)return;
+    const chat=+l.chat||0,heat=chat/Math.max(1,(+l.viewers||0)/100)+(+l.viewers||0)/1000;rows.push({c,l,chat,heat});c.dataset.cat=catOf(l);
+    if(chat>0){const sm=Q('small',c);if(sm)sm.insertAdjacentHTML('afterend','<small class="lheat">Chat '+chat+' / min</small>')}});
+   rows.sort((a,b)=>b.heat-a.heat);rows.forEach(o=>grid.appendChild(o.c));
+   rows.forEach((o,i)=>{o.hot=i<2&&o.chat>=3;if(o.hot){const a=Q('.lart',o.c);if(a)a.insertAdjacentHTML('beforeend','<span class="lhot">HOT NOW</span>')}});
+   const cat=window.__lcat||'All';
+   rows.forEach(o=>{o.c.style.display=(cat==='All'||(cat==='Hot now'?o.hot:o.c.dataset.cat===cat))?'':'none'});
+   const uh=Q('.uh',sc);(uh||grid).insertAdjacentHTML(uh?'afterend':'beforebegin','<div class="lcats" role="tablist" aria-label="Stream categories">'+CL.map(c=>'<button class="chip" role="tab" data-lx="cat" data-c="'+c+'" aria-pressed="'+(c===cat)+'">'+c+'</button>').join('')+'</div>')}
+  const cl=clips();
+  if(cl.length&&!Q('.lclips',sc))sc.insertAdjacentHTML('beforeend','<div class="lclips"><div class="uh" style="padding:12px 0 4px"><b>Your clips</b><small class="q">'+cl.length+'</small></div>'+cl.slice(0,10).map(c=>'<div class="row"><div class="t"><b>'+esc(c.title)+'</b><br><small>'+esc(c.host)+' · '+c.len+' s · '+new Date(c.t).toLocaleDateString('en-ZA',{day:'numeric',month:'short'})+'</small></div><button class="chip" data-lx="delclip" data-i="'+c.id+'">Remove</button></div>').join('')+'</div>')
+ };
+ window.__SX={X:()=>X,RS};
+})();
+</script>
 </body></html>
