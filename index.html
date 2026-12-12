@@ -1,4 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Blend</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Blend"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#6b46c1"><style>[hidden]{display:none!important}html,body{margin:0;height:100%}#splash{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#12143a 0%,#070816 55%,#02030a 100%);transition:opacity .5s ease,visibility .5s}
+<!doctype html><html lang="en"><head>
+<script id="b261js">
+/* Light mode for background "fixer" timers: steady-state runs slowly, and once right after you tap / scroll / type.
+   Switch off for testing: localStorage.setItem('blend_perf','off') */
+(function(){
+ var off=false;try{off=localStorage.getItem('blend_perf')==='off'}catch(e){}
+ if(off)return;
+ var oSI=window.setInterval,oCI=window.clearInterval,reg={},pend=0,toStr=Function.prototype.toString;
+ function flush(){pend=0;for(var k in reg){try{reg[k]()}catch(e){}}}
+ function kick(){clearTimeout(pend);pend=setTimeout(flush,160)}
+ ['click','pointerup','keyup','touchend','transitionend','animationend','scroll'].forEach(function(t){document.addEventListener(t,kick,{capture:true,passive:true})});
+ window.setInterval=function(fn,ms){
+  var rest=[].slice.call(arguments,2);
+  if(typeof fn==='function'&&ms>=300&&ms<=1500){var src='';try{src=toStr.call(fn)}catch(e){}
+   if(src.indexOf('document.hidden')>-1){
+    var f=function(){fn.apply(null,rest)};
+    var id=oSI.call(window,function(){if(!document.hidden)f()},2500);reg[id]=f;return id}}
+  return oSI.apply(window,arguments)};
+ window.clearInterval=function(id){delete reg[id];return oCI.apply(window,arguments)};
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Blend</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Blend"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#6b46c1"><style>[hidden]{display:none!important}html,body{margin:0;height:100%}#splash{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#12143a 0%,#070816 55%,#02030a 100%);transition:opacity .5s ease,visibility .5s}
 #splash.out{opacity:0;visibility:hidden}
 #splash .spstars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 72%,#cfd4ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 34%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 82%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 22%,#cfd4ff 50%,transparent 51%),radial-gradient(1px 1px at 88% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 8% 52%,#cfd4ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 36% 92%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 94% 90%,#cfd4ff 50%,transparent 51%);opacity:.0;animation:spstar 1.1s ease-out .05s forwards}
 #splash .splogo{position:relative;font:800 64px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.04em;color:#fff;transform:scale(.02);opacity:0;filter:blur(18px);animation:sppop 1s cubic-bezier(.2,1.25,.3,1) .12s forwards;text-shadow:0 0 38px rgba(142,124,255,.85),0 0 90px rgba(90,70,255,.55)}
@@ -8170,7 +8191,6 @@ function build(){
   +row('lang','globe','Language','Translate posts into',`<span class="hmpill">${esc(langName())} ▾</span>`)
   +row('int','star','Interests','What you see more of',`<span class="hmchips">${chips}</span>`)
   +(inn?row('details','user','Your Details','','<span class="hmpill">Add</span>'):'')
-  +row('glass','pal','Glass style','Auto picks what suits your device',`<span class="hmpill" id="hmgl">${(window.__GLASS&&window.__GLASS.label())||'Auto'}</span>`)
   +row('inv','share','Invite Friends','Share Blend with someone','<span class="hmpill">Copy</span>')
   +`</div>`;
  if(inn)h+=`<div class="hmsec">Account</div><div class="hmgrp">`+row('pass','key','Change Password','Choose a new password')+row('del','trash','Delete My Account','Remove your account and data')+row('out','out','Sign Out','Leave this account on this device')+`</div>`;
@@ -12604,7 +12624,7 @@ html body:not(#fz) .fb .fbtools2 .tb2.on{background:linear-gradient(155deg,rgba(
  let it=null,tab='f',adjK='b',raf=0,st=null;
  const P=()=>window.__PT;
  const ADJ=[['b','Brightness'],['c','Contrast'],['s','Colour'],['w','Warmth']];
- function paint(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const cv=$('#ve canvas');if(cv&&it&&it.k==='p')P().renderItem(it,cv,900,false)})}
+ function paint(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const cv=$('#ve canvas');if(cv&&it&&it.k==='p')P().renderItem(it,cv,720,false)})}
  function eq(a,b){return ['b','c','s','w'].every(k=>(a[k]||0)===(b[k]||0))&&(a.f||'')===(b.f||'')}
  function filters(){
   const r=P().PRE.map(([n,ad],i)=>'<button class="vf" data-vf="'+i+'" aria-pressed="'+eq(it.adj,ad)+'"><canvas width="68" height="68"></canvas>'+n+'</button>').join('');
@@ -12982,51 +13002,4 @@ html body:not(#fz) #hback:not(#q1):not(#q2):not(#q3):not(#q4){background:color-m
 html body:not(#fz) :is(.clnew,.clback,.lkitem,.psbar,.rtreel,#vmc .vb,.playbadge span):not(#q1):not(#q2):not(#q3):not(#q4){background-color:rgba(0,0,0,.66)!important}
 html[data-halo] body:not(#fz) .reeltag .vsw button:not(#q1):not(#q2):not(#q3):not(#q4){background:rgba(20,15,32,.82)!important}
 </style>
-<style id="b260css">
-/* Auto glass: html.glass-real is added by b260js only on capable devices (or when chosen in Settings) */
-html.glass-real body:not(#fz) :is(nav#nav,.hamenu,.topbar .icons,.icons,#mkfab,#mnu,#haPlus,button.ib,.playbadge span,.clnew,.clback,.lkitem,.psbar,.rtreel,.reeltag .vsw button,#hback,#app.hidebar.navpop nav#nav>button,.fb .fbaudb,.fb #fbsbtn,.fb .fbtools2,.fb .fbtools2 *,#vmc .vb):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5){-webkit-backdrop-filter:blur(8px) saturate(1.4)!important;backdrop-filter:blur(8px) saturate(1.4)!important}
-html.glass-real body:not(#fz) :is(.fb .fbtools2 *,.fb .fbtools2 .tb2,.playbadge span):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5){-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
-</style>
-<script id="b260js">
-(function(){
- var H=document.documentElement,K='blend_glass',S='blend_glass_slow';
- function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
- function mode(){var m=ls(K);return m==='real'||m==='light'?m:'auto'}
- function supports(){try{return CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)')}catch(e){return false}}
- function capable(){
-  if(!supports())return false;
-  var n=navigator,c=n.connection||{};
-  if(c.saveData)return false;
-  try{if(matchMedia('(prefers-reduced-transparency: reduce)').matches)return false}catch(e){}
-  if(ls(S)==='1')return false;
-  var ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);
-  if(n.deviceMemory&&n.deviceMemory<4)return false;
-  var cores=n.hardwareConcurrency||0;
-  if(ios)return cores===0||cores>=4;
-  return cores>=6;
- }
- function apply(){var m=mode(),on=m==='real'?supports():m==='light'?false:capable();H.classList.toggle('glass-real',!!on);H.setAttribute('data-glass',on?'real':'light')}
- apply();
- /* auto mode: if the first scroll is choppy, fall back to painted glass and remember it */
- var sampled=false;
- document.addEventListener('scroll',function(){
-  if(sampled||mode()!=='auto'||!H.classList.contains('glass-real'))return;sampled=true;
-  var last=0,n=0,sum=0,t0=0,cap=0;
-  function f(t){if(last){var d=t-last;if(d<200){sum+=d;n++}}last=t;if(!t0)t0=t;
-   if(t-t0<1500)requestAnimationFrame(f);else if(n>20&&sum/n>26){ls(S,'1');apply()}}
-  requestAnimationFrame(f);
- },{capture:true,passive:true});
- var L={auto:'Auto',real:'Real',light:'Light'};
- window.__GLASS={label:function(){return L[mode()]},mode:mode,
-  set:function(m){ls(K,m==='auto'?null:m);if(m==='auto')ls(S,null);apply()}};
- /* Settings row: tap to cycle Auto -> Real -> Light */
- document.addEventListener('click',function(e){
-  var r=e.target.closest&&e.target.closest('.hamenu [data-hm="glass"]');if(!r)return;
-  e.stopImmediatePropagation();e.preventDefault();
-  var next={auto:'real',real:'light',light:'auto'}[mode()];window.__GLASS.set(next);
-  var p=r.querySelector('#hmgl');if(p)p.textContent=L[next];
-  try{window.toast&&window.toast('Glass style: '+L[next])}catch(_){}
- },true);
-})();
-</script>
 </body></html>
