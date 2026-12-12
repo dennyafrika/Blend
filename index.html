@@ -4326,7 +4326,7 @@ const root=document.documentElement;
 const SWS=[['Ocean','#2b8cff'],['Sky','#38bdf8'],['Teal','#0ea5a5'],['Forest','#12b886'],['Lime','#a3d62b'],['Sand','#e0b050'],['Sunset','#ff8c3c'],['Coral','#ff6b6b'],['Rose','#ff3d8b'],['Grape','#8a5cff'],['Lavender','#b497ff'],['Slate','#5b6b7a']];
 const FONTS=[['Default',''],['Arial','Arial,Helvetica,sans-serif'],['Helvetica','Helvetica,Arial,sans-serif'],['Verdana','Verdana,Geneva,sans-serif'],['Tahoma','Tahoma,Geneva,sans-serif'],['Trebuchet MS','"Trebuchet MS",Helvetica,sans-serif'],['Segoe UI','"Segoe UI",Roboto,sans-serif'],['Calibri','Calibri,Carlito,sans-serif'],['Times New Roman','"Times New Roman",Times,serif'],['Georgia','Georgia,serif'],['Garamond','Garamond,"EB Garamond",serif'],['Courier New','"Courier New",Courier,monospace'],['Comic Sans MS','"Comic Sans MS","Comic Sans",cursive']];
 const ACS=[['Ocean','#2b8cff'],['Sky','#38bdf8'],['Teal','#0ea5a5'],['Forest','#12b886'],['Lime','#7fb800'],['Gold','#e0a020'],['Sunset','#ff8c3c'],['Coral','#ff5a5a'],['Rose','#ff3d8b'],['Magenta','#d63fd0'],['Slate','#5b6b7a'],['Black','#222222']];
-let L={pal:'',str:20,aop:100,font:'',acc:''};
+let L={pal:'',str:20,aop:100,font:'',acc:'',tc:''};
 try{const v=JSON.parse(localStorage.getItem('blend-look')||'null');if(v)L=Object.assign(L,v)}catch(_){}
 function save(){try{localStorage.setItem('blend-look',JSON.stringify(L))}catch(_){}}
 function apply(){
@@ -4353,6 +4353,9 @@ function sheet(){
  <div class="dmsetg" style="padding:0 0 8px">Writing style</div>
  <div class="fontlist">${FONTS.map(([n,f])=>`<button data-p="font" data-f="${esc(f)}" aria-pressed="${L.font===f}" style="${f?'font-family:'+esc(f):''}">${n}</button>`).join('')}</div>
  <p class="q" style="margin-top:0">Fonts come from your device, so some may look different on a phone.</p>
+ <div class="dmsetg" style="padding:0 0 8px">Text colour for your posts</div>
+ <div class="palgrid"><button class="psw none" data-p="tc" data-c="" aria-pressed="${!L.tc}" aria-label="Automatic text colour">Auto</button>${[...ACS.map(a=>a[1]),'#ffffff'].map(c=>`<button class="psw" style="background:${c};${c==='#ffffff'?'border:1.5px solid #bbb':''}" data-p="tc" data-c="${c}" aria-pressed="${L.tc===c}" aria-label="Text colour ${c}"></button>`).join('')}</div>
+ <p class="q" style="margin:0 0 12px">Colours the words in the posts and stories you make from now on. Old posts stay as they were. Light text gets a dark post card and dark text a light one, so it stays easy to read for everyone.</p>
  <div style="display:flex;gap:8px"><button class="dmbtn ghost" data-p="reset">Reset</button><button class="dmbtn" data-p="done" style="flex:1">Done</button></div>
  </div></div>`);
 }
@@ -4362,8 +4365,9 @@ document.addEventListener('click',e=>{
  const a=b.dataset.p;
  if(a==='acc'){L.acc=b.dataset.c;apply();save();sheet()}
  else if(a==='pal'){L.pal=b.dataset.c;if(L.pal&&L.str===0)L.str=20;apply();save();sheet()}
+ else if(a==='tc'){L.tc=b.dataset.c;save();sheet()}
  else if(a==='font'){L.font=b.dataset.f;apply();save();document.querySelectorAll('.fontlist button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
- else if(a==='reset'){L={pal:'',str:20,aop:100,font:'',acc:''};apply();save();sheet()}
+ else if(a==='reset'){L={pal:'',str:20,aop:100,font:'',acc:'',tc:''};apply();save();sheet()}
  else if(a==='done')closeSheet();
 });
 document.addEventListener('input',e=>{
@@ -8488,7 +8492,7 @@ function ago(ts){const m=Math.max(1,Math.round((Date.now()-ts)/60000));return m<
 function slideHTML(s){
  if(s.k==='image')return `<img class="symed" src="${esc(s.u)}" alt="">`;
  if(s.k==='video')return `<video class="symed" id="syvid" src="${esc(s.u)}" autoplay playsinline ${s.mute?'muted':''}></video>`;
- return `<div class="sytxt" style="font-family:${s.font}">${esc(s.text||'')}</div>`;
+ return `<div class="sytxt" style="font-family:${s.font}${(window.__LKC&&window.__LKC(s))||''}">${esc(s.text||'')}</div>`;
 }
 function openReal(i,j){
  const el=$('#story'),g=STORIES[i];
@@ -13509,15 +13513,20 @@ html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-uc]:not(#a):not(#b)
 html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-uc] .ph .av:not(#a):not(#b):not(#c){box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--uc),0 4px 12px color-mix(in srgb,var(--uc) 45%,transparent)!important}
 html:not(#a):not(#b):not(#c) body:not(#fz) .story[data-uc] .ring:not(#a):not(#b):not(#c){background:var(--uc)!important}
 html:not(#a):not(#b):not(#c) body:not(#fz) .story[data-uc] .sythumb:not(#a):not(#b):not(#c){box-shadow:none!important}
+html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tc]:not(#a):not(#b):not(#c){background:var(--tcbg)!important}
+html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tc] :is(.ptext,.who b,.tag,a):not(#a):not(#b):not(#c){color:var(--tcc)!important}
+html:not(#a):not(#b):not(#c) body:not(#fz) article.post[data-tc] :is(.who small,.views,.act):not(#a):not(#b):not(#c){color:color-mix(in srgb,var(--tcc) 70%,transparent)!important}
 </style>
 <script id="b273js">
 /* a post (and story) keeps the colour + writing style its owner had WHEN they posted. Changing your look later only affects new posts. */
 (function(){
 const HEX=/^#[0-9a-f]{6}$/i;
-window.__LKS=function(){try{const L=window.__LOOK.get();const o={acc:HEX.test(L.acc||'')?L.acc:'',font:typeof L.font==='string'?L.font.slice(0,160):'',pal:HEX.test(L.pal||'')?L.pal:'',str:+L.str||0};return(o.acc||o.font||o.pal)?o:null}catch(_){return null}};
-const clean=k=>{if(!k||typeof k!=='object')return null;return{acc:HEX.test(k.acc||'')?k.acc:'',font:(typeof k.font==='string'&&k.font.length<160)?k.font:'',pal:HEX.test(k.pal||'')?k.pal:'',str:Math.max(0,Math.min(50,+k.str||0))}};
+window.__LKS=function(){try{const L=window.__LOOK.get();const o={acc:HEX.test(L.acc||'')?L.acc:'',font:typeof L.font==='string'?L.font.slice(0,160):'',pal:HEX.test(L.pal||'')?L.pal:'',str:+L.str||0,tc:HEX.test(L.tc||'')?L.tc:''};return(o.acc||o.font||o.pal||o.tc)?o:null}catch(_){return null}};
+const clean=k=>{if(!k||typeof k!=='object')return null;return{acc:HEX.test(k.acc||'')?k.acc:'',font:(typeof k.font==='string'&&k.font.length<160)?k.font:'',pal:HEX.test(k.pal||'')?k.pal:'',str:Math.max(0,Math.min(50,+k.str||0)),tc:HEX.test(k.tc||'')?k.tc:''}};
 const _ph=postHTML;
 postHTML=function(p){let s=_ph(p);const k=clean(p.look);if(k)s=s.replace('<article class="post','<article data-pk="'+encodeURIComponent(JSON.stringify(k))+'" class="post');return s};
+const lum=c=>{const n=parseInt(c.slice(1),16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255};
+window.__LKC=function(s){try{const k=clean(s.look);if(!k||!k.tc)return '';const m=/#[0-9a-f]{6}/i.exec(s.bg||'');if(m&&Math.abs(lum(m[0])-lum(k.tc))<.4)return '';return ';color:'+k.tc}catch(_){return ''}};
 function apply(el,k){
  const sig=k?JSON.stringify(k):'';if(el.__lk===sig)return;el.__lk=sig;
  const c=k&&(k.acc||k.pal);
@@ -13527,6 +13536,8 @@ function paint(){
  document.querySelectorAll('article.post[data-pk]').forEach(a=>{
   let k=null;try{k=clean(JSON.parse(decodeURIComponent(a.dataset.pk)))}catch(_){}
   apply(a,k);
+  if(k&&k.tc){a.dataset.tc='1';a.style.setProperty('--tcc',k.tc);a.style.setProperty('--tcbg',lum(k.tc)>.55?'#15151d':'#ffffff');if(!k.acc&&!k.pal){a.style.setProperty('--uc',lum(k.tc)>.55?'#15151d':'#dcdce6');a.dataset.uc='1'}}
+  else{delete a.dataset.tc;a.style.removeProperty('--tcc');a.style.removeProperty('--tcbg')}
   if(k&&k.font&&a.__fn!==k.font){a.__fn=k.font;a.querySelectorAll('.ptext,.who b').forEach(t=>{t.style.fontFamily=k.font})}
  });
  document.querySelectorAll('.story[data-a="story"]').forEach(b=>{
