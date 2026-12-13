@@ -11258,7 +11258,7 @@ const $=s=>document.querySelector(s);
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KINDS=[['event','Events'],['hangout','Hangouts'],['festival','Festivals']];
 const CATS=['Music','Food','Outdoor','Sport','Art','Market','Party','Talk','Other'];
-const HUE={Music:275,Food:22,Outdoor:140,Sport:205,Art:330,Market:40,Party:300,Talk:230,Other:255};
+const HUE={Music:215,Food:22,Outdoor:140,Sport:205,Art:330,Market:40,Party:190,Talk:225,Other:210};
 const G={Music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',Food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',Outdoor:'<path d="M3 20l6-11 4 6 3-4 5 9z"/>',Sport:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',Art:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2 0-2.5 1.5-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/>',Market:'<path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8"/>',Party:'<path d="M4 20l5-14 9 9z"/><path d="M14 4v2M19 8h2M17 3l1 1"/>',Talk:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',Other:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
 const ic=(p,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const PIN='<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
@@ -13984,4 +13984,73 @@ html body:not(#fz) #xpl .xchip:not(#a):not(#b):not(#c){padding:6px 13px!importan
  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px color-mix(in srgb,var(--ac,#5ab4ff) 25%,transparent)!important}
 html body:not(#fz) #xpl .xchip[aria-pressed="true"]:not(#a):not(#b):not(#c){background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#5ab4ff) 60%,#0b1838),color-mix(in srgb,var(--ac,#5ab4ff) 38%,#050d26))!important;border-color:#fff!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 12px color-mix(in srgb,var(--ac,#5ab4ff) 45%,transparent)!important}
 </style>
+<style id="b288css">
+.b288 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);margin:6px 0;color:var(--ink);font-size:15px}
+.b288 .row button{padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.b288 input.fi{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-size:16px;margin:6px 0}
+.b288 .go{width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:var(--grad);color:var(--accent-ink,#fff);font-weight:800;font-size:15px;cursor:pointer}
+.b288 .note{color:var(--muted);font-size:13px;margin:8px 0}
+.b288 .stp{display:flex;gap:12px;align-items:flex-start;margin:12px 0;color:var(--ink)}.b288 .stp i{font-style:normal;font-size:26px;line-height:1}
+.b288 .dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.b288 .dots s{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}.b288 .dots s.on{background:var(--ac,#5ab4ff)}
+.b288 kbd{padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);font-weight:700;color:var(--ink)}
+.pintag{position:absolute;left:6px;top:6px;z-index:3;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:800}
+.b288 .pinb{width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+</style>
+<script id="b288js">
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
+const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const sheet=(t,b)=>openSheet('<h3>'+t+'</h3><div class="lb b288" style="padding:0 20px 20px">'+b+'</div>');
+const say=m=>{try{toast(m)}catch(_){}};
+/* ---------- saved folders ---------- */
+const F=()=>J('blend_folders',{});
+function postInfo(id){try{const a=window.__BK.api.st.posts.find(p=>p.id===id);if(a)return a.text||'Post'}catch(_){}try{const p=POSTS.find(x=>x.id===id);if(p)return p.text||'Post'}catch(_){}return 'Post'}
+function addTo(id){const f=F(),n=Object.keys(f);sheet('Add to a folder',(n.length?n.map(k=>'<div class="row"><span>'+esc(k)+(f[k].includes(id)?' ✓':'')+'</span><button data-fadd="'+esc(k)+'" data-id="'+esc(id)+'">'+(f[k].includes(id)?'Remove':'Add')+'</button></div>').join(''):'<p class="note">No folders yet. Make one below.</p>')+'<input class="fi" id="fnew" maxlength="24" placeholder="New folder name" aria-label="New folder name"><button class="go" data-fmk="'+esc(id)+'" type="button">Create and add</button>')}
+function folders(){const f=F(),n=Object.keys(f);sheet('Saved folders',(n.length?n.map(k=>'<div class="row"><span><b>'+esc(k)+'</b> · '+f[k].length+'</span><button data-fopen="'+esc(k)+'">Open</button></div>').join(''):'<p class="note">No folders yet. Press and hold the save button on any post to add it to a folder.</p>')+'<input class="fi" id="fnew" maxlength="24" placeholder="New folder name" aria-label="New folder name"><button class="go" data-fmk="" type="button">Create folder</button>')}
+function openF(k){const f=F(),l=f[k]||[];sheet(esc(k),(l.length?l.map(id=>'<div class="row"><span>'+esc(String(postInfo(id)).slice(0,70))+'</span><button data-fdel="'+esc(k)+'" data-id="'+esc(id)+'">Remove</button></div>').join(''):'<p class="note">Empty.</p>')+'<button class="go" data-fback="1" type="button">Back</button><button class="pinb" data-fkill="'+esc(k)+'" type="button">Delete this folder</button>')}
+let hold;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a=save]');if(!b)return;clearTimeout(hold);hold=setTimeout(()=>{b.dataset.held='1';addTo(b.dataset.id)},600)},true);
+['pointerup','pointercancel','pointermove'].forEach(t=>document.addEventListener(t,()=>clearTimeout(hold),true));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a=save]');if(b&&b.dataset.held){e.preventDefault();e.stopPropagation();delete b.dataset.held}},true);
+/* ---------- pinned post (own profile) ---------- */
+const pinned=()=>{try{return localStorage.getItem('blend_pin')||''}catch(_){return ''}};
+const _rm=window.renderMe;
+const decorate=()=>{const pid=pinned();if(!pid)return;try{const mine=POSTS.filter(p=>p.u==='me');const tiles=[...document.querySelectorAll('#meBody .grid .tile')];const i=mine.findIndex(p=>p.id===pid);if(i<0||!tiles[i]||tiles[i].querySelector('.pintag'))return;const t=tiles[i];t.style.position='relative';t.insertAdjacentHTML('afterbegin','<span class="pintag">📌 Pinned</span>');t.parentNode.insertBefore(t,t.parentNode.firstChild)}catch(_){}};
+new MutationObserver(()=>setTimeout(decorate,60)).observe(document.body,{childList:true,subtree:true});
+const addPin=()=>{const s=$('[data-ed=save]');if(!s||document.querySelector('[data-pinb]'))return;const id=s.dataset.id;const b=document.createElement('button');b.type='button';b.className='pinb b288';b.dataset.pinb=id;b.textContent=pinned()===id?'📌 Unpin from my profile':'📌 Pin to my profile';s.insertAdjacentElement('afterend',b)};
+new MutationObserver(addPin).observe(document.body,{childList:true,subtree:true});
+/* ---------- welcome tour ---------- */
+const STEPS=[['🏠','Home','Your timeline. Tap the tabs to switch between For you, Following and Explore.'],['🎬','Videos & clips','Watch, post short clips and go live.'],['🛒','Market','Buy and sell, find jobs and services near you.'],['✨','Your look','Settings → Colours lets you choose your own style. Plain timeline gives the classic look.'],['🔒','You are in control','Mute words, choose what you see and download your data in Settings.']];
+let ti=0;
+function tour(){const s=STEPS[ti];sheet('Welcome to Blend','<div class="stp"><i>'+s[0]+'</i><div><b>'+s[1]+'</b><br><span class="note">'+s[2]+'</span></div></div><div class="dots">'+STEPS.map((_,i)=>'<s class="'+(i===ti?'on':'')+'"></s>').join('')+'</div><button class="go" data-tnext="1" type="button">'+(ti<STEPS.length-1?'Next':'Let’s go')+'</button>'+(ti<STEPS.length-1?'<button class="pinb" data-tskip="1" type="button">Skip</button>':''))}
+setTimeout(()=>{try{if(localStorage.getItem('blend_tour')||document.querySelector('#wel,#splash,#bkp,#bko,.sheet.open'))return;localStorage.setItem('blend_tour','1');ti=0;tour()}catch(_){}},6000);
+/* ---------- keyboard shortcuts (PC) ---------- */
+function keys(){sheet('Keyboard shortcuts','<div class="row"><span>Search</span><kbd>/</kbd></div><div class="row"><span>New post</span><kbd>N</kbd></div><div class="row"><span>Home</span><kbd>H</kbd></div><div class="row"><span>Videos</span><kbd>V</kbd></div><div class="row"><span>Market</span><kbd>M</kbd></div><div class="row"><span>Inbox</span><kbd>I</kbd></div><div class="row"><span>Alerts</span><kbd>A</kbd></div><div class="row"><span>You</span><kbd>P</kbd></div><div class="row"><span>This list</span><kbd>?</kbd></div>')}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;const k=e.key;
+ const T={h:'home',v:'videos',m:'market',i:'inbox',a:'alerts',p:'me'};
+ if(k==='/'){e.preventDefault();try{window.__SR.openSearch()}catch(_){}}
+ else if(k==='?'){keys()}
+ else if(k==='n'||k==='N'){const c=document.querySelector('[data-a=create]');if(c)c.click()}
+ else if(T[k.toLowerCase()]){try{setTab(T[k.toLowerCase()])}catch(_){}}});
+/* ---------- menu rows ---------- */
+const R=[['folders','🗂','Saved folders','Group posts you saved'],['tour','👋','Welcome tour','Show the quick tour again'],['keys','⌨','Keyboard shortcuts','For PC and tablet keyboards']];
+const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-b288]'))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;R.forEach(r=>{const d=document.createElement('div');d.className='hmr';d.setAttribute('role','menuitem');d.tabIndex=0;d.dataset.b288=r[0];d.innerHTML='<span class="hi">'+r[1]+'</span><span class="hmt"><b>'+r[2]+'</b><small>'+r[3]+'</small></span>';g.appendChild(d)})};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{
+ let b;
+ if(b=e.target.closest('.hamenu [data-b288]')){e.preventDefault();e.stopPropagation();const k=b.dataset.b288;document.body.click();setTimeout(()=>k==='folders'?folders():k==='tour'?(ti=0,tour()):keys(),60);return}
+ if(b=e.target.closest('[data-tnext]')){e.preventDefault();if(ti<STEPS.length-1){ti++;tour()}else{try{closeSheet()}catch(_){}}return}
+ if(b=e.target.closest('[data-tskip]')){e.preventDefault();try{closeSheet()}catch(_){}return}
+ if(b=e.target.closest('[data-fmk]')){e.preventDefault();const n=(($('#fnew')||{}).value||'').trim();if(!n)return;const f=F();f[n]=f[n]||[];if(b.dataset.fmk&&!f[n].includes(b.dataset.fmk))f[n].push(b.dataset.fmk);W('blend_folders',f);say(b.dataset.fmk?'Added to '+n:'Folder made');b.dataset.fmk?closeSheet():folders();return}
+ if(b=e.target.closest('[data-fadd]')){e.preventDefault();const f=F(),k=b.dataset.fadd,id=b.dataset.id;f[k]=f[k]||[];const i=f[k].indexOf(id);i<0?f[k].push(id):f[k].splice(i,1);W('blend_folders',f);addTo(id);return}
+ if(b=e.target.closest('[data-fopen]')){e.preventDefault();openF(b.dataset.fopen);return}
+ if(b=e.target.closest('[data-fdel]')){e.preventDefault();const f=F();f[b.dataset.fdel]=(f[b.dataset.fdel]||[]).filter(x=>x!==b.dataset.id);W('blend_folders',f);openF(b.dataset.fdel);return}
+ if(b=e.target.closest('[data-fback]')){e.preventDefault();folders();return}
+ if(b=e.target.closest('[data-fkill]')){e.preventDefault();const f=F();delete f[b.dataset.fkill];W('blend_folders',f);folders();return}
+ if(b=e.target.closest('[data-pinb]')){e.preventDefault();e.stopPropagation();const id=b.dataset.pinb;try{if(pinned()===id){localStorage.removeItem('blend_pin');say('Unpinned')}else{localStorage.setItem('blend_pin',id);say('Pinned to your profile')}}catch(_){}try{closeSheet()}catch(_){}try{if(window.renderMe)renderMe()}catch(_){}setTimeout(decorate,200);return}
+},true);
+})();
+</script>
 </body></html>
