@@ -13641,7 +13641,7 @@ window.__FCSTATS=stats;
 <script id="b277js">
 (function(){
 /* 1. creator AI disclosure in the post box */
-let mode='';window.__AIT=()=>mode==='ai'?{ai:true}:mode==='enh'?{aiEnh:true}:{};
+let mode='';window.__AIT=()=>window.__AIAUTO==='ai'?{ai:true}:window.__AIAUTO==='enh'?{aiEnh:true}:{};
 const putTick=()=>{document.querySelectorAll('#newText').forEach(t=>{if(t.parentNode.querySelector('.aitick'))return;mode='';
  const d=document.createElement('div');d.className='aitick';d.setAttribute('role','group');d.setAttribute('aria-label','AI disclosure');
  d.innerHTML='<button type="button" data-ait="ai" aria-pressed="false">Made with AI</button><button type="button" data-ait="enh" aria-pressed="false">Only edited with AI</button>';
@@ -14098,6 +14098,16 @@ async function pull(){const a=api();let u;try{u=a&&a.uid&&a.uid()}catch(_){}if(!
 async function push(){const a=api();let u;try{u=a&&a.uid&&a.uid()}catch(_){}if(!u||busy)return;const s=snap();if(s===last)return;busy=true;try{const ts=Date.now();await a.col('prefs2').doc(u).set({v:s,ts});localStorage.setItem('blend_p2ts',String(ts));last=s}catch(_){}busy=false}
 setTimeout(pull,5000);setInterval(push,8000);
 window.__P2={pull,push};
+})();
+</script>
+<style id="b290css">.aitick{display:none!important}</style>
+<script id="b290js">
+(function(){
+/* "Made with AI" is automatic: set when an AI tool's result is added to a post. Future tools call window.__AIMARK(). */
+/* level 'ai' = AI made it or changed it a lot. level 'enh' = small AI touch-up (not counted as AI content). */
+window.__AIAUTO='';window.__AIMARK=l=>{if(l==='enh'&&window.__AIAUTO==='ai')return;window.__AIAUTO=l==='enh'?'enh':'ai'};
+document.addEventListener('click',e=>{const u=e.target.closest('#aiuse');if(u&&!String(u.dataset.u||'').startsWith('blob:'))window.__AIMARK(/^(pimg|pvid)$/.test(window.__AISM||'')?'enh':'ai')},true);
+new MutationObserver(()=>{const t=document.getElementById('newText');if(t&&!t.dataset.aiauto){t.dataset.aiauto='1';window.__AIAUTO=''}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
