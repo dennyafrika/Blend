@@ -14072,7 +14072,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='293';
+const BUILD='299';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -14319,4 +14319,97 @@ document.addEventListener('change',e=>{if(e.target.id==='kkid'){$('#ksel').hidde
 const _ph=postHTML;postHTML=function(p){let s=_ph(p);const k=p&&p.kid&&/^[a-z]{3,12}$/.test(String(p.kid))?p.kid:'';return k?s.replace('<article ','<article data-kid="'+k+'" '):s};
 })();
 </script>
-</body></html>
+<style id="b299css">
+.b299 .kc{border:1px solid rgba(120,140,200,.35);border-radius:14px;padding:12px 14px;margin:10px 0;background:rgba(80,120,220,.08);color:inherit}
+.b299 .kc b{font-size:16px}.b299 .kc small,.b299 .kc span{display:block;opacity:.85;font-size:13px;margin-top:2px}
+.b299 .kc .bd{display:inline-block;background:#e5484d;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:6px}
+.b299 .bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#4a8cff,#7aa8ff);margin:2px 0 8px}
+.b299 .row2{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:6px}
+.b299 .ev{font-size:13px;padding:6px 0;border-bottom:1px solid rgba(120,140,200,.25)}
+.b299 .ev i{opacity:.7;font-style:normal;display:block;font-size:12px}
+.b299 .pinb.dng{color:#ff6b6b;border-color:#ff6b6b}
+html body:not(#fz) #kAlertToast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:100000;background:#7a1f24;color:#fff!important;border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+</style><script id="b299js">
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=m=>{try{toast(m)}catch(_){}};
+const api=()=>window.__BK&&window.__BK.api;
+const uid=()=>{try{return api()&&api().uid()}catch(_){return null}};
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
+const rpc=async(n,a)=>{const sb=await window.__SB.client();if(!sb)throw new Error('off');const r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data};
+const missing=e=>/could not find|does not exist|schema cache|not found|404/i.test(String(e&&(e.message||e.details||e))||'');
+const TOP={cartoons:'Cartoons',learning:'Learning',music:'Music',animals:'Animals',sports:'Sports',crafts:'Crafts',stories:'Stories',nature:'Nature'};
+const BANDS=['5-7','8-9','10-12'];
+const sheet=(t,b)=>openSheet('<h3>'+t+'</h3><div class="lb b298 b299" style="padding:0 20px 20px">'+b+'</div>');
+const when=t=>{try{return new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(_){return ''}};
+const EV={pin_fail:'entered a wrong parent code',pin_locked:'was locked out after too many wrong codes',settings_attempt:'tried to open Settings',kids_off:'turned kids mode off',settings_changed:'changed the kids settings',blocked:'tried to open something outside the allowed topics',linked:'was added to your list',pin_reset:'had the parent code changed'};
+const kid=()=>J('blend_kids',{on:false});
+/* ================= CHILD SIDE: log activity, follow parent changes ================= */
+const isKid=()=>{const k=kid();return k.on&&k.src==='server'&&uid()};
+const log=async(kind,detail)=>{if(!isKid())return;try{await rpc('kid_log',{p_kind:kind,p_detail:detail||{}})}catch(_){}};
+const seen=new Set(),cnt={};
+const scan=()=>{if(!isKid())return;document.querySelectorAll('article.post:not(.kid-hide)').forEach(a=>{const t=a.getAttribute('data-kid');if(!t)return;const id=a.getAttribute('data-id')||a.id||(t+':'+(a.textContent||'').slice(0,60));if(seen.has(id))return;seen.add(id);cnt[t]=(cnt[t]||0)+1})};
+setInterval(scan,5000);
+setInterval(()=>{if(!isKid())return;scan();if(Object.keys(cnt).length){const d={...cnt};for(const k in cnt)delete cnt[k];log('views',d)}if(document.visibilityState==='visible')log('active',{m:1})},60000);
+/* tried to open Settings without the code */
+window.addEventListener('click',e=>{if(!isKid()||!e.target.closest('#haPlus'))return;setTimeout(()=>{if(document.getElementById('kpin'))log('settings_attempt',{})},250)},true);
+/* tried a link outside the allowed topics */
+setTimeout(()=>{try{if(isKid()&&/[?&]post=/.test(location.search))log('blocked',{via:'link'})}catch(_){}},6000);
+/* follow changes the parent makes from their phone */
+let last=null;
+setInterval(async()=>{if(!isKid())return;try{const d=await rpc('kid_get');const k=kid();if(!d){const n={on:false};localStorage.setItem('blend_kids',JSON.stringify(n));location.reload();return}const sig=JSON.stringify([d.band,d.topics,!!d.posting,!!d.comments]);if(last===null){last=sig;return}if(sig!==last){last=sig;localStorage.setItem('blend_kids',JSON.stringify({...k,band:d.band,topics:d.topics||[],posting:!!d.posting,comments:!!d.comments}));location.reload()}}catch(_){}},60000);
+setTimeout(async()=>{if(!isKid())return;try{const d=await rpc('kid_get');if(d)last=JSON.stringify([d.band,d.topics,!!d.posting,!!d.comments])}catch(_){}},8000);
+/* child's panel: show a link code for the parent */
+const addLink=()=>{const b=document.querySelector('.b298 [data-koff]');if(!b||b.parentNode.querySelector('[data-klink]'))return;if(kid().src!=='server')return;const x=document.createElement('button');x.type='button';x.className='go';x.dataset.klink='1';x.textContent='Show link code for parent';b.parentNode.insertBefore(x,b)};
+new MutationObserver(addLink).observe(document.body,{childList:true,subtree:true});
+/* ================= PARENT SIDE ================= */
+const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-b299]'))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;const d=document.createElement('div');d.className='hmr';d.setAttribute('role','menuitem');d.tabIndex=0;d.dataset.b299='1';d.innerHTML='<span class="hi">👪</span><span class="hmt"><b>Parent dashboard</b><small>See and manage your children\'s accounts</small></span>';g.appendChild(d)};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+let fam=[];
+const SETUP='<p class="note">The parent dashboard needs one more setup step in the database (mon11). Ask the app builder to run it.</p>';
+async function list(){sheet('Parent dashboard','<p class="note">Loading…</p>');let f;try{f=await rpc('kid_family')}catch(e){sheet('Parent dashboard',missing(e)?SETUP:'<p class="note">Could not load. Try again.</p>');return}
+ fam=f||[];const rows=fam.map(k=>'<div class="kc" data-kopen="'+esc(k.kid_id)+'" role="button" tabindex="0"><b>'+esc(k.nick||'Child')+(k.unread?'<span class="bd">'+k.unread+'</span>':'')+'</b><span>Age '+esc(k.band||'?')+' · '+(k.on?'Kids mode on':'Kids mode OFF')+'</span><span>Today: '+(k.minutes_today||0)+' min · Last active: '+(k.last_active?when(k.last_active):'never')+'</span></div>').join('');
+ sheet('Parent dashboard',(rows||'<p class="note">No children linked yet.</p>')+'<button class="go" data-kadd="1" type="button">Add a child</button><p class="note">To link a child: on their phone, open Settings, Kids mode, then "Show link code for parent". Enter that code here.</p>')}
+function addForm(){sheet('Add a child','<p class="note">Enter the 6-character code shown on your child\'s phone.</p><input class="fi" id="kcode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Link code" aria-label="Link code"><input class="fi" id="knick" maxlength="30" placeholder="Child\'s name or nickname" aria-label="Nickname" style="margin-top:8px"><div class="err" id="kerr2" role="alert"></div><button class="go" data-kclaim="1" type="button">Add child</button><button class="pinb" data-kback="1" type="button">Back</button>')}
+const bars=o=>{const e=Object.entries(o||{}).sort((a,b)=>b[1]-a[1]);if(!e.length)return '<p class="note">Nothing watched yet.</p>';const mx=e[0][1]||1;return e.map(([k,v])=>'<div class="row2"><span>'+esc(TOP[k]||k)+'</span><span>'+v+' posts</span></div><div class="bar" style="width:'+Math.max(6,Math.round(v/mx*100))+'%"></div>').join('')};
+async function detail(id){const k=fam.find(x=>x.kid_id===id)||{};sheet(esc(k.nick||'Child'),'<p class="note">Loading…</p>');let r;try{r=await rpc('kid_report',{p_kid:id,p_days:7})}catch(e){sheet('Child','<p class="note">Could not load.</p><button class="pinb" data-kback="1">Back</button>');return}
+ try{await rpc('kid_alerts_seen',{p_kid:id})}catch(_){}
+ const days=Object.entries(r.minutes||{}).sort().map(([d,m])=>'<div class="row2"><span>'+esc(d)+'</span><span>'+m+' min</span></div>').join('')||'<p class="note">No time recorded yet.</p>';
+ const ev=(r.events||[]).map(e=>'<div class="ev">'+esc(EV[e.kind]||e.kind)+(e.kind==='pin_fail'&&e.detail&&e.detail.tries?' (try '+esc(e.detail.tries)+')':'')+'<i>'+when(e.at)+'</i></div>').join('')||'<p class="note">Nothing to report.</p>';
+ sheet(esc(k.nick||'Child'),'<div class="lab">What they watched (last 7 days)</div>'+bars(r.topics)+'<div class="lab">Time on Blend</div>'+days+'<div class="lab">Alerts and changes</div>'+ev+
+ '<div class="lab">Manage</div><button class="go" data-kedit2="'+esc(id)+'" type="button">Change age, topics and permissions</button><button class="pinb" data-kpin2="'+esc(id)+'" type="button">Set a new parent code</button><button class="pinb dng" data-koff2="'+esc(id)+'" type="button">Turn kids mode off</button><button class="pinb" data-kunl="'+esc(id)+'" type="button">Remove from my list</button><button class="pinb" data-kback="1" type="button">Back</button>')}
+let F={};
+function edit2(id){const k=fam.find(x=>x.kid_id===id)||{};F={id,band:k.band||'8-9',topics:[...(k.topics||[])],posting:!!k.posting,comments:!!k.comments};
+ sheet('Change settings','<div class="lab">Age</div><div class="chips">'+BANDS.map(b=>'<button type="button" data-pband="'+b+'" aria-pressed="'+(F.band===b)+'">'+b+'</button>').join('')+'</div><div class="lab">Topics they can see</div><div class="chips">'+Object.keys(TOP).map(t=>'<button type="button" data-ptop="'+t+'" aria-pressed="'+F.topics.includes(t)+'">'+TOP[t]+'</button>').join('')+'</div><div class="lab">Allow</div><div class="chk"><input type="checkbox" id="ppost" '+(F.posting?'checked':'')+'><label for="ppost">Posting</label></div><div class="chk"><input type="checkbox" id="pcom" '+(F.comments?'checked':'')+'><label for="pcom">Comments</label></div><div class="err" id="kerr2" role="alert"></div><button class="go" data-psave="1" type="button">Save</button><button class="pinb" data-kopen="'+esc(id)+'" type="button">Cancel</button>')}
+const pinForm=(id)=>sheet('New parent code','<p class="note">The child will need this new code. The old one stops working.</p><input class="fi" id="kn1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="New code (4 to 8 digits)"><input class="fi" id="kn2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="Repeat the code" style="margin-top:8px"><div class="err" id="kerr2" role="alert"></div><button class="go" data-kpinsave="'+esc(id)+'" type="button">Save new code</button><button class="pinb" data-kopen="'+esc(id)+'" type="button">Cancel</button>');
+const conf=(msg,attr,id)=>sheet('Are you sure?','<p class="note">'+msg+'</p><button class="go" '+attr+'="'+esc(id)+'" type="button">Yes</button><button class="pinb" data-kopen="'+esc(id)+'" type="button">No, go back</button>');
+const fail=m=>{const e=$('#kerr2');e?e.textContent=m:say(m)};
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('.hamenu [data-b299]')){e.preventDefault();e.stopPropagation();document.body.click();setTimeout(list,60);return}
+ if(!t.closest('.b299')&&!t.closest('[data-klink]'))return;
+ if(b=t.closest('[data-klink]')){e.preventDefault();e.stopPropagation();sheet('Show link code','<p class="note">Enter the parent code to show a link code for the parent\'s phone.</p><input class="fi" id="klp" type="password" inputmode="numeric" maxlength="8" placeholder="Parent code"><div class="err" id="kerr2" role="alert"></div><button class="go" data-klshow="1" type="button">Show code</button>');return}
+ if(b=t.closest('[data-klshow]')){e.preventDefault();(async()=>{try{const c=await rpc('kid_link_code',{p_pin:($('#klp')||{}).value||''});if(!c)throw 0;sheet('Link code','<p class="note">Enter this code on the parent\'s phone (Settings, Parent dashboard, Add a child). It works for 24 hours.</p><div style="font-size:34px;letter-spacing:6px;text-align:center;font-weight:700;margin:16px 0">'+esc(c)+'</div>')}catch(_){fail('That code is not right, or too many tries.')}})();return}
+ if(b=t.closest('[data-kadd]')){e.preventDefault();addForm();return}
+ if(b=t.closest('[data-kback]')){e.preventDefault();list();return}
+ if(b=t.closest('[data-kopen]')){e.preventDefault();detail(b.dataset.kopen);return}
+ if(b=t.closest('[data-kclaim]')){e.preventDefault();(async()=>{const c=(($('#kcode')||{}).value||'').trim().toUpperCase(),n=(($('#knick')||{}).value||'').trim();if(c.length<6){fail('Enter the 6-character code.');return}if(!n){fail('Enter a name for your child.');return}try{await rpc('kid_claim',{p_code:c,p_nick:n});say('Child added');list()}catch(er){fail(String(er&&er.message||'That code is not right or has expired.'))}})();return}
+ if(b=t.closest('[data-kedit2]')){e.preventDefault();edit2(b.dataset.kedit2);return}
+ if(b=t.closest('[data-pband]')){e.preventDefault();F.band=b.dataset.pband;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
+ if(b=t.closest('[data-ptop]')){e.preventDefault();const k=b.dataset.ptop,i=F.topics.indexOf(k);i<0?F.topics.push(k):F.topics.splice(i,1);b.setAttribute('aria-pressed',String(i<0));return}
+ if(b=t.closest('[data-psave]')){e.preventDefault();(async()=>{if(!F.topics.length){fail('Choose at least one topic.');return}try{const ok=await rpc('kid_parent_update',{p_kid:F.id,p_band:F.band,p_topics:F.topics,p_posting:!!$('#ppost').checked,p_comments:!!$('#pcom').checked});if(!ok)throw 0;say('Saved. It reaches your child\'s phone within a minute.');list()}catch(_){fail('Could not save.')}})();return}
+ if(b=t.closest('[data-kpin2]')){e.preventDefault();pinForm(b.dataset.kpin2);return}
+ if(b=t.closest('[data-kpinsave]')){e.preventDefault();(async()=>{const a=($('#kn1')||{}).value||'',c=($('#kn2')||{}).value||'';if(!/^\d{4,8}$/.test(a)){fail('The code must be 4 to 8 digits.');return}if(a!==c){fail('The two codes do not match.');return}try{const ok=await rpc('kid_parent_setpin',{p_kid:b.dataset.kpinsave,p_pin:a});if(!ok)throw 0;say('New code saved');list()}catch(_){fail('Could not save.')}})();return}
+ if(b=t.closest('[data-koff2]')){e.preventDefault();conf('Kids mode will be turned off for this child. They will see everything again.','data-koffyes',b.dataset.koff2);return}
+ if(b=t.closest('[data-koffyes]')){e.preventDefault();(async()=>{try{await rpc('kid_parent_remove',{p_kid:b.dataset.koffyes});say('Kids mode is off');list()}catch(_){say('Could not turn it off.')}})();return}
+ if(b=t.closest('[data-kunl]')){e.preventDefault();conf('This child will be removed from your list. Kids mode on their phone stays on.','data-kunlyes',b.dataset.kunl);return}
+ if(b=t.closest('[data-kunlyes]')){e.preventDefault();(async()=>{try{await rpc('kid_unlink',{p_kid:b.dataset.kunlyes});list()}catch(_){say('Could not remove.')}})();return}
+},true);
+/* ---------- alerts for the parent (shown inside Blend) ---------- */
+const told=new Set();let dead=false;
+const alerts=async()=>{if(dead||!uid())return;let a;try{a=await rpc('kid_alerts_unread')}catch(e){if(missing(e))dead=true;return}
+ const fresh=(a||[]).filter(x=>!told.has(x.id));if(!fresh.length)return;fresh.forEach(x=>told.add(x.id));
+ const x=fresh[0];const t=document.createElement('div');t.id='kAlertToast';t.setAttribute('role','alert');t.innerHTML='⚠ <b>'+esc(x.nick)+'</b> '+esc(EV[x.kind]||x.kind)+(fresh.length>1?' (+'+(fresh.length-1)+' more)':'')+'<br><small>Tap to open the Parent dashboard</small>';t.onclick=()=>{t.remove();list()};document.body.appendChild(t);setTimeout(()=>t.remove(),9000)};
+setInterval(alerts,45000);setTimeout(alerts,9000);
+})();
+</script></body></html>
