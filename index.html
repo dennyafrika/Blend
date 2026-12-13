@@ -14072,7 +14072,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='300';
+const BUILD='301';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -14488,5 +14488,27 @@ const poll=async()=>{if(dead||!uid())return;let l;try{l=await rpc('kid_requests_
  const f=(l||[]).filter(x=>!told.has(x.id));if(!f.length)return;f.forEach(x=>told.add(x.id));const x=f[0];
  const t=document.createElement('div');t.id='kReqToast';t.setAttribute('role','alert');t.innerHTML='🛍 <b>'+esc(x.nick)+'</b> wants to buy <b>'+esc(x.title)+'</b> ('+R(x.price_cents)+')'+(f.length>1?' +'+(f.length-1)+' more':'')+'<br><small>Tap to review</small>';t.onclick=()=>{t.remove();reqs()};document.body.appendChild(t);setTimeout(()=>t.remove(),9000)};
 setInterval(poll,45000);setTimeout(poll,11000);
+})();
+</script><style id="b301css">
+html body:not(#fz) .hamenu [data-b298],html body:not(#fz) .hamenu [data-b299],html body:not(#fz) .hamenu [data-s300]{display:none!important}
+</style><script id="b301js">
+(function(){
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SEL={kids:'[data-b298]',parent:'[data-b299]',sell:'[data-s300="sell"]',review:'[data-s300="review"]'};
+const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-b301]'))return;if(!m.querySelector(SEL.kids))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;
+ const d=document.createElement('div');d.className='hmr';d.setAttribute('role','menuitem');d.tabIndex=0;d.dataset.b301='1';d.innerHTML='<span class="hi">👪</span><span class="hmt"><b>Family &amp; Kids</b><small>Kids mode, parent dashboard, Kids Shop</small></span>';g.appendChild(d)};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+const fire=sel=>{const t=document.createElement('div');t.className='hamenu';t.style.display='none';t.innerHTML='<div '+sel.slice(1,-1)+'></div>';document.body.appendChild(t);t.firstChild.click();setTimeout(()=>t.remove(),400)};
+const open=()=>{const m=document.querySelector('.hamenu');if(!m)return;
+ const have=k=>!!m.querySelector(SEL[k]);
+ const rows=[['kids','🧸','Kids mode','Set up or manage a child\'s safe account'],['parent','👪','Parent dashboard','See what your children watch, approve purchases'],['sell','🛍','Sell in Kids Shop','Books, school and learning items'],['review','✅','Review Kids Shop items','Owner only']].filter(r=>have(r[0]));
+ window.__b301=rows.map(r=>r[0]);
+ document.body.click();
+ setTimeout(()=>{openSheet('<h3>Family &amp; Kids</h3><div class="lb b298 b299" style="padding:0 20px 20px">'+rows.map(r=>'<div class="kc" role="button" tabindex="0" data-b301go="'+r[0]+'"><b>'+r[1]+' '+esc(r[2])+'</b><span>'+esc(r[3])+'</span></div>').join('')+'</div>')},80)};
+document.addEventListener('click',e=>{let b;
+ if(b=e.target.closest('.hamenu [data-b301]')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open();return}
+ if(b=e.target.closest('[data-b301go]')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const k=b.dataset.b301go;try{closeSheet()}catch(_){}setTimeout(()=>fire(SEL[k]),150);return}
+},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-b301go]')){e.preventDefault();e.target.closest('[data-b301go]').click()}},true);
 })();
 </script></body></html>
