@@ -14072,7 +14072,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='299';
+const BUILD='300';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -14411,5 +14411,82 @@ const alerts=async()=>{if(dead||!uid())return;let a;try{a=await rpc('kid_alerts_
  const fresh=(a||[]).filter(x=>!told.has(x.id));if(!fresh.length)return;fresh.forEach(x=>told.add(x.id));
  const x=fresh[0];const t=document.createElement('div');t.id='kAlertToast';t.setAttribute('role','alert');t.innerHTML='⚠ <b>'+esc(x.nick)+'</b> '+esc(EV[x.kind]||x.kind)+(fresh.length>1?' (+'+(fresh.length-1)+' more)':'')+'<br><small>Tap to open the Parent dashboard</small>';t.onclick=()=>{t.remove();list()};document.body.appendChild(t);setTimeout(()=>t.remove(),9000)};
 setInterval(alerts,45000);setTimeout(alerts,9000);
+})();
+</script><style id="b300css">
+.b300 .it{border:1px solid rgba(120,140,200,.35);border-radius:14px;padding:12px 14px;margin:10px 0;background:rgba(80,120,220,.08);color:inherit}
+.b300 .it b{font-size:15px}.b300 .it span,.b300 .it small{display:block;opacity:.85;font-size:13px;margin-top:3px}
+.b300 .it span.tag{display:inline-block;width:auto;margin-top:0;font-size:11px;border-radius:8px;padding:1px 7px;margin-left:6px;background:rgba(80,120,220,.25)}
+.b300 .tm{background:#fff3cd;color:#5a4300!important;border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0;opacity:1!important}
+.b300 select.fi,.b300 textarea.fi{width:100%;margin-top:8px;color:inherit}
+html body:not(#fz) #kidBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}html body:not(#fz) #kidBar .kshopb{white-space:nowrap;margin-left:0;border:0;border-radius:12px;padding:5px 11px;font-size:13px;font-weight:600;color:#fff!important;background:linear-gradient(180deg,#6aa6ff,#2f6fe0);cursor:pointer}
+html body:not(#fz) #kReqToast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:100000;background:#1f4a8a;color:#fff!important;border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+</style><script id="b300js">
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=m=>{try{toast(m)}catch(_){}};
+const api=()=>window.__BK&&window.__BK.api;
+const uid=()=>{try{return api()&&api().uid()}catch(_){return null}};
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
+const rpc=async(n,a)=>{const sb=await window.__SB.client();if(!sb)throw new Error('off');const r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data};
+const missing=e=>/could not find|does not exist|schema cache|not found|404/i.test(String(e&&(e.message||e.details||e))||'');
+const R=c=>'R'+(c/100).toFixed(2).replace(/\.00$/,'');
+const CAT={books:'Books',school:'School supplies',educational:'Educational',art:'Art supplies',toys:'Toys & games',digital:'Digital'};
+const TM='<div class="tm">Test mode: no real money moves yet. Real payments will go through Paystack\'s secure page. No card or bank details are typed into Blend.</div>';
+const sheet=(t,b)=>openSheet('<h3>'+t+'</h3><div class="lb b298 b299 b300" style="padding:0 20px 20px">'+b+'</div>');
+const kid=()=>J('blend_kids',{on:false});
+const sname=id=>{try{const u=api().st.users;const x=u&&(u[id]||(u.find&&u.find(y=>y.id===id)));return x&&(x.name||x.displayName||x.username)||'Seller'}catch(_){return 'Seller'}};
+const ST={pending:'Waiting for your parent',approved:'Approved ✓',declined:'Not this time',expired:'Expired'};
+const fail=m=>{const e=$('#e300');e?e.textContent=m:say(m)};
+/* ---------- CHILD: Kids Shop buttons in the kids bar ---------- */
+const bars=()=>{const b=document.getElementById('kidBar');if(!b||b.querySelector('[data-s300="shop"]'))return;const k=kid();if(!k.on||k.src!=='server')return;b.insertAdjacentHTML('beforeend','<button class="kshopb" type="button" data-s300="shop">🛍 Kids Shop</button><button class="kshopb" type="button" data-s300="mine">📚 My stuff</button>')};
+new MutationObserver(bars).observe(document.body,{childList:true,subtree:true});
+async function shop(){sheet('🛍 Kids Shop',TM+'<p class="note">Loading…</p>');let l;try{l=await rpc('kidshop_list')}catch(e){sheet('🛍 Kids Shop','<p class="note">'+(missing(e)?'The Kids Shop is not set up yet.':'Could not load. Try again.')+'</p>');return}
+ const rows=(l||[]).map(i=>'<div class="it"><b>'+esc(i.title)+'</b><span class="tag">'+esc(CAT[i.category]||i.category)+'</span><span>'+esc(i.descr)+'</span><span>'+R(i.price_cents)+' · '+(i.kind==='digital'?'Digital':'Delivered by your parent')+'</span><button class="go" type="button" data-s300="req" data-id="'+esc(i.id)+'" data-t="'+esc(i.title)+'">Ask my parent</button></div>').join('');
+ sheet('🛍 Kids Shop',TM+(rows||'<p class="note">Nothing here yet. Check back soon.</p>'))}
+async function mine(){sheet('📚 My stuff','<p class="note">Loading…</p>');let l;try{l=await rpc('kid_my_requests')}catch(e){sheet('📚 My stuff','<p class="note">Could not load.</p>');return}
+ const rows=(l||[]).map(i=>'<div class="it"><b>'+esc(i.title)+'</b><span>'+R(i.price_cents)+' · '+esc(ST[i.status]||i.status)+'</span>'+(i.status==='approved'&&i.delivery_url&&/^https:\/\//.test(i.delivery_url)?'<a class="go" style="display:block;text-align:center;text-decoration:none;margin-top:8px" target="_blank" rel="noopener noreferrer" href="'+esc(i.delivery_url)+'">Open</a>':i.status==='approved'&&i.kind==='physical'?'<span>Your parent will arrange delivery.</span>':'')+'</div>').join('');
+ sheet('📚 My stuff',rows||'<p class="note">Nothing requested yet.</p>')}
+/* ---------- SELLER: submit an item; OWNER: review ---------- */
+const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-s300="sell"]'))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;
+ const mk=(a,i,t,sm)=>{const d=document.createElement('div');d.className='hmr';d.setAttribute('role','menuitem');d.tabIndex=0;d.dataset.s300=a;d.innerHTML='<span class="hi">'+i+'</span><span class="hmt"><b>'+t+'</b><small>'+sm+'</small></span>';g.appendChild(d)};
+ if(!kid().on)mk('sell','🛍','Sell in Kids Shop','Books, school and learning items for children');
+ if(owner)mk('review','✅','Review Kids Shop items','Owner only')};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+let owner=false,otry=0;
+const chk=async()=>{if(owner||otry>6||!uid())return;otry++;try{await rpc('kidshop_pending');owner=true}catch(_){}};setInterval(chk,7000);
+function sellForm(){sheet('Sell in Kids Shop',TM+'<p class="note">Only safe items for children: books, school and learning material, art supplies, age-appropriate toys. Every item is checked before it shows.</p><input class="fi" id="s_t" maxlength="80" placeholder="Item name"><textarea class="fi" id="s_d" maxlength="600" rows="3" placeholder="Short description"></textarea><input class="fi" id="s_p" inputmode="decimal" placeholder="Price in rand, e.g. 89" style="margin-top:8px"><select class="fi" id="s_c">'+Object.keys(CAT).map(k=>'<option value="'+k+'">'+CAT[k]+'</option>').join('')+'</select><select class="fi" id="s_k"><option value="digital">Digital (child gets a link)</option><option value="physical">Physical (parent arranges delivery)</option></select><input class="fi" id="s_u" maxlength="300" placeholder="Download link (digital items, https://…)" style="margin-top:8px"><div class="err" id="e300" role="alert"></div><button class="go" type="button" data-s300="submit">Send for review</button>')}
+async function review(){sheet('Review items','<p class="note">Loading…</p>');let l;try{l=await rpc('kidshop_pending')}catch(_){sheet('Review items','<p class="note">Not available.</p>');return}
+ sheet('Review items',(l||[]).map(i=>'<div class="it"><b>'+esc(i.title)+'</b><span class="tag">'+esc(CAT[i.category]||i.category)+'</span><span>'+esc(i.descr)+'</span><span>'+R(i.price_cents)+' · '+esc(i.kind)+' · by '+esc(sname(i.seller_id))+'</span>'+(i.delivery_url?'<span>'+esc(i.delivery_url)+'</span>':'')+'<button class="go" type="button" data-s300="ok" data-id="'+esc(i.id)+'">Approve</button><button class="pinb dng" type="button" data-s300="no" data-id="'+esc(i.id)+'">Reject</button></div>').join('')||'<p class="note">Nothing waiting.</p>')}
+/* ---------- PARENT: requests, limits, history ---------- */
+async function reqs(){sheet('Purchase requests',TM+'<p class="note">Loading…</p>');let l;try{l=await rpc('kid_requests_pending')}catch(_){sheet('Purchase requests','<p class="note">Could not load.</p>');return}
+ sheet('Purchase requests',TM+((l||[]).map(r=>'<div class="it"><b>'+esc(r.nick)+' wants: '+esc(r.title)+'</b><span>'+R(r.price_cents)+' (Blend fee '+R(r.fee_cents)+' included, paid by the seller) · '+(r.kind==='digital'?'Digital':'Physical, you arrange delivery')+'</span><span>Seller: '+esc(sname(r.seller_id))+'</span><button class="go" type="button" data-s300="yes" data-id="'+esc(r.id)+'">Approve (test mode)</button><button class="pinb" type="button" data-s300="dec" data-id="'+esc(r.id)+'">Decline</button></div>').join('')||'<p class="note">No requests waiting.</p>')+'<button class="pinb" type="button" data-kback="1">Back</button>')}
+async function limits(id){sheet('Spending limits','<p class="note">Loading…</p>');let l;try{l=await rpc('kid_limits_get',{p_kid:id})}catch(_){sheet('Spending limits','<p class="note">Could not load.</p>');return}
+ sheet('Spending limits',TM+'<p class="note">Spent this month: <b>'+R(l.spent_cents)+'</b></p><div class="lab">Monthly limit (rand)</div><input class="fi" id="l_m" inputmode="decimal" value="'+(l.monthly_cap_cents/100)+'"><div class="lab">Most for one item (rand)</div><input class="fi" id="l_x" inputmode="decimal" value="'+(l.max_item_cents/100)+'"><div class="err" id="e300" role="alert"></div><button class="go" type="button" data-s300="lsave" data-id="'+esc(id)+'">Save limits</button><button class="pinb" type="button" data-kopen="'+esc(id)+'">Back</button>')}
+async function hist(id){sheet('Purchases','<p class="note">Loading…</p>');let l;try{l=await rpc('kid_purchase_history',{p_kid:id})}catch(_){sheet('Purchases','<p class="note">Could not load.</p>');return}
+ sheet('Purchases',(l||[]).map(h=>'<div class="it"><b>'+esc(h.title)+'</b><span>'+R(h.price_cents)+' · '+esc(ST[h.status]||h.status)+(h.test?' · test':'')+'</span></div>').join('')||'<p class="note">No purchases yet.</p>');}
+/* add the new buttons into the b299 dashboard sheets */
+const addParent=()=>{const w=document.querySelector('.b299');if(!w)return;
+ const add=w.querySelector('[data-kadd]');if(add&&!w.querySelector('[data-s300="reqs"]')){add.insertAdjacentHTML('beforebegin','<button class="go" type="button" data-s300="reqs">🛍 Purchase requests<span id="s300n"></span></button>');rpc('kid_requests_pending').then(l=>{const n=(l||[]).length,e=$('#s300n');if(e&&n)e.textContent=' ('+n+')'}).catch(()=>{})}
+ const ed=w.querySelector('[data-kedit2]');if(ed&&!w.querySelector('[data-s300="lim"]')){const id=ed.dataset.kedit2;ed.insertAdjacentHTML('afterend','<button class="pinb" type="button" data-s300="lim" data-id="'+esc(id)+'">Spending limits</button><button class="pinb" type="button" data-s300="hist" data-id="'+esc(id)+'">Purchases</button>')}};
+new MutationObserver(addParent).observe(document.body,{childList:true,subtree:true});
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s300]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const a=b.dataset.s300,id=b.dataset.id;
+ if(a==='sell'){document.body.click();setTimeout(sellForm,60);return}
+ if(a==='review'){document.body.click();setTimeout(review,60);return}
+ if(a==='shop'){shop();return}if(a==='mine'){mine();return}if(a==='reqs'){reqs();return}if(a==='lim'){limits(id);return}if(a==='hist'){hist(id);return}
+ if(a==='req'){b.disabled=true;rpc('kid_request_create',{p_item:id}).then(()=>{say('Sent to your parent');mine()}).catch(er=>{b.disabled=false;say(String(er&&er.message||'Could not send'))});return}
+ if(a==='submit'){const p=Math.round(parseFloat(String(($('#s_p')||{}).value||'').replace(',','.'))*100);const t=(($('#s_t')||{}).value||'').trim();if(t.length<3){fail('Enter an item name.');return}if(!(p>=100&&p<=500000)){fail('Price must be between R1 and R5000.');return}const u=(($('#s_u')||{}).value||'').trim();if(u&&!/^https:\/\//.test(u)){fail('The link must start with https://');return}
+  b.disabled=true;rpc('kidshop_submit',{p_title:t,p_descr:($('#s_d')||{}).value||'',p_price:p,p_category:$('#s_c').value,p_kind:$('#s_k').value,p_url:u||null}).then(()=>{try{closeSheet()}catch(_){}say('Sent for review')}).catch(er=>{b.disabled=false;fail(String(er&&er.message||'Could not send'))});return}
+ if(a==='ok'||a==='no'){rpc('kidshop_review',{p_id:id,p_ok:a==='ok'}).then(()=>review()).catch(()=>say('Could not save'));return}
+ if(a==='yes'||a==='dec'){rpc('kid_request_decide',{p_id:id,p_ok:a==='yes'}).then(r=>{const M={approved:'Approved. It now shows in your child\'s My stuff.',declined:'Declined.',over_cap:'Over this month\'s limit. Change the limit first.',over_max:'More than the most allowed for one item. Change the limit first.',gone:'Already handled.',expired:'This request expired.'};say(M[r]||r);reqs()}).catch(()=>say('Could not save'));return}
+ if(a==='lsave'){const m=Math.round(parseFloat(String($('#l_m').value).replace(',','.'))*100),x=Math.round(parseFloat(String($('#l_x').value).replace(',','.'))*100);if(!(m>=0&&x>=0)){fail('Enter amounts in rand.');return}rpc('kid_limits_set',{p_kid:id,p_monthly:m,p_max:x}).then(()=>{say('Saved');limits(id)}).catch(()=>fail('Could not save.'));return}
+},true);
+/* ---------- parent alert for new requests ---------- */
+const told=new Set();let dead=false;
+const poll=async()=>{if(dead||!uid())return;let l;try{l=await rpc('kid_requests_pending')}catch(e){if(missing(e))dead=true;return}
+ const f=(l||[]).filter(x=>!told.has(x.id));if(!f.length)return;f.forEach(x=>told.add(x.id));const x=f[0];
+ const t=document.createElement('div');t.id='kReqToast';t.setAttribute('role','alert');t.innerHTML='🛍 <b>'+esc(x.nick)+'</b> wants to buy <b>'+esc(x.title)+'</b> ('+R(x.price_cents)+')'+(f.length>1?' +'+(f.length-1)+' more':'')+'<br><small>Tap to review</small>';t.onclick=()=>{t.remove();reqs()};document.body.appendChild(t);setTimeout(()=>t.remove(),9000)};
+setInterval(poll,45000);setTimeout(poll,11000);
 })();
 </script></body></html>
