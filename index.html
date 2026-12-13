@@ -14110,4 +14110,52 @@ document.addEventListener('click',e=>{const u=e.target.closest('#aiuse');if(u&&!
 new MutationObserver(()=>{const t=document.getElementById('newText');if(t&&!t.dataset.aiauto){t.dataset.aiauto='1';window.__AIAUTO=''}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style id="b292css">
+/* slimmer top blocks in Settings */
+html body:not(#fz) .hamenu .hmthm:not(#a):not(#b){padding:8px 14px!important;margin:4px 0 6px!important;border-radius:14px!important;min-height:0!important}
+html body:not(#fz) .hamenu .hmcard:not(#a):not(#b){padding:6px 10px!important;margin:4px 0 6px!important;border-radius:16px!important;min-height:0!important;gap:8px!important}
+html body:not(#fz) .hamenu .hmcard:not(#a):not(#b) .av,html body:not(#fz) .hamenu .hmcard:not(#a):not(#b) .hmav,html body:not(#fz) .hamenu .hmcard:not(#a):not(#b)>span:first-child{width:34px!important;height:34px!important;min-width:34px!important;font-size:15px!important;border-radius:10px!important}
+html body:not(#fz) .hamenu .hmthm .tsw{transform:scale(.88);transform-origin:right center}
+/* drop-down sections */
+html body .hamenu .hmsec[data-dd]:not(#a):not(#b){color:#eef2fa!important;-webkit-text-fill-color:#eef2fa!important;background:rgba(255,255,255,.12)!important}
+.hamenu .hmsec[data-dd]{display:flex!important;align-items:center;justify-content:space-between;cursor:pointer;margin:6px 0!important;padding:11px 14px!important;border-radius:14px;background:rgba(255,255,255,.07);color:inherit;font-size:14.5px!important;font-weight:700;letter-spacing:0;text-transform:none;-webkit-tap-highlight-color:transparent}
+.hamenu .hmsec[data-dd] i{font-style:normal;transition:transform .2s;opacity:.7}
+.hamenu .hmsec[data-dd][aria-expanded="true"] i{transform:rotate(180deg)}
+.hamenu .hmgrp.ddc{display:none!important}
+.b292 .go{width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:var(--grad);color:var(--accent-ink,#fff);font-weight:800;font-size:15px;cursor:pointer}
+.b292 .pinb{width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.b292 .note{color:var(--muted);font-size:14px;margin:8px 0;line-height:1.45}
+.deact-hide{display:none!important}
+</style>
+<script id="b292js">
+(function(){
+const say=m=>{try{toast(m)}catch(_){}};
+/* ---- collapsible Settings sections ---- */
+const dd=()=>{const m=document.querySelector('.hamenu');if(!m)return;m.querySelectorAll('.hmsec').forEach(s=>{if(s.dataset.dd)return;const t=(s.textContent||'').trim();const g=s.nextElementSibling;if(!t||!g||!g.classList.contains('hmgrp'))return;s.dataset.dd='1';s.setAttribute('role','button');s.tabIndex=0;s.setAttribute('aria-expanded','false');s.textContent='';const sp=document.createElement('span');sp.textContent=t;const ch=document.createElement('i');ch.setAttribute('aria-hidden','true');ch.textContent='▾';s.append(sp,ch);g.classList.add('ddc')})};
+new MutationObserver(()=>setTimeout(dd,120)).observe(document.body,{childList:true,subtree:true});
+const flip=s=>{const g=s.nextElementSibling;const open=s.getAttribute('aria-expanded')!=='true';s.setAttribute('aria-expanded',String(open));g&&g.classList.toggle('ddc',!open)};
+document.addEventListener('click',e=>{const s=e.target.closest('.hamenu .hmsec[data-dd]');if(s){e.preventDefault();e.stopPropagation();flip(s)}},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.hamenu .hmsec[data-dd]')){e.preventDefault();flip(e.target)}});
+/* ---- deactivate account ---- */
+const sheet=(t,b)=>openSheet('<h3>'+t+'</h3><div class="lb b292" style="padding:0 20px 20px">'+b+'</div>');
+const addRow=()=>{const d=document.querySelector('[data-bk=delacct]');if(!d||document.querySelector('[data-bk=deact]'))return;const r=document.createElement('button');r.className=d.className.replace('danger','').trim();r.dataset.bk='deact';r.innerHTML='<span class="t"><b>Deactivate my account</b><small>Hide everything for now. Come back any time within 90 days.</small></span>';d.parentNode.insertBefore(r,d)};
+new MutationObserver(addRow).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',async e=>{
+ const r=e.target.closest('[data-bk=deact]');if(r){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();sheet('Deactivate your account?','<p class="note">Your profile, posts and stories are hidden from everyone. Nothing is lost.</p><p class="note"><b>Sign in again within 90 days</b> and your account comes back exactly as it was. <b>After 90 days it is deleted for good</b>, including your posts and messages.</p><button class="go" data-dgo="1" type="button">Deactivate</button><button class="pinb" data-dno="1" type="button">Keep my account</button>');return}
+ if(e.target.closest('[data-dno]')){e.preventDefault();try{closeSheet()}catch(_){}return}
+ const g=e.target.closest('[data-dgo]');if(g){e.preventDefault();g.disabled=true;g.textContent='Working…';
+  try{const sb=await window.__SB.client();const a=window.__BK.api;const u=a.uid();const x=await sb.rpc('deactivate_my_account');if(x.error)throw x.error;
+   try{await a.col('users').doc(u).update({deact:Date.now()})}catch(_){}
+   try{await sb.auth.signOut()}catch(_){}location.reload()}
+  catch(_){g.disabled=false;g.textContent='Deactivate';say('Deactivating is not switched on yet')}}
+},true);
+/* ---- come back = reactivate ---- */
+let did=false;
+const back=async()=>{if(did)return;try{const a=window.__BK.api,u=a.uid();if(!u)return;const me=a.st.users&&a.st.users[u];if(!me||!me.deact)return;did=true;const sb=await window.__SB.client();await sb.rpc('reactivate_my_account');await a.col('users').doc(u).update({deact:0});say('Welcome back. Your account is active again.')}catch(_){}};
+setInterval(back,5000);
+/* ---- hide deactivated people's posts ---- */
+const hide=()=>{try{const us=window.__BK.api.st.users||{};document.querySelectorAll('article.post').forEach(a=>{const av=a.querySelector('.av[data-u]');const id=av&&av.dataset.u;if(!id||id.slice(0,2)!=='r_')return;const u=us[id.slice(2)];a.classList.toggle('deact-hide',!!(u&&u.deact))})}catch(_){}};
+let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;hide()},400)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
