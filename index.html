@@ -14072,7 +14072,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='301';
+const BUILD='302';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -14435,14 +14435,14 @@ const CAT={books:'Books',school:'School supplies',educational:'Educational',art:
 const TM='<div class="tm">Test mode: no real money moves yet. Real payments will go through Paystack\'s secure page. No card or bank details are typed into Blend.</div>';
 const sheet=(t,b)=>openSheet('<h3>'+t+'</h3><div class="lb b298 b299 b300" style="padding:0 20px 20px">'+b+'</div>');
 const kid=()=>J('blend_kids',{on:false});
-const sname=id=>{try{const u=api().st.users;const x=u&&(u[id]||(u.find&&u.find(y=>y.id===id)));return x&&(x.name||x.displayName||x.username)||'Seller'}catch(_){return 'Seller'}};
+const sname=id=>{try{const u=api().st.users;const x=u&&(u[id]||(u.find&&u.find(y=>y.id===id)));return x&&(x.n||x.name||x.displayName||x.username)||'Seller'}catch(_){return 'Seller'}};
 const ST={pending:'Waiting for your parent',approved:'Approved ✓',declined:'Not this time',expired:'Expired'};
 const fail=m=>{const e=$('#e300');e?e.textContent=m:say(m)};
 /* ---------- CHILD: Kids Shop buttons in the kids bar ---------- */
 const bars=()=>{const b=document.getElementById('kidBar');if(!b||b.querySelector('[data-s300="shop"]'))return;const k=kid();if(!k.on||k.src!=='server')return;b.insertAdjacentHTML('beforeend','<button class="kshopb" type="button" data-s300="shop">🛍 Kids Shop</button><button class="kshopb" type="button" data-s300="mine">📚 My stuff</button>')};
 new MutationObserver(bars).observe(document.body,{childList:true,subtree:true});
 async function shop(){sheet('🛍 Kids Shop',TM+'<p class="note">Loading…</p>');let l;try{l=await rpc('kidshop_list')}catch(e){sheet('🛍 Kids Shop','<p class="note">'+(missing(e)?'The Kids Shop is not set up yet.':'Could not load. Try again.')+'</p>');return}
- const rows=(l||[]).map(i=>'<div class="it"><b>'+esc(i.title)+'</b><span class="tag">'+esc(CAT[i.category]||i.category)+'</span><span>'+esc(i.descr)+'</span><span>'+R(i.price_cents)+' · '+(i.kind==='digital'?'Digital':'Delivered by your parent')+'</span><button class="go" type="button" data-s300="req" data-id="'+esc(i.id)+'" data-t="'+esc(i.title)+'">Ask my parent</button></div>').join('');
+ const rows=(l||[]).map(i=>'<div class="it"><b>'+esc(i.title)+'</b><span class="tag">'+esc(CAT[i.category]||i.category)+'</span><span>'+esc(i.descr)+'</span><span>'+R(i.price_cents)+' · '+(i.kind==='digital'?'Digital':'Delivered by your parent')+'</span><button class="go" type="button" data-s300="req" data-id="'+esc(i.id)+'" data-t="'+esc(i.title)+'">Ask my parent</button><button class="pinb" type="button" data-s300="rep" data-id="'+esc(i.id)+'">Report this item</button></div>').join('');
  sheet('🛍 Kids Shop',TM+(rows||'<p class="note">Nothing here yet. Check back soon.</p>'))}
 async function mine(){sheet('📚 My stuff','<p class="note">Loading…</p>');let l;try{l=await rpc('kid_my_requests')}catch(e){sheet('📚 My stuff','<p class="note">Could not load.</p>');return}
  const rows=(l||[]).map(i=>'<div class="it"><b>'+esc(i.title)+'</b><span>'+R(i.price_cents)+' · '+esc(ST[i.status]||i.status)+'</span>'+(i.status==='approved'&&i.delivery_url&&/^https:\/\//.test(i.delivery_url)?'<a class="go" style="display:block;text-align:center;text-decoration:none;margin-top:8px" target="_blank" rel="noopener noreferrer" href="'+esc(i.delivery_url)+'">Open</a>':i.status==='approved'&&i.kind==='physical'?'<span>Your parent will arrange delivery.</span>':'')+'</div>').join('');
@@ -14475,6 +14475,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-s300]');if
  if(a==='sell'){document.body.click();setTimeout(sellForm,60);return}
  if(a==='review'){document.body.click();setTimeout(review,60);return}
  if(a==='shop'){shop();return}if(a==='mine'){mine();return}if(a==='reqs'){reqs();return}if(a==='lim'){limits(id);return}if(a==='hist'){hist(id);return}
+ if(a==='rep'){rpc('kidshop_report',{p_item:id}).then(()=>{say('Thanks. We will check it.');b.closest('.it').remove()}).catch(()=>say('Could not send'));return}
  if(a==='req'){b.disabled=true;rpc('kid_request_create',{p_item:id}).then(()=>{say('Sent to your parent');mine()}).catch(er=>{b.disabled=false;say(String(er&&er.message||'Could not send'))});return}
  if(a==='submit'){const p=Math.round(parseFloat(String(($('#s_p')||{}).value||'').replace(',','.'))*100);const t=(($('#s_t')||{}).value||'').trim();if(t.length<3){fail('Enter an item name.');return}if(!(p>=100&&p<=500000)){fail('Price must be between R1 and R5000.');return}const u=(($('#s_u')||{}).value||'').trim();if(u&&!/^https:\/\//.test(u)){fail('The link must start with https://');return}
   b.disabled=true;rpc('kidshop_submit',{p_title:t,p_descr:($('#s_d')||{}).value||'',p_price:p,p_category:$('#s_c').value,p_kind:$('#s_k').value,p_url:u||null}).then(()=>{try{closeSheet()}catch(_){}say('Sent for review')}).catch(er=>{b.disabled=false;fail(String(er&&er.message||'Could not send'))});return}
@@ -14490,25 +14491,85 @@ const poll=async()=>{if(dead||!uid())return;let l;try{l=await rpc('kid_requests_
 setInterval(poll,45000);setTimeout(poll,11000);
 })();
 </script><style id="b301css">
-html body:not(#fz) .hamenu [data-b298],html body:not(#fz) .hamenu [data-b299],html body:not(#fz) .hamenu [data-s300]{display:none!important}
+html body:not(#fz) .hamenu [data-b298],html body:not(#fz) .hamenu [data-b299],html body:not(#fz) .hamenu [data-s300],html body:not(#fz) .hamenu [data-s302]{display:none!important}
 </style><script id="b301js">
 (function(){
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SEL={kids:'[data-b298]',parent:'[data-b299]',sell:'[data-s300="sell"]',review:'[data-s300="review"]'};
+const SEL={kids:'[data-b298]',parent:'[data-b299]',sell:'[data-s300="sell"]',review:'[data-s300="review"]',kpost:'[data-s302="kpost"]'};
 const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-b301]'))return;if(!m.querySelector(SEL.kids))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;
  const d=document.createElement('div');d.className='hmr';d.setAttribute('role','menuitem');d.tabIndex=0;d.dataset.b301='1';d.innerHTML='<span class="hi">👪</span><span class="hmt"><b>Family &amp; Kids</b><small>Kids mode, parent dashboard, Kids Shop</small></span>';g.appendChild(d)};
 new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
 const fire=sel=>{const t=document.createElement('div');t.className='hamenu';t.style.display='none';t.innerHTML='<div '+sel.slice(1,-1)+'></div>';document.body.appendChild(t);t.firstChild.click();setTimeout(()=>t.remove(),400)};
 const open=()=>{const m=document.querySelector('.hamenu');if(!m)return;
  const have=k=>!!m.querySelector(SEL[k]);
- const rows=[['kids','🧸','Kids mode','Set up or manage a child\'s safe account'],['parent','👪','Parent dashboard','See what your children watch, approve purchases'],['sell','🛍','Sell in Kids Shop','Books, school and learning items'],['review','✅','Review Kids Shop items','Owner only']].filter(r=>have(r[0]));
+ const rows=[['kids','🧸','Kids mode','Set up or manage a child\'s safe account'],['parent','👪','Parent dashboard','See what your children watch, approve purchases'],['sell','🛍','Sell in Kids Shop','Books, school and learning items'],['review','✅','Review Kids Shop items','Owner only'],['kpost','🧸','Review kid-friendly posts','Owner only']].filter(r=>have(r[0]));
  window.__b301=rows.map(r=>r[0]);
  document.body.click();
- setTimeout(()=>{openSheet('<h3>Family &amp; Kids</h3><div class="lb b298 b299" style="padding:0 20px 20px">'+rows.map(r=>'<div class="kc" role="button" tabindex="0" data-b301go="'+r[0]+'"><b>'+r[1]+' '+esc(r[2])+'</b><span>'+esc(r[3])+'</span></div>').join('')+'</div>')},80)};
+ setTimeout(()=>{openSheet('<h3>Family &amp; Kids</h3><div class="lb b298 b299" style="padding:0 20px 20px">'+rows.map(r=>'<div class="kc" role="button" tabindex="0" data-b301go="'+r[0]+'"><b>'+r[1]+' '+esc(r[2])+(r[0]==='parent'&&window.__b302n?' <span class="bd">'+window.__b302n+'</span>':'')+'</b><span>'+esc(r[3])+'</span></div>').join('')+'</div>')},80)};
 document.addEventListener('click',e=>{let b;
  if(b=e.target.closest('.hamenu [data-b301]')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open();return}
  if(b=e.target.closest('[data-b301go]')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const k=b.dataset.b301go;try{closeSheet()}catch(_){}setTimeout(()=>fire(SEL[k]),150);return}
 },true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-b301go]')){e.preventDefault();e.target.closest('[data-b301go]').click()}},true);
+})();
+</script><style id="b302css">
+html body:not(#fz) article.post .kidrep{display:block;margin:6px 12px 10px auto;background:none;border:0;font-size:12px;color:inherit!important;opacity:.7;cursor:pointer}
+html.k-srv body:not(#fz) article.post:not([data-kok]){display:none!important}
+html body:not(#fz) .b302 .pv{font-size:13px;white-space:pre-wrap;margin:4px 0}
+</style><script id="b302js">
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=m=>{try{toast(m)}catch(_){}};
+const api=()=>window.__BK&&window.__BK.api;
+const uid=()=>{try{return api()&&api().uid()}catch(_){return null}};
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
+const rpc=async(n,a)=>{const sb=await window.__SB.client();if(!sb)throw new Error('off');const r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data};
+const missing=e=>/could not find|does not exist|schema cache|not found|404/i.test(String(e&&(e.message||e.details||e))||'');
+const kid=()=>J('blend_kids',{on:false});
+const kidsServer=()=>{const k=kid();return !!(k.on&&k.src==='server'&&uid())};
+const sheet=(t,b)=>openSheet('<h3>'+t+'</h3><div class="lb b298 b299 b302" style="padding:0 20px 20px">'+b+'</div>');
+/* ---------- 1. only posts the owner approved reach children ---------- */
+let APP=null,HID=new Set(),got=0;
+const loadApp=async()=>{if(!kidsServer())return;try{APP=new Set(await rpc('kidpost_approved'));got=1}catch(e){if(!APP)APP=new Set()}filt()};
+setInterval(()=>{if(kidsServer()&&(!got||Date.now()%45000<5000))loadApp()},5000);setTimeout(loadApp,3000);
+const flag=()=>{const k=kid();document.documentElement.classList.toggle('k-srv',!!(k.on&&k.src==='server'))};flag();setInterval(flag,2000);
+const filt=()=>{flag();if(!kidsServer())return;const fe=document.getElementById('homeBody');
+ document.querySelectorAll('article.post').forEach(a=>{const id=a.getAttribute('data-pid');const ok=a.hasAttribute('data-kid')&&APP&&APP.has(id)&&!HID.has(id);if(ok)a.setAttribute('data-kok','1');else a.removeAttribute('data-kok');
+  if(ok&&!a.querySelector('.kidrep')){const b=document.createElement('button');b.type='button';b.className='kidrep';b.textContent='⚑ Report';b.dataset.pid=id;a.appendChild(b)}});
+ if(!fe)return;const vis=[...fe.querySelectorAll('article.post')].some(a=>a.hasAttribute('data-kok'));let e=document.getElementById('kidEmpty');
+ if(!vis&&!e){e=document.createElement('div');e.id='kidEmpty';e.className='kidempty';e.innerHTML='<b>🧸 Nothing here yet</b><span>Kid-friendly posts will show up here. Ask a parent to check the topics.</span>';fe.appendChild(e)}else if(vis&&e)e.remove()};
+let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{filt()}catch(_){}},450)}).observe(document.body,{childList:true,subtree:true});
+setInterval(()=>{try{filt()}catch(_){}},1500);
+/* ---------- 2. parent code needed again for sign out / delete / deactivate ---------- */
+const PROT='[data-hm="out"],[data-hm="del"],[data-hm="deactx"],[data-bk="delacct"],[data-bk="deact"]';
+let okUntil=0;
+window.addEventListener('click',e=>{if(!kidsServer())return;const el=e.target.closest(PROT);if(!el||Date.now()<okUntil)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ sheet('Parent code needed','<p class="note">Enter the parent code to sign out or change this account.</p><input class="fi" id="p302" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Parent code"><div class="err" id="e302" role="alert"></div><button class="go" type="button" data-s302="pin">Continue</button><button class="pinb" type="button" data-s302="x">Cancel</button>');
+ window.__p302=el},true);
+/* ---------- 3. owner reviews kid-friendly posts ---------- */
+let owner=false,otry=0;
+const chk=async()=>{if(owner||otry>6||!uid())return;otry++;try{await rpc('kidpost_decisions');owner=true}catch(_){}};setInterval(chk,7000);
+const put=()=>{const m=document.querySelector('.hamenu');if(!m||!owner||m.querySelector('[data-s302="kpost"]'))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;const d=document.createElement('div');d.className='hmr';d.dataset.s302='kpost';d.textContent='Review kid-friendly posts';g.appendChild(d)};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+async function review(){sheet('Kid-friendly posts','<p class="note">Loading…</p>');let d;try{d=await rpc('kidpost_decisions')}catch(_){sheet('Kid-friendly posts','<p class="note">Not available. Has mon13 been run?</p>');return}
+ let P=[];try{P=(api().st.posts||[]).filter(p=>p&&p.kid)}catch(_){}
+ const dec=d.decided||{},rep=d.reports||{};
+ const nm=p=>{try{return api().nameOf(p.uid||p.u)||''}catch(_){return ''}};
+ const rows=P.map(p=>({p,st:dec[p.id]||'pending',r:rep[p.id]||0})).filter(x=>x.st==='pending'||x.r>0).sort((a,b)=>(b.r-a.r)||0);
+ sheet('Kid-friendly posts',(rows.map(x=>'<div class="kc"><b>'+esc(nm(x.p))+' · '+esc(x.p.kid)+(x.r?'<span class="bd">'+x.r+' report'+(x.r>1?'s':'')+'</span>':'')+'</b><div class="pv">'+esc(String(x.p.text||x.p.t||'(picture or video)').slice(0,300))+'</div><button class="go" type="button" data-s302="ok" data-id="'+esc(x.p.id)+'" data-t="'+esc(x.p.kid)+'">Approve for kids</button><button class="pinb dng" type="button" data-s302="no" data-id="'+esc(x.p.id)+'" data-t="'+esc(x.p.kid)+'">Reject</button></div>').join('')||'<p class="note">Nothing waiting. Only posts your app has loaded are listed here.</p>'))}
+document.addEventListener('click',e=>{let b;
+ if(b=e.target.closest('.kidrep')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const id=b.dataset.pid;HID.add(id);filt();rpc('kidpost_report',{p_id:id}).then(()=>say('Thanks. A grown-up will check it.')).catch(()=>{});return}
+ b=e.target.closest('[data-s302]');if(!b)return;const a=b.dataset.s302;
+ if(a==='kpost'){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();document.body.click();setTimeout(review,60);return}
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ if(a==='ok'||a==='no'){rpc('kidpost_review',{p_id:b.dataset.id,p_topic:b.dataset.t,p_ok:a==='ok'}).then(()=>review()).catch(()=>say('Could not save'));return}
+ if(a==='x'){try{closeSheet()}catch(_){}return}
+ if(a==='pin'){(async()=>{const v=(($('#p302')||{}).value||'');try{const ok=await rpc('kid_verify',{p_pin:v});if(ok!==true)throw 0;okUntil=Date.now()+60000;try{closeSheet()}catch(_){}const el=window.__p302;setTimeout(()=>{if(el&&el.isConnected)el.click();else say('Code accepted. Tap it again.')},250)}catch(_){const er=$('#e302');er&&(er.textContent='That code is not right, or too many tries.')}})()}
+},true);
+/* ---------- 4. counts for the parent (menu badge) ---------- */
+const cnt=async()=>{if(!uid())return;try{const [a,r]=await Promise.all([rpc('kid_alerts_unread'),rpc('kid_requests_pending')]);window.__b302n=((a||[]).length||0)+((r||[]).length||0)}catch(_){}};
+setInterval(cnt,60000);setTimeout(cnt,10000);
 })();
 </script></body></html>
