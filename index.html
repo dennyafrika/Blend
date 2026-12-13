@@ -6817,7 +6817,7 @@ function feedSync(){
  keep.forEach(p=>{
   const mineP=p.uid===uid,key=mineP?'me':rid(p.uid),idl=rid(p.id);
   if(!mineP){P[key]=P[key]||{n:nameOf(p.uid),h:hOf(p.uid),c:hue(p.uid)};P[key].n=nameOf(p.uid);P[key].h=hOf(p.uid)}
-  const o={id:idl,u:key,type:(p.vid?'video':p.img?'photo':'text'),t:rel(p.ts),text:p.text,c:hue(p.uid),likes:lk[p.id]||0,cc:st.comments.filter(c=>c.pid===p.id).length,rp:st.posts.filter(x=>x.q&&x.q.pid===p.id).length,q:p.q||null,co:p.co||[],comments:[],remote:true,doc:p.id,look:p.look||undefined,ai:p.ai===true||undefined,aiEnh:p.aiEnh===true||undefined,vf:p.vf||undefined,bg:p.bg,music:p.music,img:p.img,noCap:p.noCap,ts:p.tsx||undefined,mix:p.mix||undefined,media:(p.imgs&&p.imgs.length>1)?p.imgs.map(i=>({k:'p',img:i})):undefined};
+  const o={id:idl,u:key,type:(p.vid?'video':p.img?'photo':'text'),t:rel(p.ts),text:p.text,c:hue(p.uid),likes:lk[p.id]||0,cc:st.comments.filter(c=>c.pid===p.id).length,rp:st.posts.filter(x=>x.q&&x.q.pid===p.id).length,q:p.q||null,co:p.co||[],comments:[],remote:true,doc:p.id,look:p.look||undefined,ai:p.ai===true||undefined,aiEnh:p.aiEnh===true||undefined,vf:p.vf||undefined,poll:Array.isArray(p.poll)?p.poll:undefined,bg:p.bg,music:p.music,img:p.img,noCap:p.noCap,ts:p.tsx||undefined,mix:p.mix||undefined,media:(p.imgs&&p.imgs.length>1)?p.imgs.map(i=>({k:'p',img:i})):undefined};
   if(p.vid){o.vfile={url:p.vid.u,name:p.vid.name};o.len=p.vid.len||'';o.media=(p.mset&&p.mset.length>1)?p.mset.map(x=>x.k==='p'?{k:'p',img:x.img}:{k:'v',url:x.u,name:x.name,trim:x.trim||undefined,crop:x.crop||undefined,ovl:x.ovl||undefined}):[{k:'v',url:p.vid.u,name:p.vid.name,trim:p.vid.trim||undefined,crop:p.vid.crop||undefined,ovl:p.vid.ovl||undefined}];o.mix=p.vid.mix||p.mix||undefined}
   if(mineP)synced.add(p.id),known.set('p'+p.id,p.text);
   add.push(o)
@@ -13901,6 +13901,55 @@ const tidy=()=>{const m=document.querySelector('.hamenu');if(!m||m.dataset.tidy)
  m.dataset.tidy='1';let after=g;
  SEC.forEach(s=>{const els=s[1].map(q=>m.querySelector(q)).filter(Boolean);if(!els.length)return;const lab=document.createElement('div');lab.className='hmsec';lab.textContent=s[0];const ng=document.createElement('div');ng.className=g.className;els.forEach(e=>ng.appendChild(e));after.insertAdjacentElement('afterend',lab);lab.insertAdjacentElement('afterend',ng);after=ng})};
 new MutationObserver(()=>setTimeout(tidy,80)).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="b285css">
+.pollb{margin:8px 0}
+.pollb .padd{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+.pollb .pin{display:block;width:100%;margin:6px 0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-size:16px}
+.pollx{margin:10px 0 4px;display:grid;gap:7px}
+.pollx .po{position:relative;overflow:hidden;text-align:left;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.pollx .po i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--ac,#5ab4ff) 26%,transparent);transition:width .4s;z-index:0}
+.pollx .po span,.pollx .po b{position:relative;z-index:1}
+.pollx .po[aria-pressed="true"]{border-color:var(--ac,#5ab4ff)}
+.pollx small{color:var(--muted);font-size:12.5px}
+.sumx{margin:0 16px 14px;padding:12px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.sumx button{margin-top:8px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+</style>
+<script id="b285js">
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- polls: composer ---------- */
+let opts=null;
+const _v=window.__VFS||(()=>({}));
+window.__VFS=()=>({..._v(),...(opts&&opts.filter(x=>x.trim()).length>=2?{poll:opts.map(x=>x.trim().slice(0,60)).filter(Boolean).slice(0,4)}:{})});
+const build=t=>{if(t.dataset.pl)return;t.dataset.pl='1';opts=null;const d=document.createElement('div');d.className='pollb';d.innerHTML='<button type="button" class="padd" data-pladd="1">＋ Add a poll</button><div class="pbody" hidden></div>';t.insertAdjacentElement('afterend',d)};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-pladd]');if(a){e.preventDefault();const b=a.parentNode.querySelector('.pbody');if(opts){opts=null;b.hidden=true;b.innerHTML='';a.textContent='＋ Add a poll';return}
+  opts=['',''];b.hidden=false;b.innerHTML=ins();a.textContent='Remove poll';return}
+ const m=e.target.closest('[data-plmore]');if(m){e.preventDefault();if(opts.length<4){opts.push('');m.parentNode.innerHTML=ins()}return}
+},true);
+const ins=()=>opts.map((x,i)=>'<input class="pin" data-pi="'+i+'" maxlength="60" placeholder="Option '+(i+1)+'" value="'+esc(x)+'" aria-label="Poll option '+(i+1)+'">').join('')+(opts.length<4?'<button type="button" class="padd" data-plmore="1">＋ Another option</button>':'');
+document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('[data-pi]');if(i&&opts)opts[+i.dataset.pi]=i.value},true);
+/* ---------- polls: viewing + voting ---------- */
+const cache={};
+const api=()=>window.__BK&&window.__BK.api;
+async function counts(pid){const a=api();if(!a)return null;const s=await a.col('pollv').where('pid','==',pid).get();const n=[0,0,0,0];let mine=-1;const me=a.uid&&a.uid();s.docs.forEach(d=>{const x=d.data();if(x&&x.i>=0&&x.i<4){n[x.i]++;if(d.id===pid+'_'+me)mine=x.i}});return cache[pid]={n,mine}}
+function paint(el){const pid=el.dataset.pid,c=cache[pid];const tot=c?c.n.reduce((x,y)=>x+y,0):0;el.querySelectorAll('.po').forEach((b,i)=>{const p=c&&tot?Math.round(c.n[i]/tot*100):0;b.querySelector('i').style.width=(c&&c.mine>=0?p:0)+'%';b.querySelector('b').textContent=c&&c.mine>=0?p+'%':'';b.setAttribute('aria-pressed',String(c&&c.mine===i))});const s=el.querySelector('small');if(s)s.textContent=c?(tot+(tot===1?' vote':' votes')+(c.mine<0?' · tap to vote':'')):''}
+async function load(el){if(el.dataset.ld)return;el.dataset.ld='1';try{await counts(el.dataset.pid)}catch(_){}paint(el)}
+const scan=()=>document.querySelectorAll('.pollx[data-pid]').forEach(load);
+let q=0;new MutationObserver(()=>{const t=$('#newText');if(t)build(t);if(q)return;q=setTimeout(()=>{q=0;scan()},250)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',async e=>{const b=e.target.closest('.pollx .po');if(!b)return;e.preventDefault();e.stopPropagation();const el=b.closest('.pollx'),pid=el.dataset.pid,a=api();if(!a||!pid||pid==='undefined'){try{toast('Voting opens once your post is shared')}catch(_){}return}
+ let u;try{u=a.uid()}catch(_){}if(!u){try{toast('Sign in to vote')}catch(_){}return}
+ const i=+b.dataset.i;try{await a.col('pollv').doc(pid+'_'+u).set({pid,i,ts:a.now()});await counts(pid);paint(el)}catch(_){try{toast('Could not save your vote')}catch(__){}}},true);
+const _ph=postHTML;postHTML=function(p){let s=_ph(p);if(!p||!Array.isArray(p.poll)||p.poll.length<2)return s;const k=s.lastIndexOf('</article>');if(k<0)return s;const h='<div class="pollx" role="group" aria-label="Poll" data-pid="'+esc(p.id||'')+'">'+p.poll.slice(0,4).map((o,i)=>'<button type="button" class="po" data-i="'+i+'" aria-pressed="false"><i></i><span>'+esc(o)+'</span><b></b></button>').join('')+'<small></small></div>';return s.slice(0,k)+h+s.slice(k)};
+/* ---------- stream summary: chat count + copy ---------- */
+let chat=0;setInterval(()=>{const c=$('#lvChat');if(c)chat=Math.max(chat,c.querySelectorAll('.lm:not(.sys)').length)},2000);
+const _el=window.endLive;
+new MutationObserver(()=>{const p=[...document.querySelectorAll('.lb')].find(x=>/You were streaming for/.test(x.textContent));if(!p||p.querySelector('.sumx'))return;
+ const txt=p.textContent.replace(/\s+/g,' ').trim();const d=document.createElement('div');d.className='sumx';d.innerHTML='<b>Chat messages: '+chat+'</b><br><button type="button" data-sumcp="1">Copy summary</button>';p.insertBefore(d,p.firstChild);chat=0;
+ d.querySelector('button').onclick=()=>{const t='My Blend stream: '+txt.replace(/Done.*$/,'').slice(0,300);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Summary copied')).catch(()=>toast('Could not copy'))}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
