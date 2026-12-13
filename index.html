@@ -13904,6 +13904,10 @@ new MutationObserver(()=>setTimeout(tidy,80)).observe(document.body,{childList:t
 })();
 </script>
 <style id="b285css">
+
+.fbtools2 [data-pladd][aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ac,#5ab4ff),0 0 10px color-mix(in srgb,var(--ac,#5ab4ff) 45%,transparent)}
+html body:not(#fz) .fbtools2:not(#a):not(#b){zoom:.84;gap:4px!important;max-width:none!important}
+.fbtools2 [data-pladd] svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .pollb{margin:8px 0}
 .pollb .padd{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
 .pollb .pin{display:block;width:100%;margin:6px 0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-size:16px}
@@ -13924,10 +13928,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let opts=null;
 const _v=window.__VFS||(()=>({}));
 window.__VFS=()=>({..._v(),...(opts&&opts.filter(x=>x.trim()).length>=2?{poll:opts.map(x=>x.trim().slice(0,60)).filter(Boolean).slice(0,4)}:{})});
-const build=t=>{if(t.dataset.pl)return;t.dataset.pl='1';opts=null;const d=document.createElement('div');d.className='pollb';d.innerHTML='<button type="button" class="padd" data-pladd="1">＋ Add a poll</button><div class="pbody" hidden></div>';t.insertAdjacentElement('afterend',d)};
+const build=t=>{if(t.dataset.pl)return;t.dataset.pl='1';opts=null;const d=document.createElement('div');d.className='pollb';d.innerHTML='<div class="pbody" hidden></div>';t.insertAdjacentElement('afterend',d)};
+const tool=()=>{const bar=document.querySelector('.fbtools2');if(!bar||bar.querySelector('[data-pladd]'))return;const cap=bar.querySelector('[data-t2=cap]');const c=document.createElement('button');c.type='button';c.className='tb2';c.dataset.pladd='1';c.setAttribute('aria-label','Add a poll');c.setAttribute('aria-pressed',String(!!opts));c.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>';(cap&&cap.nextSibling?cap.parentNode.insertBefore(c,cap.nextSibling):bar.appendChild(c))};
 document.addEventListener('click',e=>{
- const a=e.target.closest('[data-pladd]');if(a){e.preventDefault();const b=a.parentNode.querySelector('.pbody');if(opts){opts=null;b.hidden=true;b.innerHTML='';a.textContent='＋ Add a poll';return}
-  opts=['',''];b.hidden=false;b.innerHTML=ins();a.textContent='Remove poll';return}
+ const a=e.target.closest('[data-pladd]');if(a){e.preventDefault();e.stopPropagation();const b=document.querySelector('.pollb .pbody');if(!b)return;if(opts){opts=null;b.hidden=true;b.innerHTML='';a.setAttribute('aria-pressed','false');a.classList.remove('on');return}
+  opts=['',''];b.hidden=false;b.innerHTML=ins();a.setAttribute('aria-pressed','true');a.classList.add('on');const f=b.querySelector('input');if(f)f.focus();return}
  const m=e.target.closest('[data-plmore]');if(m){e.preventDefault();if(opts.length<4){opts.push('');m.parentNode.innerHTML=ins()}return}
 },true);
 const ins=()=>opts.map((x,i)=>'<input class="pin" data-pi="'+i+'" maxlength="60" placeholder="Option '+(i+1)+'" value="'+esc(x)+'" aria-label="Poll option '+(i+1)+'">').join('')+(opts.length<4?'<button type="button" class="padd" data-plmore="1">＋ Another option</button>':'');
@@ -13939,7 +13944,7 @@ async function counts(pid){const a=api();if(!a)return null;const s=await a.col('
 function paint(el){const pid=el.dataset.pid,c=cache[pid];const tot=c?c.n.reduce((x,y)=>x+y,0):0;el.querySelectorAll('.po').forEach((b,i)=>{const p=c&&tot?Math.round(c.n[i]/tot*100):0;b.querySelector('i').style.width=(c&&c.mine>=0?p:0)+'%';b.querySelector('b').textContent=c&&c.mine>=0?p+'%':'';b.setAttribute('aria-pressed',String(c&&c.mine===i))});const s=el.querySelector('small');if(s)s.textContent=c?(tot+(tot===1?' vote':' votes')+(c.mine<0?' · tap to vote':'')):''}
 async function load(el){if(el.dataset.ld)return;el.dataset.ld='1';try{await counts(el.dataset.pid)}catch(_){}paint(el)}
 const scan=()=>document.querySelectorAll('.pollx[data-pid]').forEach(load);
-let q=0;new MutationObserver(()=>{const t=$('#newText');if(t)build(t);if(q)return;q=setTimeout(()=>{q=0;scan()},250)}).observe(document.body,{childList:true,subtree:true});
+let q=0;new MutationObserver(()=>{const t=$('#newText');if(t)build(t);tool();if(q)return;q=setTimeout(()=>{q=0;scan()},250)}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',async e=>{const b=e.target.closest('.pollx .po');if(!b)return;e.preventDefault();e.stopPropagation();const el=b.closest('.pollx'),pid=el.dataset.pid,a=api();if(!a||!pid||pid==='undefined'){try{toast('Voting opens once your post is shared')}catch(_){}return}
  let u;try{u=a.uid()}catch(_){}if(!u){try{toast('Sign in to vote')}catch(_){}return}
  const i=+b.dataset.i;try{await a.col('pollv').doc(pid+'_'+u).set({pid,i,ts:a.now()});await counts(pid);paint(el)}catch(_){try{toast('Could not save your vote')}catch(__){}}},true);
