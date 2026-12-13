@@ -14053,4 +14053,46 @@ document.addEventListener('click',e=>{
 },true);
 })();
 </script>
+<style id="b289css">
+#offb{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:99999;padding:8px 16px;border-radius:999px;background:#1c2438;color:#fff;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#offb[hidden]{display:none}
+html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!important;outline-offset:2px!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.b289 .go{width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:var(--grad);color:var(--accent-ink,#fff);font-weight:800;font-size:15px;cursor:pointer}
+.b289 textarea{width:100%;min-height:90px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);padding:12px;font-size:16px;font-family:inherit}
+.b289 .note{color:var(--muted);font-size:13px;margin:8px 0}
+</style>
+<script id="b289js">
+(function(){
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
+const say=m=>{try{toast(m)}catch(_){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BUILD='289';
+/* ---------- offline banner ---------- */
+const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
+const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
+addEventListener('offline',net);addEventListener('online',net);net();
+/* ---------- error log for testing ---------- */
+const LOG=[];const keep=m=>{LOG.push(new Date().toISOString().slice(11,19)+' '+String(m).slice(0,160));if(LOG.length>15)LOG.shift()};
+addEventListener('error',e=>keep(e.message));addEventListener('unhandledrejection',e=>keep('promise: '+(e.reason&&e.reason.message||e.reason)));
+function report(){const info=['Blend build '+BUILD,navigator.userAgent,'Screen '+screen.width+'x'+screen.height+' @'+(devicePixelRatio||1),'Memory '+(navigator.deviceMemory||'?')+' GB, cores '+(navigator.hardwareConcurrency||'?'),'Online '+navigator.onLine,'Errors:'].concat(LOG.length?LOG:['none']).join('\n');
+ openSheet('<h3>Report a problem</h3><div class="lb b289" style="padding:0 20px 20px"><p class="note">Tell us what went wrong. We add your phone details automatically. Nothing is sent until you share it.</p><textarea id="rpt" maxlength="800" placeholder="What happened?" aria-label="What happened"></textarea><button class="go" data-rpcp="1" type="button">Copy report</button></div>');
+ window.__RPI=info}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.hamenu [data-b289]');if(r){e.preventDefault();e.stopPropagation();document.body.click();setTimeout(report,60);return}
+ const c=e.target.closest('[data-rpcp]');if(c){e.preventDefault();const t=((document.getElementById('rpt')||{}).value||'')+'\n\n'+window.__RPI;if(navigator.share){navigator.share({text:t}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>say('Report copied')).catch(()=>say('Could not copy'))}}
+},true);
+const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-b289]'))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;const d=document.createElement('div');d.className='hmr';d.setAttribute('role','menuitem');d.tabIndex=0;d.dataset.b289='1';d.innerHTML='<span class="hi">⚑</span><span class="hmt"><b>Report a problem</b><small>Send us what went wrong</small></span>';g.appendChild(d)};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+/* ---------- sync folders, pin, muted words across devices ---------- */
+const KEYS=['blend_folders','blend_pin','blend_mute'];
+const api=()=>window.__BK&&window.__BK.api;
+let last='',busy=false;
+const snap=()=>{const o={};KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o[k]=v}catch(_){}});return JSON.stringify(o)};
+async function pull(){const a=api();let u;try{u=a&&a.uid&&a.uid()}catch(_){}if(!u||busy)return;busy=true;try{const d=await a.col('prefs2').doc(u).get();if(d&&d.exists){const x=d.data()||{};const mine=Number(localStorage.getItem('blend_p2ts')||0);if((x.ts||0)>mine&&x.v){const o=JSON.parse(x.v);KEYS.forEach(k=>{if(k in o)localStorage.setItem(k,o[k]);else localStorage.removeItem(k)});localStorage.setItem('blend_p2ts',String(x.ts));last=snap();try{window.renderMe&&renderMe()}catch(_){}}}}catch(_){}busy=false;last=last||snap()}
+async function push(){const a=api();let u;try{u=a&&a.uid&&a.uid()}catch(_){}if(!u||busy)return;const s=snap();if(s===last)return;busy=true;try{const ts=Date.now();await a.col('prefs2').doc(u).set({v:s,ts});localStorage.setItem('blend_p2ts',String(ts));last=s}catch(_){}busy=false}
+setTimeout(pull,5000);setInterval(push,8000);
+window.__P2={pull,push};
+})();
+</script>
 </body></html>
