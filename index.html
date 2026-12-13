@@ -13952,4 +13952,24 @@ new MutationObserver(()=>{const p=[...document.querySelectorAll('.lb')].find(x=>
  d.querySelector('button').onclick=()=>{const t='My Blend stream: '+txt.replace(/Done.*$/,'').slice(0,300);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Summary copied')).catch(()=>toast('Could not copy'))}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style id="b286css">
+html body:not(#fz) .vsw:not(#a):not(#b) button:not(#a):not(#b){padding:5px 14px!important;border-radius:999px!important;font-size:17px!important;letter-spacing:0!important;border:1.5px solid rgba(255,255,255,.28)!important;background:rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff!important;opacity:.7!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important}
+html body:not(#fz) .vsw:not(#a):not(#b) button[aria-pressed="true"]:not(#a):not(#b){opacity:1!important;background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#5ab4ff) 70%,#fff),color-mix(in srgb,var(--ac,#5ab4ff) 85%,#000))!important;border-color:rgba(255,255,255,.8)!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 14px color-mix(in srgb,var(--ac,#5ab4ff) 55%,transparent)!important}
+#pgce .pgb{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:12px 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#5ab4ff) 70%,#fff),color-mix(in srgb,var(--ac,#5ab4ff) 85%,#000));color:#fff;font-weight:800;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 18px color-mix(in srgb,var(--ac,#5ab4ff) 50%,transparent)}
+#pgce .pgi{font-size:44px;line-height:1}
+#pgce p{opacity:1!important;color:#e8e8ee}
+#pgce>div>span{padding:5px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);font-size:17px}
+#pgce>div>span:not([data-a]){background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#5ab4ff) 70%,#fff),color-mix(in srgb,var(--ac,#5ab4ff) 85%,#000));border-color:rgba(255,255,255,.8)}
+/* lighter mode for weak phones: no blur, no endless animation */
+html.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite *,html.lite *::before,html.lite *::after{animation-iteration-count:1!important;transition-duration:.01s!important}
+</style>
+<script id="b286js">
+(function(){
+try{const m=navigator.deviceMemory,c=navigator.hardwareConcurrency;if((m&&m<=2)||(c&&c<=2))document.documentElement.classList.add('lite')}catch(_){}
+const fix=()=>{const p=document.querySelector('#pgce p');if(!p||p.dataset.f)return;p.dataset.f='1';p.innerHTML='<span class="pgi" aria-hidden="true">🎬</span><br>No clips yet.<br><small style="opacity:.75">Short videos from people will show up here.</small><br><button type="button" class="pgb" data-pgb="1">＋ Post a clip</button>'};
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-pgb]'))return;e.preventDefault();const root=document.getElementById('s-videos')||document;const b=[...root.querySelectorAll('button')].find(x=>x.offsetParent&&/^\W*clip$/i.test(x.textContent.trim()));if(b)b.click();else try{toast('Tap “+ Clip” at the top')}catch(_){}},true);
+})();
+</script>
 </body></html>
