@@ -6817,7 +6817,7 @@ function feedSync(){
  keep.forEach(p=>{
   const mineP=p.uid===uid,key=mineP?'me':rid(p.uid),idl=rid(p.id);
   if(!mineP){P[key]=P[key]||{n:nameOf(p.uid),h:hOf(p.uid),c:hue(p.uid)};P[key].n=nameOf(p.uid);P[key].h=hOf(p.uid)}
-  const o={id:idl,u:key,type:(p.vid?'video':p.img?'photo':'text'),t:rel(p.ts),text:p.text,c:hue(p.uid),likes:lk[p.id]||0,cc:st.comments.filter(c=>c.pid===p.id).length,rp:st.posts.filter(x=>x.q&&x.q.pid===p.id).length,q:p.q||null,co:p.co||[],comments:[],remote:true,doc:p.id,look:p.look||undefined,ai:p.ai===true||undefined,aiEnh:p.aiEnh===true||undefined,vf:p.vf||undefined,poll:Array.isArray(p.poll)?p.poll:undefined,bg:p.bg,music:p.music,img:p.img,noCap:p.noCap,ts:p.tsx||undefined,mix:p.mix||undefined,media:(p.imgs&&p.imgs.length>1)?p.imgs.map(i=>({k:'p',img:i})):undefined};
+  const o={id:idl,u:key,type:(p.vid?'video':p.img?'photo':'text'),t:rel(p.ts),text:p.text,c:hue(p.uid),likes:lk[p.id]||0,cc:st.comments.filter(c=>c.pid===p.id).length,rp:st.posts.filter(x=>x.q&&x.q.pid===p.id).length,q:p.q||null,co:p.co||[],comments:[],remote:true,doc:p.id,look:p.look||undefined,ai:p.ai===true||undefined,aiEnh:p.aiEnh===true||undefined,vf:p.vf||undefined,poll:Array.isArray(p.poll)?p.poll:undefined,kid:typeof p.kid==='string'?p.kid:undefined,bg:p.bg,music:p.music,img:p.img,noCap:p.noCap,ts:p.tsx||undefined,mix:p.mix||undefined,media:(p.imgs&&p.imgs.length>1)?p.imgs.map(i=>({k:'p',img:i})):undefined};
   if(p.vid){o.vfile={url:p.vid.u,name:p.vid.name};o.len=p.vid.len||'';o.media=(p.mset&&p.mset.length>1)?p.mset.map(x=>x.k==='p'?{k:'p',img:x.img}:{k:'v',url:x.u,name:x.name,trim:x.trim||undefined,crop:x.crop||undefined,ovl:x.ovl||undefined}):[{k:'v',url:p.vid.u,name:p.vid.name,trim:p.vid.trim||undefined,crop:p.vid.crop||undefined,ovl:p.vid.ovl||undefined}];o.mix=p.vid.mix||p.mix||undefined}
   if(mineP)synced.add(p.id),known.set('p'+p.id,p.text);
   add.push(o)
@@ -14204,4 +14204,119 @@ html body:not(#fz) .fbclose:not(#a):not(#b) svg{display:none!important}
 html body:not(#fz) .fbclose:not(#a):not(#b)::before{content:'✕';color:#fff!important;font-size:18px;font-weight:800;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 html body:not(#fz) .fbclose:not(#a):not(#b) svg{stroke:#fff!important;color:#fff!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 </style>
+<style id="b298css">
+html.kids body:not(#fz) #nav [data-k="videos"]:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) #nav [data-k="ask"]:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) #nav [data-k="market"]:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) #navMsg:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) .bkbtn:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) .srchbtn:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) .tb2[data-a="notif"]:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) .stories:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) #homeBody .seg:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) .fcard:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) .fcclips:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) [data-a="gift"]:not(#a):not(#b):not(#c),
+html.kids body:not(#fz) .mkfab:not(#a):not(#b):not(#c){display:none!important}
+html.kids body:not(#fz) #homeBody .tools:not(#a):not(#b):not(#c){display:none!important}
+html.kids.k-nopost [data-a="create"],html.kids.k-nopost .fab{display:none!important}
+html.kids.k-nocom .cmt-box,html.kids.k-nocom [data-a="comments"] ~ .cmtform,html.kids.k-nocom form.cmtf{display:none!important}
+article.post.kid-hide{display:none!important}
+.kidbar{margin:10px 16px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac,#5ab4ff) 18%,var(--surface,#fff));border:1.5px solid color-mix(in srgb,var(--ac,#5ab4ff) 55%,#fff);color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.kidempty{margin:24px 16px;padding:22px;text-align:center;border-radius:18px;background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.kidempty b{display:block;font-size:17px;margin-bottom:6px}.kidempty span{color:var(--muted);font-size:14px;line-height:1.45}
+.b298 .go{width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:var(--grad);color:var(--accent-ink,#fff);font-weight:800;font-size:15px;cursor:pointer}
+.b298 .go[disabled]{opacity:.55}
+.b298 .pinb{width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.b298 .note{color:var(--muted);font-size:13.5px;margin:8px 0;line-height:1.45}
+.b298 .lab{font-weight:800;font-size:13.5px;margin:12px 0 4px;color:var(--ink)}
+.b298 input.fi{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-size:16px;box-sizing:border-box}
+.b298 .chips{display:flex;gap:6px;flex-wrap:wrap}
+.b298 .chips button{padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+.b298 .chips button[aria-pressed="true"]{background:var(--ac,#5ab4ff);color:#fff;border-color:var(--ac,#5ab4ff)}
+.b298 .chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:var(--ink);font-size:14px;line-height:1.4}
+.b298 .chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.b298 .err{color:#d33;font-size:13.5px;margin-top:8px;min-height:18px}
+.kidrow{margin:6px 12px 10px;padding:8px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600}
+.kidrow label{display:flex;gap:8px;align-items:center}
+.kidrow select{margin-top:6px;width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px}
+</style>
+<script id="b298js">
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=m=>{try{toast(m)}catch(_){}};
+const TOP=[['cartoons','Cartoons'],['learning','Learning'],['music','Music'],['animals','Animals'],['sports','Sports'],['crafts','Crafts'],['stories','Stories'],['nature','Nature']];
+const BANDS=['5-7','8-9','10-12'];
+const api=()=>window.__BK&&window.__BK.api;
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
+const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+let K=J('blend_kids',{on:false});
+let unlockUntil=0;
+const sheet=(t,b)=>openSheet('<h3>'+t+'</h3><div class="lb b298" style="padding:0 20px 20px">'+b+'</div>');
+const rpc=async(n,a)=>{const sb=await window.__SB.client();if(!sb)throw new Error('off');const r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data};
+const missing=e=>/could not find|does not exist|schema cache|not found|404/i.test(String(e&&(e.message||e.details||e))||'');
+const sha=async(t)=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+/* ---------- apply the mode ---------- */
+const apply=()=>{const h=document.documentElement;h.classList.toggle('kids',!!K.on);h.classList.toggle('k-nopost',!!K.on&&!K.posting);h.classList.toggle('k-nocom',!!K.on&&!K.comments);sweep();bar()};
+const sweep=()=>{const on=!!K.on;const tp=(K.topics||[]);document.querySelectorAll('article.post').forEach(a=>{let hide=false;if(on){const t=a.getAttribute('data-kid');hide=!t||(tp.length>0&&!tp.includes(t))}a.classList.toggle('kid-hide',hide)});
+ const fe=document.getElementById('homeBody');if(!fe)return;let e=document.getElementById('kidEmpty');
+ if(on){const vis=[...fe.querySelectorAll('article.post')].some(a=>!a.classList.contains('kid-hide'));if(!vis&&!e){e=document.createElement('div');e.id='kidEmpty';e.className='kidempty';e.innerHTML='<b>🧸 Nothing here yet</b><span>Kid-friendly posts will show up here. Ask a parent to check the topics.</span>';fe.appendChild(e)}else if(vis&&e)e.remove()}else if(e)e.remove()};
+const bar=()=>{let b=document.getElementById('kidBar');const fe=document.getElementById('homeBody');if(!K.on){if(b)b.remove();return}if(!fe||b)return;b=document.createElement('div');b.id='kidBar';b.className='kidbar';b.textContent='🧸 Kids mode is on';fe.insertBefore(b,fe.firstChild)};
+let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{sweep();bar();gate()}catch(_){}},250)}).observe(document.body,{childList:true,subtree:true});
+apply();
+/* ---------- load from the server once signed in ---------- */
+let loaded=false,tries=0;
+const load=async()=>{if(loaded||++tries>40)return;let u;try{u=api()&&api().uid()}catch(_){}if(!u)return;try{const d=await rpc('kid_get');loaded=true;if(d){K={on:true,band:d.band,topics:d.topics||[],posting:!!d.posting,comments:!!d.comments,src:'server'};W('blend_kids',K);apply()}else if(K.src==='server'){/* server says no profile: stays as is until parent turns off */}}catch(e){if(missing(e))loaded=true}};
+setInterval(load,4000);
+/* ---------- parent code prompt ---------- */
+function ask(title,then){sheet(title,'<p class="note">Enter the parent code.</p><input class="fi" id="kpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="Parent code" aria-label="Parent code"><div class="err" id="kerr" role="alert"></div><button class="go" data-kpin="1" type="button">Continue</button><button class="pinb" data-kcancel="1" type="button">Cancel</button>');window.__kThen=then}
+async function checkPin(pin){if(K.src==='server'){try{return await rpc('kid_verify',{p_pin:pin})===true}catch(_){return false}}const l=J('blend_kidpin',null);if(!l)return false;return (await sha(l.s+pin))===l.h}
+/* ---------- setup / edit form ---------- */
+let F={};
+function form(mode){const edit=mode==='edit';F=edit?{band:K.band,topics:[...(K.topics||[])],posting:!!K.posting,comments:!!K.comments,pin:window.__kPinNow||''}:{band:'8-9',topics:['cartoons','learning'],posting:false,comments:false};
+ sheet(edit?'Kids mode settings':'Set up kids mode',
+ (edit?'':'<p class="note">Do this on the child\'s own account, on their device. You, the parent or guardian, choose what they can see and the code that protects it.</p><div class="lab">Parent email</div><input class="fi" id="kmail" type="email" autocomplete="email" placeholder="parent@example.com" aria-label="Parent email">')+
+ '<div class="lab">Age</div><div class="chips" data-kg="band">'+BANDS.map(b=>'<button type="button" data-kband="'+b+'" aria-pressed="'+(F.band===b)+'">'+b+'</button>').join('')+'</div>'+
+ '<div class="lab">Topics they can see</div><div class="chips">'+TOP.map(t=>'<button type="button" data-ktop="'+t[0]+'" aria-pressed="'+F.topics.includes(t[0])+'">'+t[1]+'</button>').join('')+'</div>'+
+ '<div class="lab">Allow</div><div class="chk"><input type="checkbox" id="kpost" '+(F.posting?'checked':'')+'><label for="kpost">Posting their own pictures and text</label></div><div class="chk"><input type="checkbox" id="kcom" '+(F.comments?'checked':'')+'><label for="kcom">Comments</label></div>'+
+ '<p class="note">Always off in kids mode: messages from other people, live streams, the Market, gifts, payments and ads.</p>'+
+ (edit?'':'<div class="lab">Parent code (4 to 8 digits)</div><input class="fi" id="kp1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" placeholder="Choose a code" aria-label="Parent code"><input class="fi" id="kp2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" placeholder="Repeat the code" aria-label="Repeat parent code" style="margin-top:8px"><div class="chk"><input type="checkbox" id="kpar"><label for="kpar">I am the parent or guardian of this child and I agree to look after this code.</label></div>')+
+ '<div class="err" id="kerr" role="alert"></div><button class="go" data-ksave="'+mode+'" type="button">'+(edit?'Save changes':'Turn on kids mode')+'</button>')}
+function panel(){const t=(K.topics||[]).map(x=>(TOP.find(y=>y[0]===x)||[x,x])[1]).join(', ')||'All kid-friendly';sheet('Kids mode is on','<p class="note"><b>Age:</b> '+esc(K.band||'')+'<br><b>Topics:</b> '+esc(t)+'<br><b>Posting:</b> '+(K.posting?'on':'off')+' · <b>Comments:</b> '+(K.comments?'on':'off')+'</p><p class="note">Changing anything, or turning kids mode off, needs the parent code.'+(K.src==='server'?'':' (This device only: the code is saved on this phone. Connect the database step to protect it on every device.)')+'</p><button class="go" data-kedit="1" type="button">Change settings</button><button class="pinb" data-koff="1" type="button">Turn off kids mode</button>')}
+/* ---------- settings gate: child needs the code to open Settings ---------- */
+let lastGate=0;
+const gate=()=>{};
+document.addEventListener('click',e=>{
+ if(K.on&&e.target.closest('#haPlus')&&Date.now()>unlockUntil){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();ask('Parent code needed',()=>{unlockUntil=Date.now()+120000;try{closeSheet()}catch(_){}setTimeout(()=>{const b=document.getElementById('haPlus');b&&b.click()},200)});return}
+ let b;
+ if(b=e.target.closest('.hamenu [data-b298]')){e.preventDefault();e.stopPropagation();document.body.click();setTimeout(()=>K.on?panel():form('setup'),60);return}
+ if(b=e.target.closest('[data-kcancel]')){e.preventDefault();try{closeSheet()}catch(_){}return}
+ if(b=e.target.closest('[data-kband]')){e.preventDefault();F.band=b.dataset.kband;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
+ if(b=e.target.closest('[data-ktop]')){e.preventDefault();const t=b.dataset.ktop,i=F.topics.indexOf(t);i<0?F.topics.push(t):F.topics.splice(i,1);b.setAttribute('aria-pressed',String(i<0));return}
+ if(b=e.target.closest('[data-kpin]')){e.preventDefault();(async()=>{const pin=($('#kpin')||{}).value||'';const er=$('#kerr');if(!/^\d{4,8}$/.test(pin)){er.textContent='Enter the 4 to 8 digit code.';return}b.disabled=true;const ok=await checkPin(pin);b.disabled=false;if(!ok){er.textContent='That code is not right, or too many tries. Wait a few minutes and try again.';return}window.__kPinNow=pin;const f=window.__kThen;window.__kThen=null;f&&f(pin)})();return}
+ if(b=e.target.closest('[data-kedit]')){e.preventDefault();ask('Parent code',()=>form('edit'));return}
+ if(b=e.target.closest('[data-koff]')){e.preventDefault();ask('Turn off kids mode',async pin=>{try{if(K.src==='server'){const ok=await rpc('kid_remove',{p_pin:pin});if(!ok)throw 0}try{localStorage.removeItem('blend_kidpin')}catch(_){}K={on:false};W('blend_kids',K);apply();try{closeSheet()}catch(_){}say('Kids mode is off')}catch(_){say('Could not turn it off. Try again.')}window.__kPinNow=''});return}
+ if(b=e.target.closest('[data-ksave]')){e.preventDefault();(async()=>{const edit=b.dataset.ksave==='edit',er=$('#kerr');F.posting=!!$('#kpost').checked;F.comments=!!$('#kcom').checked;if(!F.topics.length){er.textContent='Choose at least one topic.';return}
+  if(edit){b.disabled=true;try{if(K.src==='server'){const ok=await rpc('kid_update',{p_pin:window.__kPinNow,p_band:F.band,p_topics:F.topics,p_posting:F.posting,p_comments:F.comments});if(!ok)throw 0}K={...K,band:F.band,topics:F.topics,posting:F.posting,comments:F.comments};W('blend_kids',K);apply();try{closeSheet()}catch(_){}say('Saved')}catch(_){er.textContent='Could not save. Check the code and try again.'}window.__kPinNow='';b.disabled=false;return}
+  const mail=($('#kmail')||{}).value||'',p1=($('#kp1')||{}).value||'',p2=($('#kp2')||{}).value||'';
+  if(!/^\S+@\S+\.\S+$/.test(mail)){er.textContent='Enter the parent email.';return}if(!/^\d{4,8}$/.test(p1)){er.textContent='The code must be 4 to 8 digits.';return}if(p1!==p2){er.textContent='The two codes do not match.';return}if(!$('#kpar').checked){er.textContent='Please confirm you are the parent or guardian.';return}
+  b.disabled=true;er.textContent='';let u;try{u=api()&&api().uid()}catch(_){}
+  if(!u){er.textContent='Sign in to the child\'s account first.';b.disabled=false;return}
+  try{await rpc('kid_setup',{p_pin:p1,p_band:F.band,p_topics:F.topics,p_email:mail,p_posting:F.posting,p_comments:F.comments});K={on:true,band:F.band,topics:F.topics,posting:F.posting,comments:F.comments,src:'server'}}
+  catch(err){if(!missing(err)){er.textContent=String(err&&err.message||'Could not turn it on.');b.disabled=false;return}
+   const s=Math.random().toString(36).slice(2);W('blend_kidpin',{s,h:await sha(s+p1)});K={on:true,band:F.band,topics:F.topics,posting:F.posting,comments:F.comments,src:'local'}}
+  W('blend_kids',K);apply();try{closeSheet()}catch(_){}say(K.src==='server'?'Kids mode is on':'Kids mode is on (this phone only)')})();return}
+},true);
+/* ---------- menu row ---------- */
+const put=()=>{const m=document.querySelector('.hamenu');if(!m||m.querySelector('[data-b298]'))return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g)return;const d=document.createElement('div');d.className='hmr';d.setAttribute('role','menuitem');d.tabIndex=0;d.dataset.b298='1';d.innerHTML='<span class="hi">🧸</span><span class="hmt"><b>Kids mode</b><small>Parent-controlled account for children</small></span>';g.appendChild(d)};
+new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+/* ---------- creators: mark a post as kid-friendly ---------- */
+let kt='';const _v=window.__VFS||(()=>({}));window.__VFS=()=>({..._v(),...(kt?{kid:kt}:{})});
+const row=()=>{const t=$('#newText');if(!t||t.dataset.kd)return;t.dataset.kd='1';kt='';const w=t.closest('.fbta')||t.parentNode;const d=document.createElement('div');d.className='kidrow';d.innerHTML='<label><input type="checkbox" id="kkid"> 🧸 Safe for kids</label><div id="ksel" hidden><select id="ktop" aria-label="Kids topic">'+TOP.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')+'</select></div>';w.appendChild(d)};
+new MutationObserver(row).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('change',e=>{if(e.target.id==='kkid'){$('#ksel').hidden=!e.target.checked;kt=e.target.checked?$('#ktop').value:''}if(e.target.id==='ktop'&&$('#kkid').checked)kt=e.target.value},true);
+const _ph=postHTML;postHTML=function(p){let s=_ph(p);const k=p&&p.kid&&/^[a-z]{3,12}$/.test(String(p.kid))?p.kid:'';return k?s.replace('<article ','<article data-kid="'+k+'" '):s};
+})();
+</script>
 </body></html>
