@@ -14189,4 +14189,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pinb]');if
   let tx='';try{const p=POSTS.find(x=>String(x.id)===String(id));tx=(p&&p.text)||''}catch(_){}a.col('pins').doc(u).set({pid:id,text:String(tx).slice(0,140),ts:a.now()})}catch(_){}},400)},true);
 })();
 </script>
+<style id="b296css">
+/* Create Post: no little line under the title */
+html body:not(#fz) .sheet h3:not(#a):not(#b)::after{content:none!important;display:none!important}
+/* Create Post: the blue box and the text area are one box */
+html body:not(#fz) .fbta:not(#a):not(#b){padding:0!important;border-radius:20px!important;overflow:hidden;border:2px solid transparent!important;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
+html body:not(#fz) .fbta:not(#a):not(#b):focus-within{border-color:var(--ac,#5ab4ff)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac,#5ab4ff) 22%,transparent)}
+html body:not(#fz) .fbta:not(#a):not(#b) #newText:not(#a):not(#b){display:block;width:100%!important;box-sizing:border-box;min-height:170px;padding:12px 14px!important;border:0!important;border-radius:0!important;background:transparent!important;outline:none!important;box-shadow:none!important}
+html body:not(#fz) .fbta:not(#a):not(#b) #newText:focus-visible{outline:none!important}
+html body:not(#fz) .fbta:not(#a):not(#b) .pollb{padding:0 12px 10px}
+</style>
 </body></html>
