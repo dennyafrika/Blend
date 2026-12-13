@@ -13891,4 +13891,16 @@ new MutationObserver(()=>{const o=$('#aiso');if(o&&/not switched on/.test(o.text
 setTimeout(sweep,1500);
 })();
 </script>
+<style id="b284css">
+.hamenu .hmlab{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 16px 4px}
+</style>
+<script id="b284js">
+(function(){
+const SEC=[['Look & timeline',['[data-bd]','[data-fcp]']],['Privacy & data',['[data-b283=mute]','[data-b283=dump]']]];
+const tidy=()=>{const m=document.querySelector('.hamenu');if(!m||m.dataset.tidy)return;const g=[...m.querySelectorAll('.hmgrp')].pop();if(!g||!g.querySelector('[data-b283=dump]')||!g.querySelector('[data-fcp]'))return;
+ m.dataset.tidy='1';let after=g;
+ SEC.forEach(s=>{const els=s[1].map(q=>m.querySelector(q)).filter(Boolean);if(!els.length)return;const lab=document.createElement('div');lab.className='hmsec';lab.textContent=s[0];const ng=document.createElement('div');ng.className=g.className;els.forEach(e=>ng.appendChild(e));after.insertAdjacentElement('afterend',lab);lab.insertAdjacentElement('afterend',ng);after=ng})};
+new MutationObserver(()=>setTimeout(tidy,80)).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
