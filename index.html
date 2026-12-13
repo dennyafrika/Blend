@@ -14164,4 +14164,29 @@ const hide=()=>{try{const us=window.__BK.api.st.users||{};document.querySelector
 let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;hide()},400)}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style id="b295css">
+.hamenu .hmcard .hmav .av{width:34px!important;height:34px!important;border-radius:10px!important;--s:34px}
+.hamenu .hmcard .hmav{overflow:hidden;padding:0!important}
+.srpp .big.pp{background:none!important;padding:0;display:grid;place-items:center}
+.pinsec{margin:10px 0;padding:12px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);text-align:left;width:100%;display:block;cursor:pointer;font-size:15px}
+.pinsec small{display:block;color:var(--muted);margin-bottom:4px;font-weight:700}
+html body article.post .ph .av[data-u],html body article.post .ph .who b{cursor:pointer}
+</style>
+<script id="b295js">
+(function(){
+const api=()=>window.__BK&&window.__BK.api;
+/* ---- 1. your own profile picture on the Settings card ---- */
+const mine=()=>{try{const u=api().uid();return u?'r_'+u:''}catch(_){return ''}};
+const card=()=>{const m=document.querySelector('.hamenu .hmcard[data-hm=profile] .hmav');if(!m||m.dataset.pp)return;if(typeof av!=='function')return;m.dataset.pp='1';try{const id=(typeof P!=='undefined'&&P[mine()])?mine():'me';m.innerHTML=av(id,34)}catch(_){}};
+new MutationObserver(()=>setTimeout(card,60)).observe(document.body,{childList:true,subtree:true});
+/* ---- 2. profile sheet: real picture and pinned post (the sheet opens when you tap a name) ---- */
+const enhance=()=>{document.querySelectorAll('.xpd:not([data-b295])').forEach(d=>{d.dataset.b295='1';const a=d.querySelector('.xpp .av[data-u]');if(!a)return;const u=a.dataset.u;
+  const src=[...document.querySelectorAll('article.post .av[data-u="'+u+'"],.story .av[data-u="'+u+'"]')].find(x=>x!==a&&x.style.backgroundImage&&x.style.backgroundImage!=='none');if(src&&(!a.style.backgroundImage||a.style.backgroundImage==='none')){a.style.backgroundImage=src.style.backgroundImage;a.style.backgroundSize='cover';a.style.backgroundPosition='center';a.style.color='transparent'}
+  if(u.slice(0,2)==='r_'&&api()){api().col('pins').doc(u.slice(2)).get().then(x=>{if(!x||!x.exists)return;const v=x.data()||{};if(!v.pid||d.querySelector('.pinsec'))return;const st=d.querySelector('.xpst');if(!st)return;const b=document.createElement('button');b.className='pinsec';b.type='button';b.dataset.xp='open';b.dataset.id=v.pid;b.innerHTML='<small>📌 Pinned post</small>';const sp=document.createElement('span');sp.textContent=String(v.text||'Open post').slice(0,140);b.appendChild(sp);st.insertAdjacentElement('afterend',b)}).catch(()=>{})}})};
+new MutationObserver(()=>setTimeout(enhance,80)).observe(document.body,{childList:true,subtree:true});
+/* ---- 4. publish my pin so others can see it ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pinb]');if(!b)return;setTimeout(()=>{try{const a=api(),u=a.uid();if(!u)return;const id=localStorage.getItem('blend_pin')||'';if(!id){a.col('pins').doc(u).set({pid:'',text:'',ts:a.now()});return}
+  let tx='';try{const p=POSTS.find(x=>String(x.id)===String(id));tx=(p&&p.text)||''}catch(_){}a.col('pins').doc(u).set({pid:id,text:String(tx).slice(0,140),ts:a.now()})}catch(_){}},400)},true);
+})();
+</script>
 </body></html>
