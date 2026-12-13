@@ -14072,7 +14072,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='289';
+const BUILD='293';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -14149,6 +14149,12 @@ document.addEventListener('click',async e=>{
    try{await sb.auth.signOut()}catch(_){}location.reload()}
   catch(_){g.disabled=false;g.textContent='Deactivate';say('Deactivating is not switched on yet')}}
 },true);
+
+/* ---- name card to the top; Deactivate in Account group ---- */
+const top=()=>{const m=document.querySelector('.hamenu');if(!m)return;const c=m.querySelector('.hmcard'),hd=m.querySelector('.hmhead');if(c&&hd&&hd.nextElementSibling!==c)hd.insertAdjacentElement('afterend',c);
+ const d=m.querySelector('[data-hm=del]');if(d&&!m.querySelector('[data-hm=deactx]')){const r=d.cloneNode(true);r.dataset.hm='deactx';const t=r.querySelector('.hmt');if(t)t.textContent='Deactivate My Account';d.parentNode.insertBefore(r,d)}};
+new MutationObserver(()=>setTimeout(top,30)).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const r=e.target.closest('.hamenu [data-hm=deactx]');if(!r)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();document.body.click();setTimeout(()=>{const b=document.createElement('button');b.dataset.bk='deact';b.style.display='none';document.body.appendChild(b);b.click();b.remove()},80)},true);
 /* ---- come back = reactivate ---- */
 let did=false;
 const back=async()=>{if(did)return;try{const a=window.__BK.api,u=a.uid();if(!u)return;const me=a.st.users&&a.st.users[u];if(!me||!me.deact)return;did=true;const sb=await window.__SB.client();await sb.rpc('reactivate_my_account');await a.col('users').doc(u).update({deact:0});say('Welcome back. Your account is active again.')}catch(_){}};
