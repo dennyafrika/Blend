@@ -14081,7 +14081,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='303';
+const BUILD='304';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -14384,7 +14384,8 @@ function addForm(){sheet('Add a child','<p class="note">Enter the 6-character co
 const bars=o=>{const e=Object.entries(o||{}).sort((a,b)=>b[1]-a[1]);if(!e.length)return '<p class="note">Nothing watched yet.</p>';const mx=e[0][1]||1;return e.map(([k,v])=>'<div class="row2"><span>'+esc(TOP[k]||k)+'</span><span>'+v+' posts</span></div><div class="bar" style="width:'+Math.max(6,Math.round(v/mx*100))+'%"></div>').join('')};
 async function detail(id){const k=fam.find(x=>x.kid_id===id)||{};sheet(esc(k.nick||'Child'),'<p class="note">Loading…</p>');let r;try{r=await rpc('kid_report',{p_kid:id,p_days:7})}catch(e){sheet('Child','<p class="note">Could not load.</p><button class="pinb" data-kback="1">Back</button>');return}
  try{await rpc('kid_alerts_seen',{p_kid:id})}catch(_){}
- const days=Object.entries(r.minutes||{}).sort().map(([d,m])=>'<div class="row2"><span>'+esc(d)+'</span><span>'+m+' min</span></div>').join('')||'<p class="note">No time recorded yet.</p>';
+ const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'})}catch(_){return d}};
+ const days=Object.entries(r.minutes||{}).sort().map(([d,m])=>'<div class="row2"><span>'+esc(fd(d))+'</span><span>'+m+' min</span></div>').join('')||'<p class="note">No time recorded yet.</p>';
  const ev=(r.events||[]).map(e=>'<div class="ev">'+esc(EV[e.kind]||e.kind)+(e.kind==='pin_fail'&&e.detail&&e.detail.tries?' (try '+esc(e.detail.tries)+')':'')+'<i>'+when(e.at)+'</i></div>').join('')||'<p class="note">Nothing to report.</p>';
  sheet(esc(k.nick||'Child'),'<div class="lab">What they watched (last 7 days)</div>'+bars(r.topics)+'<div class="lab">Time on Blend</div>'+days+'<div class="lab">Alerts and changes</div>'+ev+
  '<div class="lab">Manage</div><button class="go" data-kedit2="'+esc(id)+'" type="button">Change age, topics and permissions</button><button class="pinb" data-kpin2="'+esc(id)+'" type="button">Set a new parent code</button><button class="pinb dng" data-koff2="'+esc(id)+'" type="button">Turn kids mode off</button><button class="pinb" data-kunl="'+esc(id)+'" type="button">Remove from my list</button><button class="pinb" data-kback="1" type="button">Back</button>')}
