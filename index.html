@@ -6458,7 +6458,7 @@ const UPDATED='12 November 2026';
 const T={
 terms:['Terms of Use',[
 ['Welcome','Blend is a social app for sharing posts, videos, clips and stories, chatting, streaming, buying and selling in the Shop, and booking private one-to-one sessions with creators. By using Blend you agree to these terms. If you do not agree, please do not use the app.'],
-['Who can use Blend','You must be 18 or older. You are responsible for your account and for keeping your password safe. Give us true information, and do not pretend to be someone else.'],
+['Who can use Blend','You must be 13 or older to have your own account. Children under 13 can only use Blend through a Kids mode account that a parent or guardian sets up and controls. You are responsible for your account and for keeping your password safe. Give us true information, and do not pretend to be someone else.'],
 ['What you post','You own what you post. You give Blend permission to store it and show it to other people as part of the app. Only post things you have the right to share. Do not post anything illegal, hateful, threatening, sexual involving minors, scams, or content that harms or harasses others. We may remove content or accounts that break these rules.'],
 ['Safety and reporting','You can report posts, people, lives and listings, and you can block people. We review reports and may remove content, suspend accounts, or limit features.'],
 ['Stream and calls','When you go live or join a call, other people can see and hear you. Do not record or share other people\'s lives or calls without their permission.'],
@@ -6477,7 +6477,7 @@ privacy:['Privacy Policy',[
 ['Keeping it','We keep your data while your account is open. When you delete your account from the menu, your profile and the content stored under it are deleted. Some uploaded media files may remain in storage for a short time until cleaned up. We may keep limited records where the law requires.'],
 ['Your rights','You can see, correct and delete your information, and object to how it is used. In South Africa this is protected by the Protection of Personal Information Act (POPIA). You can edit your profile in the app and delete your account from the menu.'],
 ['Security','We use secure connections and access rules so people can only change their own data. No system is perfectly secure, so use a strong password and do not share it.'],
-['Children','Blend is for adults. If we learn that someone under 18 has an account, we will close it.'],
+['Children','Children under 13 can only use Blend through a Kids mode account set up by a parent or guardian, with a parent code, limited content and no messages from other people. Accounts under 18 get extra protections.'],
 ['Changes','We will update this page when our practices change.']
 ]],
 refunds:['Refunds and Disputes',[
@@ -7208,7 +7208,7 @@ const apSound=()=>{try{return localStorage.getItem('blend-apsound')!=='0'}catch(
 const lowData=()=>{try{return localStorage.getItem('blend-low')==='1'}catch(e){return false}};
 function applyLow(){const on=lowData();document.documentElement.classList.toggle('lowdata',on);document.querySelectorAll('video').forEach(v=>{v.preload=on?'none':'metadata';if(on)v.autoplay=false})}
 const LEGAL={
-terms:['Terms of use','<p>By using Blend you agree to follow these terms. Be at least 13. People under 18 get extra protections and no access to jobs.</p><p>You own what you post and give Blend permission to show it to others on the platform. Do not post anything illegal, hateful, sexual involving minors, threatening, or that infringes someone else’s copyright. Do not impersonate others, spam, scam or run fake job ads.</p><p>We may remove content and suspend accounts that break these rules. Earnings and cards depend on a payments partner and on identity checks, and may be paused to prevent fraud.</p><p class="bkhint">Draft for the pilot. Have a lawyer review before public launch.</p>'],
+terms:['Terms of use','<p>By using Blend you agree to follow these terms. Be at least 13, or under 13 with a parent through Kids mode. People under 18 get extra protections and no access to jobs.</p><p>You own what you post and give Blend permission to show it to others on the platform. Do not post anything illegal, hateful, sexual involving minors, threatening, or that infringes someone else’s copyright. Do not impersonate others, spam, scam or run fake job ads.</p><p>We may remove content and suspend accounts that break these rules. Earnings and cards depend on a payments partner and on identity checks, and may be paused to prevent fraud.</p><p class="bkhint">Draft for the pilot. Have a lawyer review before public launch.</p>'],
 privacy:['Privacy notice','<p>We collect what you give us: your name, handle, year of birth, posts, messages, follows, likes, job profile and applications. We use it to run Blend, show your content to others, keep people safe and prevent fraud.</p><p>Your posts, profile and likes are visible to other users. Messages are visible to the sender and receiver, and to the people who run this service for safety checks. We do not sell your data.</p><p>You can download or delete your data at any time under Settings. Under POPIA and GDPR you may also ask us to correct your data or object to its use.</p><p class="bkhint">Draft for the pilot. A named information officer, contact address and retention periods must be added before public launch.</p>'],
 safety:['Safety and community rules','<p>Treat people with respect. Use Report on any post, message or job that worries you, and Block to stop someone contacting you.</p><p>If you or someone else is in danger, contact local emergency services. In South Africa, call 10111 or 112 from a mobile phone.</p><p>Never pay to get a job, share your ID or bank PIN, or send money to someone you have not met. Real employers do not ask for this.</p>']};
 function legal(k){const x=LEGAL[k];openSheet(`<h3 style="margin:0 0 8px">${x[0]}</h3><div class="bklegal">${x[1]}</div><button class="mkbtn" data-bk="x" style="width:100%;justify-content:center;margin-top:10px">Close</button>`)}
@@ -7277,7 +7277,7 @@ async function onSave(){
  if(!/^[a-z0-9_.]{3,20}$/.test(h))return err('Handle: 3 to 20 letters, numbers, dot or underscore.');
  const yr=new Date().getFullYear();
  if(!(y>1900&&y<=yr))return err('Enter the year you were born.');
- if(yr-y<MINAGE)return err('Blend is for people aged '+MINAGE+' and over.');
+ if(yr-y<4)return err('Check the year you were born.');
  if(!document.getElementById('o1').checked||!document.getElementById('o2').checked)return err('Please accept the terms and the privacy notice.');
  const hd=db.doc('handles/'+h);
  let r=await guard(()=>hd.acquire({holder:uid,ttlMs:5000}));if(!r)return;
@@ -9641,7 +9641,7 @@ const UPDATED='12 November 2026';
 const T={
 terms:['Terms of Use',[
 ['Welcome','Blend is a social app for sharing posts, videos, clips and stories, chatting, streaming, buying and selling in the Shop, and booking private one-to-one sessions with creators. By using Blend you agree to these terms. If you do not agree, please do not use the app.'],
-['Who can use Blend','You must be 18 or older. You are responsible for your account and for keeping your password safe. Give us true information, and do not pretend to be someone else.'],
+['Who can use Blend','You must be 13 or older to have your own account. Children under 13 can only use Blend through a Kids mode account that a parent or guardian sets up and controls. You are responsible for your account and for keeping your password safe. Give us true information, and do not pretend to be someone else.'],
 ['What you post','You own what you post. You give Blend permission to store it and show it to other people as part of the app. Only post things you have the right to share. Do not post anything illegal, hateful, threatening, sexual involving minors, scams, or content that harms or harasses others. We may remove content or accounts that break these rules.'],
 ['Safety and reporting','You can report posts, people, lives and listings, and you can block people. We review reports and may remove content, suspend accounts, or limit features.'],
 ['Stream and calls','When you go live or join a call, other people can see and hear you. Do not record or share other people\'s lives or calls without their permission.'],
@@ -9660,7 +9660,7 @@ privacy:['Privacy Policy',[
 ['Keeping it','We keep your data while your account is open. When you delete your account from the menu, your profile and the content stored under it are deleted. Some uploaded media files may remain in storage for a short time until cleaned up. We may keep limited records where the law requires.'],
 ['Your rights','You can see, correct and delete your information, and object to how it is used. In South Africa this is protected by the Protection of Personal Information Act (POPIA). You can edit your profile in the app and delete your account from the menu.'],
 ['Security','We use secure connections and access rules so people can only change their own data. No system is perfectly secure, so use a strong password and do not share it.'],
-['Children','Blend is for adults. If we learn that someone under 18 has an account, we will close it.'],
+['Children','Children under 13 can only use Blend through a Kids mode account set up by a parent or guardian, with a parent code, limited content and no messages from other people. Accounts under 18 get extra protections.'],
 ['Changes','We will update this page when our practices change.']
 ]],
 refunds:['Refunds and Disputes',[
@@ -14081,7 +14081,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='304';
+const BUILD='306';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -14581,5 +14581,27 @@ document.addEventListener('click',e=>{let b;
 /* ---------- 4. counts for the parent (menu badge) ---------- */
 const cnt=async()=>{if(!uid())return;try{const [a,r]=await Promise.all([rpc('kid_alerts_unread'),rpc('kid_requests_pending')]);window.__b302n=((a||[]).length||0)+((r||[]).length||0)}catch(_){}};
 setInterval(cnt,60000);setTimeout(cnt,10000);
+})();
+</script><style id="b305css">
+#kgate{position:fixed;inset:0;z-index:4000;background:linear-gradient(160deg,#1f4a8a,#2f6fe0);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
+#kgate .kg{max-width:420px;text-align:center}
+#kgate h2{margin:0 0 12px;font-size:24px;color:#fff!important}
+#kgate p{font-size:15px;line-height:1.5;margin:0 0 18px;color:#fff!important;opacity:.95}
+#kgate button{border:0;border-radius:14px;padding:13px 22px;font-size:16px;font-weight:700;background:#fff;color:#1f4a8a!important;cursor:pointer}
+</style><script id="b305js">
+(function(){
+const api=()=>window.__BK&&window.__BK.api;
+const uid=()=>{try{return api()&&api().uid()}catch(_){return null}};
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
+let by=null,tried=0,uidSeen=null;
+const load=async()=>{const u=uid();if(!u)return;if(uidSeen!==u){uidSeen=u;by=null;tried=0}if(by!==null||tried>5)return;tried++;
+ try{const d=await api().col('data/users/'+u+'/private').doc('profile').get();const x=d&&(typeof d.data==='function'?d.data():d);if(x&&x.by)by=parseInt(x.by,10)}catch(_){}};
+const fire=()=>{const t=document.createElement('div');t.className='hamenu';t.style.display='none';t.innerHTML='<div data-b298="1"></div>';document.body.appendChild(t);t.firstChild.click();setTimeout(()=>t.remove(),400)};
+const gate=()=>{const need=by&&(new Date().getFullYear()-by)<=12&&!J('blend_kids',{on:false}).on&&uid();let g=document.getElementById('kgate');
+ if(!need){if(g)g.remove();return}
+ if(g)return;g=document.createElement('div');g.id='kgate';g.setAttribute('role','dialog');g.setAttribute('aria-label','Parent needed');
+ g.innerHTML='<div class="kg"><h2>A parent is needed</h2><p>Blend accounts for children under 13 are set up by a parent or guardian. Please hand the phone to a parent. They will choose a parent code and what the child can see.</p><button type="button" id="kgBtn">I am the parent: set up</button></div>';document.body.appendChild(g);
+ g.querySelector('#kgBtn').onclick=fire};
+setInterval(()=>{load();gate()},3000);setInterval(()=>{const g=document.getElementById('kgate');if(g)g.style.display=document.querySelector('#scrim .sheet')?'none':'flex'},300);setTimeout(()=>{load();gate()},4000);
 })();
 </script></body></html>
