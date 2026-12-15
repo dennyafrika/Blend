@@ -2866,6 +2866,7 @@ function deleteUI(){
   if(el.querySelector('#sbDt').value.trim()!=='DELETE'){er.textContent='Type DELETE in capitals to confirm.';return}
   const r=await sb.rpc('delete_my_account');
   if(r.error){er.textContent='Could not delete right now. Try again, or contact support.';return}
+  try{const me=session.user.id;for(const bkt of ['media','event-covers']){const stg=sb.storage.from(bkt);const walk=async pre=>{const l=await stg.list(pre,{limit:1000});if(l.error||!l.data)return[];let out=[];for(const it of l.data){if(it.id)out.push(pre+'/'+it.name);else out=out.concat(await walk(pre+'/'+it.name))}return out};const files=await walk(me);if(files.length)await stg.remove(files)}}catch(e){}
   try{await sb.auth.signOut()}catch(e){}try{localStorage.clear()}catch(e){}location.reload()};
 }
 window.__SB={email:()=>(session&&session.user&&session.user.email)||'',rpc:async(n,a)=>{await ready();const r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data},client:()=>ready().then(()=>sb),newPass:()=>ready().then(()=>newPassUI(false)),deleteAcc:()=>ready().then(deleteUI),fn,upload,signOut:async()=>{try{await ready();await sb.auth.signOut()}catch(e){}try{localStorage.removeItem('blend-acct')}catch(e){}location.reload()},ready,isIn:()=>!!session,signIn:why=>{ready().then(()=>authUI(why))}};
@@ -6602,7 +6603,7 @@ function listen(){
  sub(col('applications'),s=>{st.apps=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.from===uid||a.emp===uid||admin);if(mounted&&tab==='jobs')paint()});
  {let vq={},va={};const vm=()=>{st.verif={};new Set([...Object.keys(vq),...Object.keys(va)]).forEach(k=>{const r=vq[k]||{},a=va[k];st.verif[k]={...r,pending:!!r.pending&&!(a&&a.ts>=r.ts),ok:!!(a&&a.ok)}});if(mounted)paint()};sub(col('verif'),s=>{va={};s.docs.forEach(d=>{va[d.id]=d.data()});vm()});sub(col('verifreq'),s=>{vq={};s.docs.forEach(d=>{vq[d.id]=d.data()});vm()})}
  sub(col('data/users/'+uid+'/blocks'),s=>{st.blocks=new Set(s.docs.map(d=>d.id));feedSync()});
- if(admin){let rr=[],rs={};const rm=()=>{st.reports=rr.map(x=>({...x,status:(rs[x.id]&&rs[x.id].status)||'open'})).sort((x,y)=>y.ts-x.ts);if(mounted&&tab==='mod')paint();badge()};sub(col('reports'),s=>{rr=[];s.docs.forEach(d=>((d.data().items)||[]).forEach(x=>rr.push(x)));rm()});sub(col('repstatus'),s=>{rs={};s.docs.forEach(d=>{rs[d.id]=d.data()});rm()})}
+ if(admin){let rr=[],rs={};const rm=()=>{st.reports=rr.map(x=>({...x,status:(rs[x.id]&&rs[x.id].status)||'open'})).sort((x,y)=>((URG.has(y.reason)&&y.status==='open'?1:0)-(URG.has(x.reason)&&x.status==='open'?1:0))||(y.ts-x.ts));if(mounted&&tab==='mod')paint();badge()};sub(col('reports'),s=>{rr=[];s.docs.forEach(d=>((d.data().items)||[]).forEach(x=>rr.push(x)));rm()});sub(col('repstatus'),s=>{rs={};s.docs.forEach(d=>{rs[d.id]=d.data()});rm()})}
 }
 let mm={a:[],b:[]};
 function mergeMsgs(k,l){mm[k]=l;const all=[...mm.a,...mm.b];const seen=new Set();st.msgs=all.filter(m=>!seen.has(m.id)&&seen.add(m.id)).sort((x,y)=>x.ts-y.ts);badge();try{callScan()}catch(e){}if(mounted&&(tab==='chat'||tab==='msgs'))paint()}
@@ -7200,7 +7201,8 @@ ${installCard()}
  <button class="bksw" role="switch" aria-checked="${!(me&&me.hideFol)}" data-bk="folvis"><span class="t"><b>Show my followers and following</b><small>On by default. Turn off to keep these lists private</small></span><span class="k"></span></button>
  <button class="bkrow bkbtnrow" data-bk="legal" data-k="terms"><span class="t"><b>Terms of use</b></span></button>
  <button class="bkrow bkbtnrow" data-bk="legal" data-k="privacy"><span class="t"><b>Privacy notice</b><small>How your information is used</small></span></button>
- <button class="bkrow bkbtnrow" data-bk="legal" data-k="safety"><span class="t"><b>Safety and community rules</b></span></button>
+ <button class="bkrow bkbtnrow" data-bk="legal" data-k="safety"><span class="t"><b>Community standards</b><small>What is allowed and how reports work</small></span></button>
+ <button class="bkrow bkbtnrow" data-bk="appeal"><span class="t"><b>Appeal a moderation decision</b><small>If something of yours was removed</small></span></button>
  <button class="bkrow bkbtnrow" data-bk="export"><span class="t"><b>Download my data</b><small>Your profile, posts, messages and follows</small></span></button>
  <button class="bkrow bkbtnrow" data-bk="blocked"><span class="t"><b>Blocked people</b><small>${st.blocks.size} blocked</small></span></button>
  <button class="bkrow bkbtnrow danger" data-bk="delacct"><span class="t"><b>Delete my account and data</b></span></button></div>`
@@ -7214,8 +7216,11 @@ function applyLow(){const on=lowData();document.documentElement.classList.toggle
 const LEGAL={
 terms:['Terms of use','<p>By using Blend you agree to follow these terms. Be at least the minimum age for your country (13 in most places, up to 16 in some), or younger with a parent through Kids mode. People under 18 get extra protections and no access to jobs.</p><p>You own what you post and give Blend permission to show it to others on the platform. Do not post anything illegal, hateful, sexual involving minors, threatening, or that infringes someone else’s copyright. Do not impersonate others, spam, scam or run fake job ads.</p><p>We may remove content and suspend accounts that break these rules. Earnings and cards depend on a payments partner and on identity checks, and may be paused to prevent fraud.</p><p class="bkhint">Draft for the pilot. Have a lawyer review before public launch.</p>'],
 privacy:['Privacy notice','<p>We collect what you give us: your name, handle, year of birth, posts, messages, follows, likes, job profile and applications. We use it to run Blend, show your content to others, keep people safe and prevent fraud.</p><p>Your posts, profile and likes are visible to other users. Messages are visible to the sender and receiver, and to the people who run this service for safety checks. We do not sell your data.</p><p>You can download or delete your data at any time under Settings. Under POPIA and GDPR you may also ask us to correct your data or object to its use.</p><p class="bkhint">Draft for the pilot. A named information officer, contact address and retention periods must be added before public launch.</p>'],
-safety:['Safety and community rules','<p>Treat people with respect. Use Report on any post, message or job that worries you, and Block to stop someone contacting you.</p><p>If you or someone else is in danger, contact local emergency services. In South Africa, call 10111 or 112 from a mobile phone.</p><p>Never pay to get a job, share your ID or bank PIN, or send money to someone you have not met. Real employers do not ask for this.</p>']};
+safety:['Community standards','<p><b>What is not allowed.</b> Harassment, bullying, threats or hate; sexual content involving children (zero tolerance); sexual content shared without consent; nudity in public posts; scams, fake jobs and fake listings; impersonation; spam; selling illegal or dangerous items; sharing other people\'s private information; encouraging self-harm.</p><p><b>Extra care for under-18s.</b> People under 18 have extra protections. Adults cannot start messages or calls with under-18s unless they follow each other. Kids mode is set up by a parent.</p><p><b>Live streams.</b> Everything above also applies to live video, chat and rooms. Viewers can report a stream with the flag button. Hosts can slow the chat, remove people and appoint moderators. Blend staff can end a stream and suspend an account at any time.</p><p><b>How reports are handled.</b> Use Report on posts, people, messages, listings, jobs and streams, or Block to stop someone contacting you. Reports go to a review list that Blend staff and moderators work through. Reports about child safety, illegal content or threats are marked URGENT and reviewed first. Staff can remove content, suspend accounts or dismiss a report, and each decision is recorded.</p><p><b>Appeals.</b> If your content or account was removed and you think that was a mistake, use Settings, Appeal a moderation decision. A different reviewer looks at it where possible.</p><p><b>In danger?</b> Contact local emergency services. In South Africa, call 10111, or Childline on 116 for a child.</p><p class="bkhint">Draft for the pilot. A named contact address and review times must be added before public launch.</p><p>Never pay to get a job, share your ID or bank PIN, or send money to someone you have not met. Real employers do not ask for this.</p>']};
 function legal(k){const x=LEGAL[k];openSheet(`<h3 style="margin:0 0 8px">${x[0]}</h3><div class="bklegal">${x[1]}</div><button class="mkbtn" data-bk="x" style="width:100%;justify-content:center;margin-top:10px">Close</button>`)}
+function appealSheet(){openSheet('<h3 style="margin:0 0 8px">Appeal a decision</h3><p style="color:var(--muted);margin:0 0 8px">Tell us what was removed or limited and why you think it was a mistake. A person will read it.</p><textarea id="apT" class="mkfield" rows="5" maxlength="1000" style="width:100%" aria-label="Your appeal"></textarea><button class="mkbtn" data-bk="appsend" style="width:100%;justify-content:center;margin-top:10px">Send appeal</button><button class="mkbtn ghost" data-bk="x" style="width:100%;justify-content:center;margin-top:6px">Cancel</button>')}
+async function appealSend(){const t=((document.getElementById('apT')||{}).value||'').trim();if(t.length<10){toast('Please write a little more.');return}
+ closeSheet();await guard(()=>col('appeals').doc(uid+'_'+now()).set({by:uid,text:t.slice(0,1000),ts:now()}));toast('Appeal sent. Thank you.')}
 async function exportData(){
  const mineMsgs=st.msgs.filter(m=>m.a===uid||m.b===uid);
  const data={exported:new Date().toISOString(),profile:me,posts:st.posts.filter(p=>p.uid===uid),messages:mineMsgs,following:[...myFollows()],likes:st.likes.filter(l=>l.u===uid),applications:st.apps.filter(a=>a.from===uid),jobs:st.jobs.filter(j=>j.by===uid)};
@@ -7236,13 +7241,14 @@ async function delGo(){
 }
 
 /* ---------- reports and blocks ---------- */
+const URG=new Set(['Under 13 or child safety','Illegal content or child abuse','Violence or threats']);
 function reportForm(id,t){
- openSheet(`<h3 style="margin:0 0 8px">Report</h3><p style="color:var(--muted);margin:0 0 8px">What is wrong?</p>${['Spam or scam','Harassment or hate','Nudity or sexual content','Violence or threats','Under 13 or child safety','Fake job or fraud','Something else'].map(r=>`<button class="bkrow bkbtnrow" data-bk="repsend" data-id="${id}" data-t="${t}" data-r="${r}"><span class="t"><b>${r}</b></span></button>`).join('')}`)
+ openSheet(`<h3 style="margin:0 0 8px">Report</h3><p style="color:var(--muted);margin:0 0 8px">What is wrong?</p>${['Spam or scam','Harassment or hate','Nudity or sexual content','Violence or threats','Under 13 or child safety','Illegal content or child abuse','Fake job or fraud','Something else'].map(r=>`<button class="bkrow bkbtnrow" data-bk="repsend" data-id="${id}" data-t="${t}" data-r="${r}"><span class="t"><b>${r}</b></span></button>`).join('')}`)
 }
 async function repSend(id,t,r){
  closeSheet();
  const post=t==='post'?st.posts.find(p=>p.id===id):t==='msg'?st.msgs.find(m=>m.id===id):st.jobs.find(j=>j.id===id);
- const target=post?(post.uid||post.a||post.by):'';
+ const target=t==='live'?id:(post?(post.uid||post.a||post.by):'');
  await guard(async()=>{const ref=col('reports').doc(uid),cur=await ref.get(),items=(cur.exists&&cur.data().items)||[];items.push({id:uid+'_'+now(),by:uid,kind:t,ref:id,target,reason:r,ts:now(),excerpt:String((post&&(post.text||post.title))||'').slice(0,200)});await ref.set({items:items.slice(-40)})});
  toast('Thanks. We will review this.');
 }
@@ -7254,11 +7260,12 @@ async function block(u){
 function vMod(){
  const open=st.reports.filter(r=>r.status==='open'),vq=Object.entries(st.verif).filter(([k,v])=>v.pending);
  return `<div class="bkpad"><h4 class="bkh4">Employer verification (${vq.length})</h4>`+(vq.length?vq.map(([k,v])=>`<div class="bkcard"><b>${esc(v.biz||'')}</b><small>${esc(nameOf(k))} · reg no. ${esc(v.reg||'none')}</small><div class="bkact"><button class="mkbtn sm" data-bk="vdec" data-u="${k}" data-d="ok">Approve</button><button class="mkbtn sm ghost" data-bk="vdec" data-u="${k}" data-d="no">Decline</button></div></div>`).join(''):'<div class="empty">None waiting.</div>')+
- `<h4 class="bkh4">Open reports (${open.length})</h4>`+(open.length?open.map(r=>`<div class="bkcard"><b>${esc(r.reason)}</b><small>${esc(r.kind)} · reported by ${esc(nameOf(r.by))} · ${rel(r.ts)}</small>${r.excerpt?`<p>“${esc(r.excerpt)}”</p>`:''}<div class="bkact"><button class="mkbtn sm" data-bk="mod" data-id="${r.id}" data-a="hide">Remove content</button><button class="mkbtn sm" data-bk="mod" data-id="${r.id}" data-a="ban">Suspend user</button><button class="mkbtn sm ghost" data-bk="mod" data-id="${r.id}" data-a="dismiss">Dismiss</button></div></div>`).join(''):'<div class="empty">No open reports.</div>')+'</div>'
+ `<h4 class="bkh4">Open reports (${open.length})</h4>`+(open.length?open.map(r=>`<div class="bkcard"><b>${URG.has(r.reason)?'<span style="color:#fff;background:#c2181b;border-radius:6px;padding:1px 6px;font-size:11px;margin-right:6px">URGENT</span>':''}${esc(r.reason)}</b><small>${esc(r.kind)} · reported by ${esc(nameOf(r.by))} · ${rel(r.ts)}</small>${r.excerpt?`<p>“${esc(r.excerpt)}”</p>`:''}<div class="bkact"><button class="mkbtn sm" data-bk="mod" data-id="${r.id}" data-a="hide">${r.kind==='live'?'End this live':'Remove content'}</button><button class="mkbtn sm" data-bk="mod" data-id="${r.id}" data-a="ban">Suspend user</button><button class="mkbtn sm ghost" data-bk="mod" data-id="${r.id}" data-a="dismiss">Dismiss</button></div></div>`).join(''):'<div class="empty">No open reports.</div>')+'</div>'
 }
 async function modAct(id,a){
  const r=st.reports.find(x=>x.id===id);if(!r)return;
  if(a==='hide'&&r.ref)await guard(()=>col('mod').doc('h_'+r.ref).set({k:'hide',t:r.ref,by:uid,ts:now()}));
+ if(a==='hide'&&r.kind==='live')await guard(()=>col('mod').doc('h_live_'+r.ref).set({k:'hide',t:'live_'+r.ref,by:uid,ts:now()}));
  if(a==='ban'&&r.target)await guard(()=>col('mod').doc('b_'+r.target).set({k:'ban',t:r.target,by:uid,ts:now()}));
  await guard(()=>col('repstatus').doc(id).set({status:a==='dismiss'?'dismissed':'actioned',by2:uid,ts:now()}));
 }
@@ -7326,7 +7333,7 @@ document.addEventListener('click',async e=>{
  else if(k==='autoplay'){try{localStorage.setItem('blend-autoplay',apOn()?'0':'1')}catch(e){}paint()}
  else if(k==='apsound'){try{localStorage.setItem('blend-apsound',apSound()?'0':'1')}catch(e){}paint()}
  else if(k==='lowdata'){try{localStorage.setItem('blend-low',lowData()?'0':'1')}catch(e){}applyLow();paint()}
- else if(k==='legal')legal(d.k);else if(k==='export')exportData();
+ else if(k==='legal')legal(d.k);else if(k==='appeal')appealSheet();else if(k==='appsend')appealSend();else if(k==='export')exportData();
  else if(k==='delacct')delAcct();else if(k==='delgo')delGo();
  else if(k==='onsave')onSave();
 },false);
@@ -8946,9 +8953,9 @@ const myName=()=>{try{return P.me.n||'Guest'}catch(e){return 'Guest'}};
 const enc=o=>new TextEncoder().encode(JSON.stringify(o));
 function send(o,to){if(!R)return;try{R.rm.localParticipant.publishData(enc(o),to?{reliable:true,destinationIdentities:to}:{reliable:true})}catch(e){console.warn(e)}}
 function mount(){
- const d=document.createElement('div');d.className='lkr';d.id='lkr';
+ const d=document.createElement('div');d.className='lkr';d.id='lkr';d.dataset.h=R.host||'';
  d.innerHTML='<div class="lkstage" id="lkstage"></div><div class="lkgs" id="lkgs"></div>'+
- '<div class="lktop"><div class="lkh"><b>'+esc(R.title)+'</b><small id="lkcount">Connecting…</small></div><span class="livebadge">STREAM</span><button class="lkx" data-lk="leave" aria-label="Leave">✕</button></div>'+
+ '<div class="lktop"><div class="lkh"><b>'+esc(R.title)+'</b><small id="lkcount">Connecting…</small></div><span class="livebadge">STREAM</span>'+(R.asHost?'':'<button class="lkx" data-lk="rep" aria-label="Report this stream">⚑</button>')+'<button class="lkx" data-lk="leave" aria-label="Leave">✕</button></div>'+
  '<div class="lkchat" id="lkchat"></div>'+
  '<div class="lkbar"><form data-lk="form"><input id="lkin" placeholder="Say something" autocomplete="off" aria-label="Chat message"></form><button class="lkb" data-lk="heart" aria-label="Send a heart">♥</button><span id="lkact"></span></div>';
  $('#app').appendChild(d);
@@ -14085,7 +14092,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='311';
+const BUILD='312';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -14743,6 +14750,41 @@ let audp=[];
 if(code==='hide'||code==='only'){const us=(window.__BK&&window.__BK.api&&window.__BK.api.st&&window.__BK.api.st.users)||{};
 (M.people||[]).forEach(h=>{const k=String(h).replace(/^@/,'').toLowerCase();for(const id in us){if(us[id]&&String(us[id].h||'').toLowerCase()===k){audp.push(id);break}}})}
 return{aud:code,audp}}catch(e){return{}}};
+})();
+</script>
+<style id="b312css">
+html body:not(#fz) .lkx[data-lk=rep]{font-size:17px}
+html body:not(#fz) #b312ai .sheet,html body:not(#fz) .b312box{color:var(--ink,inherit)}
+</style>
+<script id="b312js">
+(function(){
+const $=s=>document.querySelector(s);
+const bk=()=>window.__BK&&window.__BK.api;
+/* live report button */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lk="rep"]');if(!b)return;e.stopPropagation();e.preventDefault();
+ const r=$('#lkr');const h=r&&r.dataset.h;if(!h)return;
+ const d=document.createElement('button');d.setAttribute('data-bk','report');d.dataset.id=h;d.dataset.t='live';d.style.display='none';document.body.appendChild(d);d.click();d.remove()},true);
+/* staff ended the live, or host suspended: leave the room */
+setInterval(()=>{try{const r=$('#lkr');if(!r)return;const h=r.dataset.h,a=bk();if(!a||!a.st||!h)return;
+ if((a.st.hide&&a.st.hide.has('live_'+h))||(a.st.ban&&a.st.ban.has(h))){const x=r.querySelector('[data-lk="leave"]');x&&x.click();if(window.toast)toast('This stream was ended by Blend for breaking the community standards.')}}catch(e){}},4000);
+/* AI first-use notice */
+const KEY='blend_ai_ok';const okAI=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){return false}};
+function ask(){return new Promise(res=>{
+ openSheet('<div id="b312ai"><h3 style="margin:0 0 8px">Before you use Blend AI</h3><p style="margin:0 0 8px">Blend AI is a computer program, not a person. What you type into it, and the page you are on, is sent to our AI provider (Anthropic) to write a reply. Do not put passwords or private details into it. Replies can be wrong, so check anything important. Anything you share from it is labelled as made with AI.</p><button class="mkbtn" data-b312="yes" style="width:100%;justify-content:center">I understand, continue</button><button class="mkbtn ghost" data-b312="no" style="width:100%;justify-content:center;margin-top:6px">Not now</button></div>');
+ const h=e=>{const b=e.target.closest&&e.target.closest('[data-b312]');if(!b)return;document.removeEventListener('click',h,true);e.stopPropagation();const y=b.dataset.b312==='yes';if(y){try{localStorage.setItem(KEY,'1')}catch(_){}}if(window.closeSheet)closeSheet();res(y)};
+ document.addEventListener('click',h,true)})}
+function wrap(){const S=window.__SB;if(!S||S.__w312||!S.client)return false;const oc=S.client;
+ S.client=async function(){const c=await oc.apply(this,arguments);try{if(c&&c.functions&&!c.functions.__w){const oi=c.functions.invoke.bind(c.functions);
+  c.functions.invoke=async function(n,o){if(/^ai-/.test(String(n))&&!okAI()){const y=await ask();if(!y)return{data:null,error:{message:'Blend AI is off until you agree.'}}}return oi(n,o)};c.functions.__w=1}}catch(e){}return c};S.__w312=1;return true}
+if(!wrap()){let n=0;const t=setInterval(()=>{if(wrap()||++n>40)clearInterval(t)},500)}
+/* staff: list appeals under the reports */
+async function loadAppeals(box){try{const S=window.__SB;const c=S&&await S.client();if(!c)return;
+ const r=await c.from('docs').select('id,owner,data').eq('col','appeals').order('updated_at',{ascending:false}).limit(30);const rows=(r&&r.data)||[];
+ const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+ const nm=id=>{try{return bk().nameOf(id)||'User'}catch(e){return 'User'}};
+ box.innerHTML='<h4 class="bkh4">Appeals ('+rows.length+')</h4>'+(rows.length?rows.map(x=>'<div class="bkcard"><b>'+esc(nm(x.owner))+'</b><p>'+esc((x.data||{}).text)+'</p></div>').join(''):'<div class="empty">No appeals.</div>')}catch(e){}}
+new MutationObserver(()=>{const hs=[...document.querySelectorAll('.bkh4')].find(h=>/^Open reports/.test(h.textContent));
+ if(hs&&!hs.parentNode.querySelector('[data-ap312]')){const b=document.createElement('div');b.setAttribute('data-ap312','1');hs.parentNode.appendChild(b);loadAppeals(b)}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
