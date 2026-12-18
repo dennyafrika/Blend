@@ -6476,7 +6476,7 @@ renderNav();renderHome();
 <script>
 (function(){
 const CONTACT='';
-const UPDATED='12 November 2026';
+const UPDATED='18 December 2026';
 const T={
 terms:['Terms of Use',[
 ['Welcome','Blend is a social app for sharing posts, videos, clips and stories, chatting, streaming, buying and selling in the Shop, and booking private one-to-one sessions with creators. By using Blend you agree to these terms. If you do not agree, please do not use the app.'],
@@ -6494,7 +6494,7 @@ terms:['Terms of Use',[
 privacy:['Privacy Policy',[
 ['What we collect','Your email address, profile details (name, handle, year of birth, photo), and what you create or send: posts, comments, messages, stories, videos, clips, listings and session bookings. If you allow it, we use your camera and microphone for lives and calls, and your approximate location for nearby features.'],
 ['How we use it','To run Blend: show your content, deliver messages, connect lives and calls, keep the community safe, and improve the app. We do not sell your personal information.'],
-['Who helps us run Blend','We use service providers: Supabase (accounts and data storage), LiveKit (live video and calls), and, when payments go live, a payment provider. They only handle data to provide their service to us.'],
+['Who helps us run Blend','We use service providers: Supabase (accounts and data storage), LiveKit (live video and calls), and, when payments go live, a payment provider. They only handle data to provide their service to us. Other providers: Anthropic (the AI assistant, only when you use it and agree), Google Fonts (the text style, which makes your device contact Google when the app opens) and a public map service (to find places near you, using your approximate coordinates).'],
 ['Who sees what','Posts, videos, stories and listings you publish can be seen by other people. Messages are visible to the people in the conversation. Private Session requests are visible only to you and the creator.'],
 ['Keeping it','We keep your data while your account is open. When you delete your account from the menu, your profile and the content stored under it are deleted. Some uploaded media files may remain in storage for a short time until cleaned up. We may keep limited records where the law requires.'],
 ['Your rights','You can see, correct and delete your information, and object to how it is used. In South Africa this is protected by the Protection of Personal Information Act (POPIA). You can edit your profile in the app and delete your account from the menu.'],
@@ -7238,7 +7238,7 @@ const apSound=()=>{try{return localStorage.getItem('blend-apsound')!=='0'}catch(
 const lowData=()=>{try{return localStorage.getItem('blend-low')==='1'}catch(e){return false}};
 function applyLow(){const on=lowData();document.documentElement.classList.toggle('lowdata',on);document.querySelectorAll('video').forEach(v=>{v.preload=on?'none':'metadata';if(on)v.autoplay=false})}
 const LEGAL={
-help:['Help and questions',"<h4>How do I report something?</h4><p>Tap the flag or the ... menu on a post, comment, clip, message, live stream, live chat line or profile, then choose a reason.</p><h4>How do I block someone?</h4><p>Open their profile and tap Block. They can no longer message you or see your posts. You can unblock in Settings, Blocked people.</p><h4>Why was my post removed?</h4><p>It may break the Community standards. In Settings, tap Appeal a moderation decision and tell us why.</p><h4>How do I get a copy of my data?</h4><p>Settings, Download my data.</p><h4>Can people download or share my posts?</h4><p>By default people can download photos and videos and share posts. You can turn this off for all new posts in Settings, or for one post from its Share button, Sharing and downloads. Turning it off hides the buttons and stops reposting, but nothing can stop someone taking a screenshot of what they can see. Every picture or video saved from Blend carries a small Blend stamp.</p><h4>How do I delete my account?</h4><p>Settings, Delete my account and data. Some payment records must be kept by law, but they are made anonymous.</p><h4>Is real money used?</h4><p>Not yet. Gifts, coins and Blend Protect are in practice mode.</p><h4>How do I change language or currency?</h4><p>In Settings, choose Language or Currency.</p><h4>How do I add Blend to my phone?</h4><p>In Safari tap Share, then Add to Home Screen. On Android open the browser menu, then Install app.</p><h4>Why is it slow?</h4><p>Turn on Low-data mode in Settings, and check your connection.</p><h4>Something went wrong</h4><p>Turn on error reports in Settings so we can see what happened. We never see your messages.</p>"],
+help:['Help and questions',"<h4>How do I report something?</h4><p>Tap the flag or the ... menu on a post, comment, clip, message, live stream, live chat line or profile, then choose a reason.</p><h4>How do I block someone?</h4><p>Open their profile and tap Block. They can no longer message you or see your posts. You can unblock in Settings, Blocked people.</p><h4>Why was my post removed?</h4><p>It may break the Community standards. In Settings, tap Appeal a moderation decision and tell us why.</p><h4>How do I get a copy of my data?</h4><p>Settings, Download my data.</p><h4>Can people download or share my posts?</h4><p>By default people can download photos and videos and share posts. You can turn this off for all new posts in Settings, or for one post from its Share button, Sharing and downloads. Turning it off hides the buttons and stops reposting, but nothing can stop someone taking a screenshot of what they can see. Every picture or video saved from Blend carries a small Blend stamp.</p><h4>How do I delete my account?</h4><p>Settings, Delete my account and data. Some payment records must be kept by law, but they are made anonymous.</p><h4>Is real money used?</h4><p>Not yet. Gifts, coins and Blend Protect are in practice mode.</p><h4>How do I change language or currency?</h4><p>In Settings, choose Language or Currency.</p><h4>How do I add Blend to my phone?</h4><p>In Safari tap Share, then Add to Home Screen. On Android open the browser menu, then Install app.</p><h4>Why is it slow?</h4><p>Turn on Low-data mode in Settings, and check your connection.</p><h4>Something went wrong</h4><p>Turn on error reports in Settings so we can see what happened. Error reports never include your messages, names or photos.</p>"],
 safec:['Safety Centre',"<p><b>If someone is in danger right now, call your local emergency number first.</b></p><h4>For teens (under 18)</h4><ul><li>Only accept messages and follows from people you know.</li><li>Never share your address, school, ID or passwords. Blend will never ask for them.</li><li>Do not send photos you would not want everyone to see.</li><li>If someone makes you feel scared or pressured, stop replying, tap Report, then Block. Tell an adult you trust.</li></ul><h4>For parents</h4><ul><li>Under 13s use Kids mode, linked to a parent account.</li><li>Check the parent dashboard for who your child can talk to and what they can buy.</li><li>Talk with your child about what to do if something feels wrong.</li></ul><h4>For buyers and sellers</h4><ul><li>Pay only through Blend Protect. Never pay by sending money to a stranger.</li><li>Be careful with prices that look too good, and with people who rush you or move the chat elsewhere.</li><li>Meet in busy public places and check the item before you confirm.</li></ul><h4>Where to get help</h4><ul><li>Report in Blend: tap the flag or the ... menu on a post, comment, clip, message, live stream or profile. Serious reports are looked at first.</li><li>South Africa: Childline 0800 055 555</li><li>Kenya and Zimbabwe: Childline 116</li><li>United Kingdom: Childline 0800 1111</li><li>United States: Childhelp 1-800-422-4453, crisis line 988</li><li>Other countries: findahelpline.com lists free lines near you.</li></ul><p class=\"q\">Numbers can change. Check them before you rely on them.</p>"],
 terms:['Terms of use','<p>By using Blend you agree to follow these terms. Be at least the minimum age for your country (13 in most places, up to 16 in some), or younger with a parent through Kids mode. People under 18 get extra protections and no access to jobs.</p><p>You own what you post and give Blend permission to show it to others on the platform. Do not post anything illegal, hateful, sexual involving minors, threatening, or that infringes someone else’s copyright. Do not impersonate others, spam, scam or run fake job ads.</p><p>We may remove content and suspend accounts that break these rules. Earnings and cards depend on a payments partner and on identity checks, and may be paused to prevent fraud.</p><p class="bkhint">Draft for the pilot. Have a lawyer review before public launch.</p>'],
 privacy:['Privacy notice','<p>We collect what you give us: your name, handle, year of birth, posts, stories, messages, follows, likes, job profile and applications, photos and videos you upload, and your approximate location if you allow it. We use it to run Blend, show your content to others, keep people safe and prevent fraud.</p><p>Your posts, profile and likes are visible to other users, subject to the audience you choose. Messages are visible to the sender and receiver, and to the people who run this service for safety checks. We do not sell your data and Blend contains no advertising or tracking software.</p><p><b>Other companies that handle data for us:</b> Supabase (our database and file storage), LiveKit (live video and calls), Anthropic (the AI assistant, only when you use it and agree), Google Fonts (the text style, which makes your device contact Google when the app opens), and a public map service (to find places near you, using your approximate coordinates).</p><p>You can download or delete your data at any time under Settings. Under POPIA and GDPR you may also ask us to correct your data or object to its use.</p><p class="bkhint">Draft for the pilot. A named information officer, contact address and retention periods must be added before public launch.</p>'],
@@ -9682,7 +9682,7 @@ window.__PV={sync,calc,openHub,rows,stat,FEE};
 <script>
 (function(){
 const CONTACT='';
-const UPDATED='12 November 2026';
+const UPDATED='18 December 2026';
 const T={
 terms:['Terms of Use',[
 ['Welcome','Blend is a social app for sharing posts, videos, clips and stories, chatting, streaming, buying and selling in the Shop, and booking private one-to-one sessions with creators. By using Blend you agree to these terms. If you do not agree, please do not use the app.'],
@@ -9700,7 +9700,7 @@ terms:['Terms of Use',[
 privacy:['Privacy Policy',[
 ['What we collect','Your email address, profile details (name, handle, year of birth, photo), and what you create or send: posts, comments, messages, stories, videos, clips, listings and session bookings. If you allow it, we use your camera and microphone for lives and calls, and your approximate location for nearby features.'],
 ['How we use it','To run Blend: show your content, deliver messages, connect lives and calls, keep the community safe, and improve the app. We do not sell your personal information.'],
-['Who helps us run Blend','We use service providers: Supabase (accounts and data storage), LiveKit (live video and calls), and, when payments go live, a payment provider. They only handle data to provide their service to us.'],
+['Who helps us run Blend','We use service providers: Supabase (accounts and data storage), LiveKit (live video and calls), and, when payments go live, a payment provider. They only handle data to provide their service to us. Other providers: Anthropic (the AI assistant, only when you use it and agree), Google Fonts (the text style, which makes your device contact Google when the app opens) and a public map service (to find places near you, using your approximate coordinates).'],
 ['Who sees what','Posts, videos, stories and listings you publish can be seen by other people. Messages are visible to the people in the conversation. Private Session requests are visible only to you and the creator.'],
 ['Keeping it','We keep your data while your account is open. When you delete your account from the menu, your profile and the content stored under it are deleted. Some uploaded media files may remain in storage for a short time until cleaned up. We may keep limited records where the law requires.'],
 ['Your rights','You can see, correct and delete your information, and object to how it is used. In South Africa this is protected by the Protection of Personal Information Act (POPIA). You can edit your profile in the app and delete your account from the menu.'],
@@ -11181,7 +11181,7 @@ put();new MutationObserver(sched).observe(document.body,{childList:true,subtree:
    If text is too close to the colour behind it, nudge it lighter (on dark) or darker (on light), keeping its hue. */
 (function(){
 var MIN=3.6,AIM=4.8,busy=false,timer=0,seen=new WeakSet();
-function parse(c){var m=(c||'').match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[ ,\/]+/).map(parseFloat);return {r:p[0],g:p[1],b:p[2],a:p.length>3&&!isNaN(p[3])?p[3]:1}}
+function parse(c){var m=(c||'').match(/rgba?\(([^)]+)\)/);if(!m){var q=(c||'').match(/color\(srgb ([^)]+)\)/);if(!q)return null;var z=q[1].split(/[ \/]+/).map(parseFloat);return {r:z[0]*255,g:z[1]*255,b:z[2]*255,a:z.length>3&&!isNaN(z[3])?z[3]:1}}var p=m[1].split(/[ ,\/]+/).map(parseFloat);return {r:p[0],g:p[1],b:p[2],a:p.length>3&&!isNaN(p[3])?p[3]:1}}
 function lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)}
 function cr(a,b){var x=lum(a),y=lum(b);if(x<y){var t=x;x=y;y=t}return(x+.05)/(y+.05)}
 function over(fg,bg){var a=fg.a;return {r:fg.r*a+bg.r*(1-a),g:fg.g*a+bg.g*(1-a),b:fg.b*a+bg.b*(1-a),a:1}}
@@ -11206,15 +11206,16 @@ function pass(){
   while((n=w.nextNode())){var e=n.parentElement;if(!e||set.has(e))continue;set.add(e);
    if(e.closest('svg,script,style,[data-cgskip],input,textarea,select,option'))continue;
    if(e.id==='fxDefs')continue;els.push(e)}
-  for(var i=0;i<els.length&&i<900;i++){var el=els[i];
-   if(el.dataset.cg){el.style.removeProperty('color');delete el.dataset.cg}
-   if(!inView(el))continue;
+  var done=0;for(var i=0;i<els.length&&done<1100;i++){var el=els[i];
+   if(el.dataset.cg){el.style.setProperty('transition','none','important');el.style.removeProperty('color');el.dataset.cgt='1';delete el.dataset.cg}
+   if(!inView(el))continue;done++;
    var cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||parseFloat(cs.opacity)===0)continue;
    var fg=parse(cs.color);if(!fg||fg.a===0)continue;
    var bg=backdrop(el);if(!bg)continue;
    var f2=over(fg,bg);
    if(cr(f2,bg)<MIN){var c=fix(f2,bg);el.style.setProperty('color','rgb('+Math.round(c.r)+','+Math.round(c.g)+','+Math.round(c.b)+')','important');el.dataset.cg='1'}
   }
+  document.querySelectorAll('[data-cgt]').forEach(function(x){x.style.removeProperty('transition');x.removeAttribute('data-cgt')});
  }catch(e){}
  busy=false}
 function sched(){if(timer)return;timer=setTimeout(function(){timer=0;pass()},350)}
@@ -14126,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='319';
+const BUILD='320';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15092,6 +15093,62 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  window.__capMult=(window.__capMult||1)+1;b.textContent='Loading…';b.disabled=true;
  try{[...(window.__ticks||[])].forEach(t=>t())}catch(x){}
  setTimeout(()=>{const d=document.getElementById('lomore');if(d)d.remove();try{put()}catch(x){}},1800)},true);
+})();
+</script>
+<style id="b320css">
+/* BUILD 320: layout and readability fixes found in the full sweep */
+/* You page: stat labels no longer touch each other */
+.stats{gap:6px;justify-content:space-between}
+.stats>div,.stats>div.rtpst{flex:0 1 auto;min-width:0;padding:0 2px}
+.stats small{white-space:nowrap}
+@media(max-width:380px){.stats small{font-size:11px}.stats b{font-size:18px}}
+/* Market cards: inner button no longer has its own rounded clip, so text is not cut by the corner */
+html .mkc>button.mkc,html[data-halo] .mkc>button.mkc{border:0;background:transparent;box-shadow:none;border-radius:0;overflow:visible;padding:8px 8px 12px}
+/* Long titles in thread / item headers end with "..." instead of running off the screen */
+.dmhead .who{min-width:0;flex:1 1 auto}
+.dmhead .who>*{min-width:0}
+.dmhead .who>span{flex:1 1 auto;overflow:hidden}
+/* Stream page: Watch / Clips labels were white on a near-white page */
+html body:not(#fz):not(#f2) .vsw:not(#a):not(#b):not(#c) button:not(#a):not(#b):not(#c):not([aria-pressed=true]){background:rgba(15,25,32,.84)!important;color:#fff!important;opacity:1!important}
+html body:not(#fz):not(#f2) .vsw:not(#a):not(#b):not(#c) button[aria-pressed="true"]:not(#a):not(#b):not(#c){color:#06182a!important;text-shadow:none!important}
+/* Primary sky-blue buttons: dark label instead of white (white on light blue was hard to read) */
+#xpl .xhost,html body:not(#fz) #xpl .xhost:not(#a):not(#b),.pgb{color:#06182a!important}
+/* Job / provider initial tile: was dark text on a dark tile in dark mode */
+.mkmono[style*="hsl("]{color:#fff}
+/* Grey helper text: darker in light mode so it passes the readability limit on tinted backgrounds, for any accent colour */
+html[data-halo][data-acc][data-theme="light"]:not(#x):not(#y){--muted:color-mix(in srgb,var(--ac) 25%,#444)}
+/* Post composer pills (Everyone, Fonts, icons, AI): blue text on silver was too faint, and almost invisible in dark mode */
+html body:not(#fz):not(#f2) .fb .fbaudb,html body:not(#fz):not(#f2) .fb #fbsbtn,html body:not(#fz):not(#f2) .fb .tb2:not(.col),html body:not(#fz):not(#f2) .fb .tb2 .ud,html body:not(#fz):not(#f2) .fb .aicb{color:color-mix(in srgb,var(--accent,#5ab4ff) 35%,#031425)!important}
+/* Earnings amounts */
+html:not([data-theme=dark]) .a.pos{color:#087a58}
+html[data-theme=dark] .a.pos{color:#2bc79a}
+/* Empty Clips screen: the highlighted label was white on light blue */
+html body:not(#fz):not(#f2) #pgce span:not([data-a]):not(#a):not(#b){color:#06182a!important}
+/* Settings menu: small captions */
+html body:not(#fz) .hamenu .hmsec{color:#c9c4dc!important}
+html .hamenu .hmt{text-shadow:0 1px 2px rgba(0,35,70,.55)}
+</style>
+<script id="b320js">
+/* Letters inside coloured avatar circles: pick dark or white, whichever is easier to read on that colour */
+(function(){
+const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const DARK=[8,16,28];
+function one(el){
+ if(el.dataset.av320&&el.style.getPropertyValue('color'))return;
+ const t=(el.textContent||'').trim();if(!t||el.querySelector('img,svg'))return;
+ const cs=getComputedStyle(el);const bi=cs.backgroundImage||'';
+ const toks=(bi.match(/(rgba?\([^)]*\)|color\(srgb [^)]*\))/g)||[]).map(x=>{const n=x.match(/[\d.]+/g).map(Number);return /^color/.test(x)?[n[0]*255,n[1]*255,n[2]*255,n.length>3?n[3]:1]:n}).filter(a=>a.length<4||a[3]>.5);
+ if(!toks.length)return;el.dataset.av320='1';
+ const mid=[0,1,2].map(i=>toks.reduce((s,a)=>s+a[i],0)/toks.length);
+ const L=lum(mid);const cw=1.05/(L+.05),cd=(L+.05)/(lum(DARK)+.05);
+ el.style.setProperty('color',cd>cw?'rgb(8,16,28)':'#fff','important');
+}
+let t=0;function run(){t=0;try{document.querySelectorAll('.av:not(.hasimg)').forEach(one)}catch(e){}}
+function sched(){if(t)return;t=setTimeout(run,250)}
+new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(sched).observe(document.body,{attributes:true,subtree:true,attributeFilter:['style']});
+document.documentElement&&new MutationObserver(()=>{try{document.querySelectorAll('.av').forEach(e=>{e.removeAttribute('data-av320');e.style.removeProperty('color')})}catch(x){}sched()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-acc','data-pal']});
+sched();
 })();
 </script>
 </body></html>
