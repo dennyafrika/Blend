@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='321';
+const BUILD='322';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15236,6 +15236,80 @@ document.addEventListener('click',e=>{let b;
  if(b=e.target.closest('[data-k321d]')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const ok=b.dataset.k321d==='ok',id=b.dataset.kid;
   rpc('kid_post_decide',{p_id:b.dataset.pid,p_ok:ok}).then(()=>{if(ok){OK.add(String(b.dataset.pid));W('blend_kidok',[...OK].slice(-500));mark()}say(ok?'Approved':'Rejected');queue(id)}).catch(()=>say('Could not save'));return}
 },true);
+})();
+</script>
+<style id="b322css">
+#cam322{position:fixed;inset:0;z-index:100000;background:radial-gradient(120% 90% at 50% 0%,#1d2b4f 0%,#0b1020 60%,#05070f 100%);color:#fff;display:flex;flex-direction:column;overflow:hidden;font-family:inherit}
+#cam322 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);background:#05070f;opacity:0;transition:opacity .5s ease}
+#cam322.on video{opacity:1}
+#cam322 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,15,.55) 0%,rgba(5,7,15,0) 22%,rgba(5,7,15,0) 55%,rgba(5,7,15,.85) 100%)}
+#cam322 .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 0}
+#cam322 .rb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,28,.55);color:#fff;font-size:20px;display:grid;place-items:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
+#cam322 .mid{position:relative;z-index:2;flex:1;display:grid;place-items:center;text-align:center;padding:0 24px}
+#cam322 .cnt{display:grid;place-items:center;gap:14px}
+#cam322 .ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:rgba(10,14,28,.55);border:3px solid rgba(255,255,255,.9);box-shadow:0 0 0 10px rgba(90,180,255,.18),0 0 60px rgba(90,180,255,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:cam322p 1s ease-in-out infinite}
+#cam322 .ring b{font-size:84px;line-height:1;font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#cam322 .lab{font-size:18px;font-weight:700;padding:8px 16px;border-radius:999px;background:rgba(10,14,28,.6);color:#fff;text-shadow:none}
+#cam322 .note{font-size:15px;max-width:300px;line-height:1.45;padding:12px 16px;border-radius:16px;background:rgba(10,14,28,.72);color:#fff}
+@keyframes cam322p{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#cam322 .ring{animation:none}}
+#cam322 .bot{position:relative;z-index:2;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 22px)}
+#cam322 .hint{text-align:center;font-size:14px;font-weight:600;margin:0 0 12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#cam322 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#cam322 .pair button{border:0;border-radius:22px;padding:16px 10px;color:#fff;font-weight:800;font-size:16px;display:grid;gap:4px;place-items:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+#cam322 .pair button small{font-size:12.5px;font-weight:600;opacity:.95}
+#cam322 .pair .gl{background:linear-gradient(135deg,#e11d48,#be123c)}
+#cam322 .pair .ps{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+#cam322 .pair button:active{transform:scale(.98)}
+#cam322 .cancel{display:block;margin:14px auto 0;background:rgba(10,14,28,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 22px;font-weight:700;font-size:15px;cursor:pointer}
+#cam322 [hidden]{display:none!important}
+</style>
+<script id="b322js">
+(function(){
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
+let bypass=false,ov=null,stream=null,facing='user',timer=null,mode='';
+const stop=()=>{if(stream){try{stream.getTracks().forEach(t=>t.stop())}catch(_){}stream=null}};
+const clear=()=>{if(timer){clearInterval(timer);timer=null}};
+const close=()=>{clear();stop();if(ov){ov.remove();ov=null}document.removeEventListener('keydown',esc,true)};
+const esc=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
+const $=s=>ov&&ov.querySelector(s);
+function countdown(label,done,cancel){clear();let n=3;
+ $('.cnt').hidden=false;$('.lab').textContent=label;$('.num').textContent=n;$('.pair').hidden=true;$('.hint').hidden=true;$('.cancel').hidden=!cancel;$('.note').hidden=true;
+ timer=setInterval(()=>{n--;if(n<=0){clear();$('.cnt').hidden=true;done()}else $('.num').textContent=n},1000)}
+async function startCam(){
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nocam');
+  stop();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
+  const v=$('video');if(!v){stop();return}v.srcObject=stream;v.muted=true;v.setAttribute('playsinline','');try{await v.play()}catch(_){}
+  ov.classList.add('on');return true}
+ catch(e){const n=$('.note');if(n){n.hidden=false;n.textContent=(e&&e.name==='NotAllowedError')?'Camera is blocked. Allow it in your browser settings to see yourself. You can still go on.':'No camera found. You can still go on.'}return false}}
+function showChoice(){if(!ov)return;$('.cnt').hidden=true;$('.pair').hidden=false;$('.hint').hidden=false;$('.cancel').hidden=true}
+function launch(kind,btn){
+ countdown(kind==='live'?'Going live in':'Starting your private session in',()=>{
+  const b=btn&&document.body.contains(btn)?btn:document.querySelector(kind==='live'?'.golive:not(.psent)':'.golive.psent');
+  close();setTimeout(()=>{bypass=true;try{b&&b.click()}finally{setTimeout(()=>{bypass=false},80)}},300)},true)}
+function open(btn,kind0){
+ close();ov=document.createElement('div');ov.id='cam322';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Camera preview');
+ ov.innerHTML='<video autoplay playsinline muted></video><div class="shade"></div>'
+  +'<div class="top"><button class="rb" data-c="x" type="button" aria-label="Close">\u2715</button><button class="rb" data-c="flip" type="button" aria-label="Switch camera">\u21BB</button></div>'
+  +'<div class="mid"><div class="cnt" aria-live="assertive"><div class="ring"><b class="num">3</b></div><span class="lab">Get ready</span></div><p class="note" hidden></p></div>'
+  +'<div class="bot"><p class="hint" hidden>Look good? Pick how you want to go.</p><div class="pair" hidden><button class="gl" data-c="live" type="button"><span>\u25CF Go live</span><small>Stream to everyone</small></button><button class="ps" data-c="priv" type="button"><span>\uD83D\uDD12 Private session</span><small>1:1 with a viewer</small></button></div><button class="cancel" data-c="cancel" type="button" hidden>Cancel</button></div>';
+ document.body.appendChild(ov);document.addEventListener('keydown',esc,true);
+ ov._btn=btn;
+ ov.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const k=c.dataset.c;
+  if(k==='x')close();
+  else if(k==='flip'){facing=facing==='user'?'environment':'user';startCam()}
+  else if(k==='live')launch('live',document.querySelector('.golive:not(.psent)'));
+  else if(k==='priv')launch('priv',document.querySelector('.golive.psent'));
+  else if(k==='cancel'){clear();showChoice();if(!stream)startCam()}});
+ facing='user';
+ const go=startCam();
+ countdown('Get ready',()=>{const n=$('.note');if(n&&!stream){n.hidden=false;n.textContent='Allow the camera when your phone asks.'}Promise.race([go,new Promise(r=>setTimeout(r,2500))]).then(()=>{const n2=$('.note');if(n2&&stream)n2.hidden=true;showChoice()})},false);
+ const x=$('[data-c=x]');x&&x.focus()}
+document.addEventListener('click',e=>{
+ if(bypass)return;
+ const b=e.target.closest&&e.target.closest('.golive');if(!b||!document.querySelector('#s-videos')||!document.querySelector('#s-videos').contains(b))return;
+ if(J('blend_kids',{on:false}).on)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(b)},true);
 })();
 </script>
 </body></html>
