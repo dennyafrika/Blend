@@ -14967,11 +14967,11 @@ const api=()=>window.__BK&&window.__BK.api;
 const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
 const defs=()=>({dl:LS('blend_dl','1')!=='0',sh:LS('blend_sh','1')!=='0'});
 let X=defs();
-window.__DSX=()=>({...(X.dl?{}:{nodl:1}),...(X.sh?{}:{nosh:1})});
+window.__DSX=()=>{const x=document.querySelector('.dsrow')?X:defs();return {...(x.dl?{}:{nodl:1}),...(x.sh?{}:{nosh:1})}};
 /* the new-post box keeps working: add the two choices to every post form that has media */
 const _v=window.__VFS||(()=>({}));
 window.__VFS=()=>({..._v(),...(window.__AUDF?window.__AUDF():{}),...window.__DSX()});
-function addRow(t){if(!t||t.dataset.dsx)return;t.dataset.dsx='1';X=defs();
+function addRow(t){if(!t||t.dataset.dsx)return;t.dataset.dsx='1';if(t.id==='newText')return;X=defs();
  const w=t.closest('.fbta')||t.parentNode;const d=document.createElement('div');d.className='dsrow';
  d.innerHTML='<label><input type="checkbox" data-ds="dl"'+(X.dl?' checked':'')+'> Let people download</label><label><input type="checkbox" data-ds="sh"'+(X.sh?' checked':'')+'> Let people share</label>';
  t.id==='newText'&&w.classList&&w.classList.contains('fbta')?w.insertAdjacentElement('beforebegin',d):((t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.id!=='newText'?t.insertAdjacentElement('afterend',d):w.appendChild(d))}
