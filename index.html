@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='322';
+const BUILD='323';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15240,8 +15240,7 @@ document.addEventListener('click',e=>{let b;
 </script>
 <style id="b322css">
 #cam322{position:fixed;inset:0;z-index:100000;background:radial-gradient(120% 90% at 50% 0%,#1d2b4f 0%,#0b1020 60%,#05070f 100%);color:#fff;display:flex;flex-direction:column;overflow:hidden;font-family:inherit}
-#cam322 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);background:#05070f;opacity:0;transition:opacity .5s ease}
-#cam322.on video{opacity:1}
+#cam322 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);background:#05070f;-webkit-transform:scaleX(-1)}
 #cam322 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,15,.55) 0%,rgba(5,7,15,0) 22%,rgba(5,7,15,0) 55%,rgba(5,7,15,.85) 100%)}
 #cam322 .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 0}
 #cam322 .rb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,28,.55);color:#fff;font-size:20px;display:grid;place-items:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
@@ -15279,8 +15278,11 @@ function countdown(label,done,cancel){clear();let n=3;
 async function startCam(){
  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nocam');
   stop();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
-  const v=$('video');if(!v){stop();return}v.srcObject=stream;v.muted=true;v.setAttribute('playsinline','');try{await v.play()}catch(_){}
-  ov.classList.add('on');return true}
+  const v=$('video');if(!v){stop();return}v.muted=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.srcObject=stream;
+  const pl=()=>{try{const q=v.play();q&&q.catch&&q.catch(()=>{})}catch(_){}};pl();v.onloadedmetadata=pl;v.oncanplay=pl;
+  ov.classList.add('on');
+  setTimeout(()=>{const n=$('.note'),vv=$('video');if(n&&vv&&stream&&!vv.videoWidth){n.hidden=false;n.textContent='The camera is on but no picture yet. Tap the switch-camera button at the top right.'}},2500);
+  return true}
  catch(e){const n=$('.note');if(n){n.hidden=false;n.textContent=(e&&e.name==='NotAllowedError')?'Camera is blocked. Allow it in your browser settings to see yourself. You can still go on.':'No camera found. You can still go on.'}return false}}
 function showChoice(){if(!ov)return;$('.cnt').hidden=true;$('.pair').hidden=false;$('.hint').hidden=false;$('.cancel').hidden=true}
 function launch(kind,btn){
@@ -15305,6 +15307,16 @@ function open(btn,kind0){
  const go=startCam();
  countdown('Get ready',()=>{const n=$('.note');if(n&&!stream){n.hidden=false;n.textContent='Allow the camera when your phone asks.'}Promise.race([go,new Promise(r=>setTimeout(r,2500))]).then(()=>{const n2=$('.note');if(n2&&stream)n2.hidden=true;showChoice()})},false);
  const x=$('[data-c=x]');x&&x.focus()}
+let seen=false;
+setInterval(()=>{const g=document.querySelector('#s-videos .golive:not(.psent)');const vis=!!(g&&g.offsetParent!==null);
+ if(!vis){seen=false;return}
+ if(seen||ov||bypass)return;
+ if(document.querySelector('#scrim:not([hidden]) .sheet'))return;
+ try{if(window.__LK&&__LK.active&&__LK.active())return}catch(_){}
+ seen=true;
+ if(J('blend_kids',{on:false}).on)return;
+ try{if(!(window.__SB&&__SB.isIn&&__SB.isIn()))return}catch(_){return}
+ open(g)},400);
 document.addEventListener('click',e=>{
  if(bypass)return;
  const b=e.target.closest&&e.target.closest('.golive');if(!b||!document.querySelector('#s-videos')||!document.querySelector('#s-videos').contains(b))return;
