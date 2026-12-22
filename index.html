@@ -15313,8 +15313,9 @@ function showSetup(){$('.pair').hidden=true;$('.hint').hidden=true;$('.setup').h
 async function runLive(title,g,au){
  document.body.classList.add('auto322');setTimeout(()=>document.body.classList.remove('auto322'),6000);
  const uh=setInterval(()=>{if(document.querySelector('[data-b313]'))document.body.classList.remove('auto322')},150);setTimeout(()=>clearInterval(uh),6500);
+ try{window.__b325api&&window.__b325api.showLoad(au?'Starting your audio room':'Going live','Getting your '+(au?'microphone':'camera')+' and room ready. You will appear live in a moment.',title)}catch(e){}
  close();await wait(350);
- const b=document.querySelector('.golive:not(.psent)');if(!b){document.body.classList.remove('auto322');return}
+ const b=document.querySelector('.golive:not(.psent)');if(!b){document.body.classList.remove('auto322');try{window.__b325api.hideLoad()}catch(e){}return}
  bypass=true;try{b.click()}finally{bypass=false}
  const t=await until(()=>document.querySelector('#lvTitle'),2000);(window.__c322=window.__c322||[]).push('lvTitle:'+!!t);
  if(t){t.value=title;const sel=document.querySelector('#lvGifts');if(sel)sel.value=g?'On':'Off';
@@ -15448,21 +15449,21 @@ setInterval(()=>{
 },400);
 /* ---------- end screen ---------- */
 function dur(ms){const s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+'h '+m+'m':m?m+'m '+x+'s':x+'s'}
-async function others(){
+async function others(st){
  let out=[];
  try{const a=window.__BK&&window.__BK.api&&window.__BK.api();
-  if(a&&a.col){const me=a.uid&&a.uid();const sn=await a.col('lives').get();sn.docs.forEach(d=>{const v=d.data?d.data():d;if(!v||d.id===me)return;out.push({id:d.id,title:v.title||'Live now',audio:!!v.audio,n:v.viewers||0,name:v.name||''})})}
+  if(a&&a.col){const me=a.uid&&a.uid();const sn=await a.col('lives').get();sn.docs.forEach(d=>{const v=d.data?d.data():d;if(!v||d.id===me||v.uid===me||(st&&st.host&&v.title===st.title))return;out.push({id:d.id,title:v.title||'Live now',audio:!!v.audio,n:v.viewers||0,name:v.name||''})})}
  }catch(e){}
  if(!out.length){try{if(typeof LIVES!=='undefined'&&typeof P!=='undefined')out=LIVES.map(l=>({id:l.id,title:l.title,audio:false,n:l.viewers||0,name:(P[l.u]||{}).n||''}))}catch(e){}}
  const pref=getPref();
  out.sort((x,y)=>((pref==='audio')===y.audio)-((pref==='audio')===x.audio)||y.n-x.n);
  return out.slice(0,6)}
 function closeAn(){const a=$('#an325');if(a)a.remove();document.body.classList.remove('ov325open');window.__an325open=0;
- try{if(typeof setTab==='function'){/* stay on Stream page */}}catch(e){}}
+ try{const h=$('#homeScroll');if(h)h.scrollTop=0}catch(e){}}
 async function showEnd(st){
- hideLoad();const old=$('#an325');if(old)old.remove();
+ hideLoad();try{if(typeof setTab==='function')setTab('home')}catch(e){}const old=$('#an325');if(old)old.remove();
  const a=document.createElement('div');a.id='an325';a.setAttribute('role','dialog');a.setAttribute('aria-label','Stream summary');
- const worth=st&&(st.host||st.chat||st.hearts);const live=await others();
+ const worth=st&&(st.host||st.chat||st.hearts);const live=await others(st);
  let h='<div class="in">';
  if(st&&st.host){
   h+='<h2>Your stream has ended</h2><p class="sub">'+esc(st.title)+'</p><div class="g5">'
