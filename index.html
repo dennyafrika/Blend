@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='323';
+const BUILD='324';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15262,19 +15262,42 @@ document.addEventListener('click',e=>{let b;
 #cam322 .pair button:active{transform:scale(.98)}
 #cam322 .cancel{display:block;margin:14px auto 0;background:rgba(10,14,28,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 22px;font-weight:700;font-size:15px;cursor:pointer}
 #cam322 [hidden]{display:none!important}
+#cam322 .setup{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 18px)}
+#cam322 .card{border-radius:26px;padding:18px 16px 16px;background:rgba(10,14,28,.78);border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 50px rgba(0,0,0,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#cam322 .card h3{margin:0 0 12px;font-size:20px;font-weight:800;color:#fff;text-align:center}
+#cam322 .card label.f{display:block;font-size:13px;font-weight:700;color:#d7e3ff;margin:0 2px 6px}
+#cam322 .card input{width:100%;box-sizing:border-box;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-size:16px;padding:13px 14px;outline:0}
+#cam322 .card input::placeholder{color:#b9c6e6}
+#cam322 .card input:focus{border-color:#7db8ff;box-shadow:0 0 0 3px rgba(90,180,255,.28)}
+#cam322 .row{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:15px;color:#fff}
+#cam322 .sw{width:54px;height:32px;border-radius:999px;border:0;background:rgba(255,255,255,.25);position:relative;cursor:pointer;transition:background .2s}
+#cam322 .sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .2s}
+#cam322 .sw[aria-checked=true]{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+#cam322 .sw[aria-checked=true]::after{transform:translateX(22px)}
+#cam322 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 14px;padding:4px;border-radius:16px;background:rgba(255,255,255,.12)}
+#cam322 .seg button{border:0!important;box-shadow:none!important;border-radius:12px;padding:10px 6px;font-weight:700;font-size:14.5px;background:transparent;color:#e6eeff;cursor:pointer}
+#cam322 .seg button.on{background:#fff;color:#0b1020}
+#cam322 .start{display:block;width:100%;border:0;border-radius:20px;padding:15px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#e11d48,#be123c);box-shadow:0 10px 26px rgba(225,29,72,.4);cursor:pointer}
+#cam322 .back{display:block;margin:10px auto 0;background:transparent;border:0;color:#d7e3ff;font-weight:700;font-size:15px;padding:6px 12px;cursor:pointer}
+body.auto322 #scrim{opacity:0!important;pointer-events:none!important;transition:none!important}
+body.cam322open #scrim{z-index:100001!important;background:rgba(5,7,15,.35)!important}
+body.cam322open #scrim .sheet{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 </style>
 <script id="b322js">
 (function(){
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
-let bypass=false,ov=null,stream=null,facing='user',timer=null,mode='';
+let bypass=false,ov=null,stream=null,facing='user',timer=null,watch=null,gifts=true,audio=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const until=async(f,ms)=>{const t=Date.now();while(Date.now()-t<ms){const v=f();if(v)return v;await wait(60)}return null};
 const stop=()=>{if(stream){try{stream.getTracks().forEach(t=>t.stop())}catch(_){}stream=null}};
 const clear=()=>{if(timer){clearInterval(timer);timer=null}};
-const close=()=>{clear();stop();if(ov){ov.remove();ov=null}document.removeEventListener('keydown',esc,true)};
+const close=()=>{clear();if(watch){clearInterval(watch);watch=null}stop();if(ov){ov.remove();ov=null}document.body.classList.remove('cam322open');document.removeEventListener('keydown',esc,true)};
 const esc=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
 const $=s=>ov&&ov.querySelector(s);
+const sheetOpen=()=>!!document.querySelector('#scrim:not([hidden]) .sheet');
 function countdown(label,done,cancel){clear();let n=3;
- $('.cnt').hidden=false;$('.lab').textContent=label;$('.num').textContent=n;$('.pair').hidden=true;$('.hint').hidden=true;$('.cancel').hidden=!cancel;$('.note').hidden=true;
- timer=setInterval(()=>{n--;if(n<=0){clear();$('.cnt').hidden=true;done()}else $('.num').textContent=n},1000)}
+ $('.cnt').hidden=false;$('.lab').textContent=label;$('.num').textContent=n;$('.pair').hidden=true;$('.hint').hidden=true;$('.setup').hidden=true;$('.cancel').hidden=!cancel;$('.note').hidden=true;
+ timer=setInterval(()=>{n--;if(n<=0){clear();$('.cnt').hidden=true;$('.cancel').hidden=true;done()}else $('.num').textContent=n},1000)}
 async function startCam(){
  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nocam');
   stop();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
@@ -15284,24 +15307,46 @@ async function startCam(){
   setTimeout(()=>{const n=$('.note'),vv=$('video');if(n&&vv&&stream&&!vv.videoWidth){n.hidden=false;n.textContent='The camera is on but no picture yet. Tap the switch-camera button at the top right.'}},2500);
   return true}
  catch(e){const n=$('.note');if(n){n.hidden=false;n.textContent=(e&&e.name==='NotAllowedError')?'Camera is blocked. Allow it in your browser settings to see yourself. You can still go on.':'No camera found. You can still go on.'}return false}}
-function showChoice(){if(!ov)return;$('.cnt').hidden=true;$('.pair').hidden=false;$('.hint').hidden=false;$('.cancel').hidden=true}
-function launch(kind,btn){
- countdown(kind==='live'?'Going live in':'Starting your private session in',()=>{
-  const b=btn&&document.body.contains(btn)?btn:document.querySelector(kind==='live'?'.golive:not(.psent)':'.golive.psent');
-  close();setTimeout(()=>{bypass=true;try{b&&b.click()}finally{setTimeout(()=>{bypass=false},80)}},300)},true)}
-function open(btn,kind0){
+function showChoice(){if(!ov)return;$('.cnt').hidden=true;$('.setup').hidden=true;$('.pair').hidden=false;$('.hint').hidden=false;$('.cancel').hidden=true}
+function showSetup(){$('.pair').hidden=true;$('.hint').hidden=true;$('.setup').hidden=false;const t=$('#c322t');t&&t.focus()}
+/* go live: fill the ordinary stream sheets for the person, out of sight, then let the normal start run */
+async function runLive(title,g,au){
+ document.body.classList.add('auto322');setTimeout(()=>document.body.classList.remove('auto322'),6000);
+ const uh=setInterval(()=>{if(document.querySelector('[data-b313]'))document.body.classList.remove('auto322')},150);setTimeout(()=>clearInterval(uh),6500);
+ close();await wait(350);
+ const b=document.querySelector('.golive:not(.psent)');if(!b){document.body.classList.remove('auto322');return}
+ bypass=true;try{b.click()}finally{bypass=false}
+ const t=await until(()=>document.querySelector('#lvTitle'),2000);(window.__c322=window.__c322||[]).push('lvTitle:'+!!t);
+ if(t){t.value=title;const sel=document.querySelector('#lvGifts');if(sel)sel.value=g?'On':'Off';
+  const go=document.querySelector('[data-a="startlive"]');(window.__c322=window.__c322||[]).push('go:'+!!go);go&&go.click();
+  const m=await until(()=>document.querySelector(au?'[data-lk="goa"]':'[data-lk="gov"]'),1500);m&&m.click()}
+ setTimeout(()=>document.body.classList.remove('auto322'),700)}
+/* private sessions: the normal Private Sessions panel opens on top of the live camera */
+function openPriv(){
+ const b=document.querySelector('.golive.psent');(window.__c322=window.__c322||[]).push('psent:'+!!b);if(b){bypass=true;try{b.click()}finally{bypass=false}}
+ let gone=0;if(watch)clearInterval(watch);
+ watch=setInterval(()=>{if(!ov){clearInterval(watch);watch=null;return}
+  try{if(window.__LK&&__LK.active&&__LK.active()){close();return}}catch(_){}
+  if(sheetOpen()){gone=0;return}
+  if(++gone>=3){clearInterval(watch);watch=null;showChoice()}},400)}
+function open(){
  close();ov=document.createElement('div');ov.id='cam322';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Camera preview');
  ov.innerHTML='<video autoplay playsinline muted></video><div class="shade"></div>'
   +'<div class="top"><button class="rb" data-c="x" type="button" aria-label="Close">\u2715</button><button class="rb" data-c="flip" type="button" aria-label="Switch camera">\u21BB</button></div>'
   +'<div class="mid"><div class="cnt" aria-live="assertive"><div class="ring"><b class="num">3</b></div><span class="lab">Get ready</span></div><p class="note" hidden></p></div>'
-  +'<div class="bot"><p class="hint" hidden>Look good? Pick how you want to go.</p><div class="pair" hidden><button class="gl" data-c="live" type="button"><span>\u25CF Go live</span><small>Stream to everyone</small></button><button class="ps" data-c="priv" type="button"><span>\uD83D\uDD12 Private session</span><small>1:1 with a viewer</small></button></div><button class="cancel" data-c="cancel" type="button" hidden>Cancel</button></div>';
- document.body.appendChild(ov);document.addEventListener('keydown',esc,true);
- ov._btn=btn;
+  +'<div class="bot"><p class="hint" hidden>Look good? Pick how you want to go.</p><div class="pair" hidden><button class="gl" data-c="live" type="button"><span>\u25CF Go live</span><small>Stream to everyone</small></button><button class="ps" data-c="priv" type="button"><span>\uD83D\uDD12 Private session</span><small>1:1 with a viewer</small></button></div><button class="cancel" data-c="cancel" type="button" hidden>Cancel</button></div>'
+  +'<div class="setup" hidden><div class="card"><h3>Set up your stream</h3><label class="f" for="c322t">What is your stream about?</label><input id="c322t" maxlength="80" value="Chatting with you" autocomplete="off"><div class="row"><span>Let viewers send gifts</span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Gifts" data-c="gifts"></button></div><div class="seg" role="group" aria-label="Stream type"><button type="button" class="on" data-c="vid">Video</button><button type="button" data-c="aud">Audio room</button></div><button class="start" type="button" data-c="start">Start stream</button><button class="back" type="button" data-c="back">Back</button></div></div>';
+ document.body.appendChild(ov);document.body.classList.add('cam322open');document.addEventListener('keydown',esc,true);
+ gifts=true;audio=false;
  ov.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const k=c.dataset.c;
   if(k==='x')close();
   else if(k==='flip'){facing=facing==='user'?'environment':'user';startCam()}
-  else if(k==='live')launch('live',document.querySelector('.golive:not(.psent)'));
-  else if(k==='priv')launch('priv',document.querySelector('.golive.psent'));
+  else if(k==='live')showSetup();
+  else if(k==='back')showChoice();
+  else if(k==='gifts'){gifts=!gifts;c.setAttribute('aria-checked',String(gifts))}
+  else if(k==='vid'||k==='aud'){audio=k==='aud';ov.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===c))}
+  else if(k==='start'){const title=(($('#c322t').value||'').trim())||'Chatting with you';countdown('Going live in',()=>runLive(title,gifts,audio),true)}
+  else if(k==='priv')countdown('Starting your private session in',openPriv,true);
   else if(k==='cancel'){clear();showChoice();if(!stream)startCam()}});
  facing='user';
  const go=startCam();
@@ -15311,17 +15356,17 @@ let seen=false;
 setInterval(()=>{const g=document.querySelector('#s-videos .golive:not(.psent)');const vis=!!(g&&g.offsetParent!==null);
  if(!vis){seen=false;return}
  if(seen||ov||bypass)return;
- if(document.querySelector('#scrim:not([hidden]) .sheet'))return;
+ if(sheetOpen())return;
  try{if(window.__LK&&__LK.active&&__LK.active())return}catch(_){}
  seen=true;
  if(J('blend_kids',{on:false}).on)return;
  try{if(!(window.__SB&&__SB.isIn&&__SB.isIn()))return}catch(_){return}
- open(g)},400);
+ open()},400);
 document.addEventListener('click',e=>{
  if(bypass)return;
  const b=e.target.closest&&e.target.closest('.golive');if(!b||!document.querySelector('#s-videos')||!document.querySelector('#s-videos').contains(b))return;
  if(J('blend_kids',{on:false}).on)return;
- e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(b)},true);
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open()},true);
 })();
 </script>
 </body></html>
