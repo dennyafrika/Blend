@@ -3074,7 +3074,7 @@ const W={id:'',t:0,play:false,speed:1,desc:false,timer:null};
 const SUBS={kabelo:'240K',amara:'96K',tom:'1.2M',priya:'58K',jabu:'410K',lindi:'12K'};
 const CATS=['All','Music','Cooking','Tech','Travel','Photo'];
 const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60,p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):m)+':'+p(r)};
-const vsw=()=>`<div class="vsw"><button data-a="vmode" data-m="watch" aria-pressed="${S.vmode==='watch'}">Watch</button><button data-a="vmode" data-m="clips" aria-pressed="${S.vmode==='clips'}">Clips</button><button data-a="vmode" data-m="live" aria-pressed="${S.vmode==='live'}">Live</button></div>`;
+const vsw=()=>`<div class="vsw"><button data-a="vmode" data-m="watch" aria-pressed="${S.vmode==='watch'}">Watch</button><button data-a="vmode" data-m="clips" aria-pressed="${S.vmode==='clips'}">Clips</button><button data-a="vmode" data-m="live" aria-pressed="${S.vmode==='live'}">Streams</button></div>`;
 const vrow=v=>`<button class="vrow" data-a="vopen" data-id="${v.id}"><span class="thumb sm" style="${art(v.c)}"><span class="vlen">${fmtT(v.len)}</span></span><span class="t"><b>${esc(v.title)}</b><small>${esc(P[v.u].n)}<br>${fmt(v.views)} views · ${v.age}</small></span></button>`;
 function vcard(v){
  const L=S.later.has(v.id);
@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='327';
+const BUILD='328';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15549,7 +15549,7 @@ function swipeTo(d){
  setTimeout(()=>{try{window.openLive(n)}catch(e){}setTimeout(()=>{window.__sw325=false},600)},180)}
 
 /* the third tab on the video page is called Live */
-let rn=0;function rename(){rn=0;document.querySelectorAll('[data-a="vmode"][data-m="live"]').forEach(x=>{if(x.children.length===0&&x.textContent.trim()==='Stream')x.textContent='Live'})}
+let rn=0;function rename(){rn=0;document.querySelectorAll('[data-a="vmode"][data-m="live"]').forEach(x=>{if(x.children.length===0&&/^(Stream|Live)$/.test(x.textContent.trim()))x.textContent='Streams'})}
 new MutationObserver(()=>{if(!rn)rn=requestAnimationFrame(rename)}).observe(document.body,{childList:true,subtree:true});rename();
 
 /* Live page: the two cards sit side by side, categories under them, then the list */
@@ -15563,7 +15563,7 @@ new MutationObserver(()=>{if(!rn)rn=requestAnimationFrame(rename)}).observe(docu
    const g=sc.querySelector('.golive:not(.psent)');
    if(g&&!g.parentElement.classList.contains('lrow325')){const w=document.createElement('div');w.className='lrow325';g.parentElement.insertBefore(w,g);w.appendChild(g)}
    const uh=sc.querySelector('.uh'),row=sc.querySelector('.lrow325');
-   if(uh){const b=uh.querySelector('b');if(b&&/^Stream now$/i.test(b.textContent.trim()))b.textContent='Live now'}
+   if(uh){const b=uh.querySelector('b');if(b&&/^(Stream|Live) now$/i.test(b.textContent.trim()))b.textContent='Streams now'}
    let cats=sc.querySelector('.lcats');
    if(!cats&&uh){const cat=window.__lcat||'All';uh.insertAdjacentHTML('beforebegin','<div class="lcats" role="tablist" aria-label="Stream categories">'+CL.map(c=>'<button class="chip" role="tab" data-lx="cat" data-c="'+c+'" aria-pressed="'+(c===cat)+'">'+c+'</button>').join('')+'</div>');cats=sc.querySelector('.lcats')}
    if(cats&&uh&&row&&cats.previousElementSibling!==row){row.insertAdjacentElement('afterend',cats)}
