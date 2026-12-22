@@ -15517,6 +15517,8 @@ function cover(){
   return r}
 })();
 
+/* bottom video button always opens the normal Watch/Clips/Stream page, never the camera */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nav [data-a="tab"][data-t="videos"]');if(!b)return;try{if(S.vmode==='live')S.vmode='clips'}catch(x){}},true);
 /* the old simple room: let its own summary stand, just hide the loading screen */
 window.__b325api={showLoad,hideLoad,showEnd};
 })();
