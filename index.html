@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='324';
+const BUILD='325';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15367,6 +15367,136 @@ document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('.golive');if(!b||!document.querySelector('#s-videos')||!document.querySelector('#s-videos').contains(b))return;
  if(J('blend_kids',{on:false}).on)return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open()},true);
+})();
+</script>
+<style id="b325css">
+#ov325{position:fixed;inset:0;z-index:100002;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#1d2b4f 0%,#0b1020 60%,#05070f 100%);font-family:inherit}
+#ov325 .sp{flex:none;box-sizing:border-box;width:84px;height:84px;min-height:84px;max-height:84px;border-radius:50%;border:5px solid rgba(255,255,255,.18);border-top-color:#fff;animation:ov325 .9s linear infinite}
+#ov325 h2{margin:0;font-size:24px;font-weight:800;color:#fff}
+#ov325 p{margin:0;font-size:15px;color:#e6ecff;max-width:290px;line-height:1.45}
+#ov325 .tt{font-size:16px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);padding:8px 16px;border-radius:999px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes ov325{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#ov325 .sp{animation-duration:3s}}
+#an325{position:fixed;inset:0;z-index:100000;overflow:auto;-webkit-overflow-scrolling:touch;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#1d2b4f 0%,#0b1020 60%,#05070f 100%);font-family:inherit;padding:calc(env(safe-area-inset-top,0px) + 28px) 18px calc(env(safe-area-inset-bottom,0px) + 28px)}
+#an325 .in{max-width:520px;margin:0 auto;display:grid;gap:16px}
+#an325 h2{margin:0;font-size:26px;font-weight:800;color:#fff}
+#an325 .sub{margin:0;color:#cfd9f5;font-size:15px}
+#an325 .g5{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#an325 .st{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px;display:grid;gap:4px}
+#an325 .st b{background:none;font-size:30px;line-height:1.1;font-weight:800;color:#fff}
+#an325 .st small{font-size:13px;color:#cfd9f5;font-weight:600}
+#an325 h3{margin:6px 0 0;font-size:18px;color:#fff}
+#an325 .lst{display:grid;gap:10px}
+#an325 .lv{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;color:#fff;font:inherit;cursor:pointer;width:100%}
+#an325 .lv .dot{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#e11d48,#be123c);display:grid;place-items:center;font-size:18px;flex:none}
+#an325 .lv .dot.au{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+#an325 .lv span{display:grid;gap:2px;min-width:0}
+#an325 .lv b{color:#fff;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#an325 .lv small{color:#cfd9f5;font-size:13px}
+#an325 .done{border:0;border-radius:20px;padding:16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563eb,#1d4ed8);cursor:pointer;width:100%}
+#an325 .note{font-size:13px;color:#b9c6ea;margin:0}
+body.ov325open #scrim{z-index:100003}
+</style>
+<script id="b325js">
+(function(){
+if(window.__b325)return;window.__b325=1;
+const $=q=>document.querySelector(q);
+let ov=null,ovT=0,ovPoll=0,ovStart=0;
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function setPref(k){try{localStorage.setItem('blend_lastkind',k)}catch(e){}}
+function getPref(){try{return localStorage.getItem('blend_lastkind')||''}catch(e){return ''}}
+/* ---------- loading screen ---------- */
+function hideLoad(){if(ov){ov.remove();ov=null}clearInterval(ovPoll);ovPoll=0;document.body.classList.remove('ov325open')}
+function showLoad(head,sub,title){
+ hideLoad();ov=document.createElement('div');ov.id='ov325';ov.setAttribute('role','status');ov.setAttribute('aria-live','polite');
+ ov.innerHTML='<div class="sp" aria-hidden="true"></div><h2>'+esc(head)+'</h2>'+(title?'<div class="tt">'+esc(title)+'</div>':'')+'<p>'+esc(sub)+'</p>';
+ document.body.appendChild(ov);document.body.classList.add('ov325open');ovStart=Date.now();
+ ovPoll=setInterval(()=>{
+  const r=$('#lkr'),c=$('#lkcount'),age=Date.now()-ovStart;
+  const t=$('.toast');const tx=t?t.textContent:'';
+  if(r&&c&&!/Connecting/i.test(c.textContent)){hideLoad();return}
+  if(age>1500&&/Could not|Allow|needs|Stream needs|denied|blocked|try again/i.test(tx)){hideLoad();return}
+  if(age>25000){hideLoad();return}
+  if(age>3000&&!r&&!$('.sheet')&&!$('[data-b313]')&&!document.querySelector('.lroom,.liveroom,#liveRoom')&&age>6000&&!$('.toast')){/* nothing is happening */}
+ },250);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('[data-lk="gov"],[data-lk="goa"],[data-a="liveopen"]');if(!b)return;
+ if(b.matches('[data-a="liveopen"]')){showLoad('Joining the stream','Hang on, connecting you now.');return}
+ const au=b.matches('[data-lk="goa"]');setPref(au?'audio':'video');
+ const t=($('#lvTitle')&&$('#lvTitle').value||'').trim();
+ showLoad(au?'Starting your audio room':'Going live','Getting your '+(au?'microphone':'camera')+' and room ready. You will appear live in a moment.',t);
+},true);
+/* ---------- stats collector ---------- */
+let G=null,chatObs=null,heartObs=null;
+function parseCount(){const c=$('#lkcount');if(!c)return null;const t=c.textContent||'';if(/Connecting/i.test(t))return null;
+ const w=t.match(/([\d.,]+)\s*([KkMm]?)\s*watching/),j=t.match(/([\d.,]+)\s*([KkMm]?)\s*joined/);
+ const n=x=>{if(!x)return 0;let v=parseFloat(x[1].replace(/,/g,''));if(/k/i.test(x[2]))v*=1e3;if(/m/i.test(x[2]))v*=1e6;return Math.round(v)||0};
+ return{w:n(w),j:n(j)}}
+function startStats(r){
+ const title=(r.querySelector('.lkh b')||{}).textContent||'Your stream';
+ G={t0:Date.now(),title,host:!r.querySelector('[data-lk="rep"]'),peak:0,joined:0,chat:0,hearts:0,audio:getPref()==='audio'};
+ if(chatObs)chatObs.disconnect();if(heartObs)heartObs.disconnect();
+ const attach=()=>{const c=$('#lkchat');if(c&&!c.__b325){c.__b325=1;chatObs=new MutationObserver(m=>{m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList&&n.classList.contains('lkm')&&!n.classList.contains('sys')&&G)G.chat++}))});chatObs.observe(c,{childList:true})}};
+ attach();setTimeout(attach,800);
+ heartObs=new MutationObserver(m=>{m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList&&n.classList.contains('lkh2')&&G)G.hearts++}))});heartObs.observe(r,{childList:true});
+}
+setInterval(()=>{
+ const r=$('#lkr');if(!r){return}
+ if(!G&&parseCount())startStats(r);
+ if(G){const p=parseCount();if(p){if(p.w>G.peak)G.peak=p.w;if(p.j>G.joined)G.joined=p.j;if(p.w>G.joined)G.joined=p.w}}
+},400);
+/* ---------- end screen ---------- */
+function dur(ms){const s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+'h '+m+'m':m?m+'m '+x+'s':x+'s'}
+async function others(){
+ let out=[];
+ try{const a=window.__BK&&window.__BK.api&&window.__BK.api();
+  if(a&&a.col){const me=a.uid&&a.uid();const sn=await a.col('lives').get();sn.docs.forEach(d=>{const v=d.data?d.data():d;if(!v||d.id===me)return;out.push({id:d.id,title:v.title||'Live now',audio:!!v.audio,n:v.viewers||0,name:v.name||''})})}
+ }catch(e){}
+ if(!out.length){try{if(typeof LIVES!=='undefined'&&typeof P!=='undefined')out=LIVES.map(l=>({id:l.id,title:l.title,audio:false,n:l.viewers||0,name:(P[l.u]||{}).n||''}))}catch(e){}}
+ const pref=getPref();
+ out.sort((x,y)=>((pref==='audio')===y.audio)-((pref==='audio')===x.audio)||y.n-x.n);
+ return out.slice(0,6)}
+function closeAn(){const a=$('#an325');if(a)a.remove();document.body.classList.remove('ov325open');window.__an325open=0;
+ try{if(typeof setTab==='function'){/* stay on Stream page */}}catch(e){}}
+async function showEnd(st){
+ hideLoad();const old=$('#an325');if(old)old.remove();
+ const a=document.createElement('div');a.id='an325';a.setAttribute('role','dialog');a.setAttribute('aria-label','Stream summary');
+ const worth=st&&(st.host||st.chat||st.hearts);const live=await others();
+ let h='<div class="in">';
+ if(st&&st.host){
+  h+='<h2>Your stream has ended</h2><p class="sub">'+esc(st.title)+'</p><div class="g5">'
+   +'<div class="st"><b>'+dur(st.dur)+'</b><small>Time live</small></div>'
+   +'<div class="st"><b>'+st.peak+'</b><small>Most watching at once</small></div>'
+   +'<div class="st"><b>'+Math.max(st.joined,st.peak)+'</b><small>People who joined</small></div>'
+   +'<div class="st"><b>'+st.chat+'</b><small>Chat messages</small></div>'
+   +'<div class="st"><b>'+st.hearts+'</b><small>Hearts</small></div>'
+   +'<div class="st"><b>'+(st.audio?'Audio':'Video')+'</b><small>Show type</small></div></div>'
+   +'<p class="note">Gifts and coins for this stream are not counted here yet.</p>';
+ }else if(st){
+  h+='<h2>The stream has ended</h2><p class="sub">'+esc(st.title)+'</p><div class="g5">'
+   +'<div class="st"><b>'+dur(st.dur)+'</b><small>You watched</small></div>'
+   +'<div class="st"><b>'+st.chat+'</b><small>Chat messages seen</small></div></div>';
+ }else{h+='<h2>The stream has ended</h2>'}
+ if(live.length){h+='<h3>'+(worth?'Others live now':'Live now, picked for you')+'</h3><div class="lst">'+live.map(l=>'<button class="lv" data-an325-open="'+esc(l.id)+'"><i class="dot'+(l.audio?' au':'')+'" aria-hidden="true">'+(l.audio?'🎙':'▶')+'</i><span><b>'+esc(l.title)+'</b><small>'+(l.audio?'Audio room':'Video')+(l.name?' · '+esc(l.name):'')+(l.n?' · '+l.n+' watching':'')+'</small></span></button>').join('')+'</div>'}
+ else if(!st||!worth){h+='<p class="sub">No one else is live right now.</p>'}
+ h+='<button class="done" data-an325-done>Done</button></div>';
+ a.innerHTML=h;document.body.appendChild(a);document.body.classList.add('ov325open');window.__an325open=1;
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest&&e.target.closest('[data-an325-done]')){closeAn();return}
+ const o=e.target.closest&&e.target.closest('[data-an325-open]');
+ if(o){const id=o.dataset.an325Open;closeAn();setTimeout(()=>{const t=document.querySelector('[data-a="liveopen"][data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');if(t)t.click()},60)}
+},true);
+/* when the live room disappears */
+function onGone(){
+ if(!G){return}
+ const st=G;G=null;if(chatObs){chatObs.disconnect();chatObs=null}if(heartObs){heartObs.disconnect();heartObs=null}
+ st.dur=Date.now()-st.t0;showEnd(st)}
+const app=$('#app')||document.body;
+new MutationObserver(()=>{if(G&&!$('#lkr'))onGone()}).observe(app,{childList:true});
+/* the old simple room: let its own summary stand, just hide the loading screen */
+window.__b325api={showLoad,hideLoad,showEnd};
 })();
 </script>
 </body></html>
