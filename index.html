@@ -3074,7 +3074,7 @@ const W={id:'',t:0,play:false,speed:1,desc:false,timer:null};
 const SUBS={kabelo:'240K',amara:'96K',tom:'1.2M',priya:'58K',jabu:'410K',lindi:'12K'};
 const CATS=['All','Music','Cooking','Tech','Travel','Photo'];
 const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60,p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):m)+':'+p(r)};
-const vsw=()=>`<div class="vsw"><button data-a="vmode" data-m="watch" aria-pressed="${S.vmode==='watch'}">Watch</button><button data-a="vmode" data-m="clips" aria-pressed="${S.vmode==='clips'}">Clips</button><button data-a="vmode" data-m="live" aria-pressed="${S.vmode==='live'}">Stream</button></div>`;
+const vsw=()=>`<div class="vsw"><button data-a="vmode" data-m="watch" aria-pressed="${S.vmode==='watch'}">Watch</button><button data-a="vmode" data-m="clips" aria-pressed="${S.vmode==='clips'}">Clips</button><button data-a="vmode" data-m="live" aria-pressed="${S.vmode==='live'}">Live</button></div>`;
 const vrow=v=>`<button class="vrow" data-a="vopen" data-id="${v.id}"><span class="thumb sm" style="${art(v.c)}"><span class="vlen">${fmtT(v.len)}</span></span><span class="t"><b>${esc(v.title)}</b><small>${esc(P[v.u].n)}<br>${fmt(v.views)} views · ${v.age}</small></span></button>`;
 function vcard(v){
  const L=S.later.has(v.id);
@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='325';
+const BUILD='326';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15331,7 +15331,7 @@ function openPriv(){
   if(sheetOpen()){gone=0;return}
   if(++gone>=3){clearInterval(watch);watch=null;showChoice()}},400)}
 function open(){
- close();ov=document.createElement('div');ov.id='cam322';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Camera preview');
+ window.__want322=false;close();ov=document.createElement('div');ov.id='cam322';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Camera preview');
  ov.innerHTML='<video autoplay playsinline muted></video><div class="shade"></div>'
   +'<div class="top"><button class="rb" data-c="x" type="button" aria-label="Close">\u2715</button><button class="rb" data-c="flip" type="button" aria-label="Switch camera">\u21BB</button></div>'
   +'<div class="mid"><div class="cnt" aria-live="assertive"><div class="ring"><b class="num">3</b></div><span class="lab">Get ready</span></div><p class="note" hidden></p></div>'
@@ -15353,10 +15353,11 @@ function open(){
  const go=startCam();
  countdown('Get ready',()=>{const n=$('.note');if(n&&!stream){n.hidden=false;n.textContent='Allow the camera when your phone asks.'}Promise.race([go,new Promise(r=>setTimeout(r,2500))]).then(()=>{const n2=$('.note');if(n2&&stream)n2.hidden=true;showChoice()})},false);
  const x=$('[data-c=x]');x&&x.focus()}
-let seen=false;window.__c322will=()=>!seen&&!ov&&!bypass;
+let seen=false;window.__c322will=()=>!!window.__want322&&!seen&&!ov&&!bypass;
 setInterval(()=>{const g=document.querySelector('#s-videos .golive:not(.psent)');const vis=!!(g&&g.offsetParent!==null);
  if(!vis){seen=false;return}
  if(seen||ov||bypass)return;
+ if(!window.__want322)return;
  if(sheetOpen())return;
  try{if(window.__LK&&__LK.active&&__LK.active())return}catch(_){}
  seen=true;
@@ -15462,7 +15463,7 @@ async function others(st){
 function closeAn(){const a=$('#an325');if(a)a.remove();document.body.classList.remove('ov325open');window.__an325open=0;
  try{const h=$('#homeScroll');if(h)h.scrollTop=0}catch(e){}}
 async function showEnd(st){
- hideLoad();try{if(typeof setTab==='function')setTab('home')}catch(e){}const old=$('#an325');if(old)old.remove();
+ hideLoad();try{S.vmode='live';setTab('videos')}catch(e){}const old=$('#an325');if(old)old.remove();
  const a=document.createElement('div');a.id='an325';a.setAttribute('role','dialog');a.setAttribute('aria-label','Stream summary');
  const worth=st&&(st.host||st.chat||st.hearts);const live=await others(st);
  let h='<div class="in">';
@@ -15493,6 +15494,7 @@ document.addEventListener('click',e=>{
 /* when the live room disappears */
 function onGone(){
  if(!G){return}
+ if(window.__sw325){G=null;if(chatObs){chatObs.disconnect();chatObs=null}if(heartObs){heartObs.disconnect();heartObs=null}return}
  const st=G;G=null;if(chatObs){chatObs.disconnect();chatObs=null}if(heartObs){heartObs.disconnect();heartObs=null}
  st.dur=Date.now()-st.t0;showEnd(st)}
 const app=$('#app')||document.body;
@@ -15519,8 +15521,31 @@ function cover(){
 
 /* bottom video button always opens the normal Watch/Clips/Stream page, never the camera */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nav [data-a="tab"][data-t="videos"]');if(!b)return;try{if(S.vmode==='live')S.vmode='clips'}catch(x){}},true);
+
+/* the home Stream chip asks for the camera screen; nothing else does */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-a="livetab"]'))window.__want322=true},true);
+/* swipe up / down in a stream you are watching to move to the next / previous live stream */
+let lst=[];
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="liveopen"]');if(!b)return;
+ const ids=[...document.querySelectorAll('#s-videos [data-a="liveopen"][data-id]')].filter(x=>x.style.display!=='none').map(x=>x.dataset.id);if(ids.length)lst=ids},true);
+let ty=0,tx=0,tt=0,tok=false;
+document.addEventListener('touchstart',e=>{const r=$('#lkr');tok=false;if(!r||!r.contains(e.target)||r.querySelector('[data-lk="end"]'))return;
+ if(e.target.closest('input,textarea,button,#lkchat,.sheet,[data-lk]'))return;if(!r.querySelector('[data-lk="rep"]'))return;
+ const t=e.touches[0];ty=t.clientY;tx=t.clientX;tt=Date.now();tok=true},{passive:true});
+document.addEventListener('touchend',e=>{if(!tok)return;tok=false;const t=e.changedTouches[0],dy=ty-t.clientY,dx=Math.abs(tx-t.clientX);
+ if(Math.abs(dy)<90||dx>70||Date.now()-tt>900)return;swipeTo(dy>0?1:-1)},{passive:true});
+function swipeTo(d){
+ const r=$('#lkr');if(!r||!lst.length)return;const cur='rl_'+(r.dataset.h||'');let i=lst.indexOf(cur);if(i<0)return;
+ const n=lst[i+d];if(!n){try{window.toast&&toast(d>0?'That is the last live stream':'That is the first live stream')}catch(e){}return}
+ window.__sw325=true;showLoad('Joining the stream','Moving to the next live stream.');
+ const lv=r.querySelector('[data-lk="leave"]');if(lv)lv.click();
+ setTimeout(()=>{try{window.openLive(n)}catch(e){}setTimeout(()=>{window.__sw325=false},600)},180)}
+
+/* the third tab on the video page is called Live */
+let rn=0;function rename(){rn=0;document.querySelectorAll('[data-a="vmode"][data-m="live"]').forEach(x=>{if(x.children.length===0&&x.textContent.trim()==='Stream')x.textContent='Live'})}
+new MutationObserver(()=>{if(!rn)rn=requestAnimationFrame(rename)}).observe(document.body,{childList:true,subtree:true});rename();
 /* the old simple room: let its own summary stand, just hide the loading screen */
-window.__b325api={showLoad,hideLoad,showEnd};
+window.__b325api={showLoad,hideLoad,showEnd,dbg:()=>({lst,tok})};
 })();
 </script>
 </body></html>
