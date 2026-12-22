@@ -15353,7 +15353,7 @@ function open(){
  const go=startCam();
  countdown('Get ready',()=>{const n=$('.note');if(n&&!stream){n.hidden=false;n.textContent='Allow the camera when your phone asks.'}Promise.race([go,new Promise(r=>setTimeout(r,2500))]).then(()=>{const n2=$('.note');if(n2&&stream)n2.hidden=true;showChoice()})},false);
  const x=$('[data-c=x]');x&&x.focus()}
-let seen=false;
+let seen=false;window.__c322will=()=>!seen&&!ov&&!bypass;
 setInterval(()=>{const g=document.querySelector('#s-videos .golive:not(.psent)');const vis=!!(g&&g.offsetParent!==null);
  if(!vis){seen=false;return}
  if(seen||ov||bypass)return;
@@ -15378,6 +15378,7 @@ document.addEventListener('click',e=>{
 #ov325 .tt{font-size:16px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);padding:8px 16px;border-radius:999px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes ov325{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#ov325 .sp{animation-duration:3s}}
+#cv325{position:fixed;inset:0;z-index:99999;background:radial-gradient(120% 90% at 50% 0%,#1d2b4f 0%,#0b1020 60%,#05070f 100%)}
 #an325{position:fixed;inset:0;z-index:100000;overflow:auto;-webkit-overflow-scrolling:touch;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#1d2b4f 0%,#0b1020 60%,#05070f 100%);font-family:inherit;padding:calc(env(safe-area-inset-top,0px) + 28px) 18px calc(env(safe-area-inset-bottom,0px) + 28px)}
 #an325 .in{max-width:520px;margin:0 auto;display:grid;gap:16px}
 #an325 h2{margin:0;font-size:26px;font-weight:800;color:#fff}
@@ -15496,6 +15497,26 @@ function onGone(){
  st.dur=Date.now()-st.t0;showEnd(st)}
 const app=$('#app')||document.body;
 new MutationObserver(()=>{if(G&&!$('#lkr'))onGone()}).observe(app,{childList:true});
+
+/* ---------- cover while the camera screen is about to open ---------- */
+let cvT=0,cvP=0;
+function uncover(){const c=$('#cv325');if(c)c.remove();clearInterval(cvP);clearTimeout(cvT)}
+function cover(){
+ if($('#cv325')||$('#cam322'))return;
+ try{if(!(window.__SB&&__SB.isIn&&__SB.isIn()))return}catch(e){return}
+ try{if(JSON.parse(localStorage.getItem('blend_kids')||'{}').on)return}catch(e){}
+ try{if(window.__LK&&__LK.active&&__LK.active())return}catch(e){}
+ if($('.sheet'))return;
+ const c=document.createElement('div');c.id='cv325';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+ cvP=setInterval(()=>{if($('#cam322')||S.tab!=='videos'||S.vmode!=='live')uncover()},30);
+ cvT=setTimeout(uncover,2200)}
+(function(){
+ const rv=window.renderVideos;if(typeof rv!=='function')return;
+ window.renderVideos=function(){const r=rv.apply(this,arguments);
+  try{if(S.tab==='videos'&&S.vmode==='live'&&!window.__an325open&&!$('#lkr')&&window.__c322will&&window.__c322will())cover()}catch(e){}
+  return r}
+})();
+
 /* the old simple room: let its own summary stand, just hide the loading screen */
 window.__b325api={showLoad,hideLoad,showEnd};
 })();
