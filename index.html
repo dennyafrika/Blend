@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='328';
+const BUILD='329';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15335,7 +15335,7 @@ function open(){
  ov.innerHTML='<video autoplay playsinline muted></video><div class="shade"></div>'
   +'<div class="top"><button class="rb" data-c="x" type="button" aria-label="Close">\u2715</button><button class="rb" data-c="flip" type="button" aria-label="Switch camera">\u21BB</button></div>'
   +'<div class="mid"><div class="cnt" aria-live="assertive"><div class="ring"><b class="num">3</b></div><span class="lab">Get ready</span></div><p class="note" hidden></p></div>'
-  +'<div class="bot"><p class="hint" hidden>Look good? Pick how you want to go.</p><div class="pair" hidden><button class="gl" data-c="live" type="button"><span>\u25CF Go live</span><small>Stream to everyone</small></button><button class="ps" data-c="priv" type="button"><span>\uD83D\uDD12 Private session</span><small>1:1 with a viewer</small></button></div><button class="cancel" data-c="cancel" type="button" hidden>Cancel</button></div>'
+  +'<div class="bot"><p class="hint" hidden>Look good? Pick how you want to go.</p><div class="pair" hidden><button class="gl" data-c="live" type="button"><span>\u25CF Go stream</span><small>Stream to everyone</small></button><button class="ps" data-c="priv" type="button"><span>\uD83D\uDD12 Private session</span><small>1:1 with a viewer</small></button></div><button class="cancel" data-c="cancel" type="button" hidden>Cancel</button></div>'
   +'<div class="setup" hidden><div class="card"><h3>Set up your stream</h3><label class="f" for="c322t">What is your stream about?</label><input id="c322t" maxlength="80" value="Chatting with you" autocomplete="off"><div class="row"><span>Let viewers send gifts</span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Gifts" data-c="gifts"></button></div><div class="seg" role="group" aria-label="Stream type"><button type="button" class="on" data-c="vid">Video</button><button type="button" data-c="aud">Audio room</button></div><button class="start" type="button" data-c="start">Start stream</button><button class="back" type="button" data-c="back">Back</button></div></div>';
  document.body.appendChild(ov);document.body.classList.add('cam322open');document.addEventListener('keydown',esc,true);
  gifts=true;audio=false;
