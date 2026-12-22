@@ -14077,7 +14077,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a=save]');
 /* ---------- pinned post (own profile) ---------- */
 const pinned=()=>{try{return localStorage.getItem('blend_pin')||''}catch(_){return ''}};
 const _rm=window.renderMe;
-const decorate=()=>{const pid=pinned();if(!pid)return;try{const mine=POSTS.filter(p=>p.u==='me');const tiles=[...document.querySelectorAll('#meBody .grid .tile')];const i=mine.findIndex(p=>p.id===pid);if(i<0||!tiles[i]||tiles[i].querySelector('.pintag'))return;const t=tiles[i];t.style.position='relative';t.insertAdjacentHTML('afterbegin','<span class="pintag">📌 Pinned</span>');t.parentNode.insertBefore(t,t.parentNode.firstChild)}catch(_){}};
+const decorate=()=>{const pid=pinned();if(!pid)return;try{const mine=POSTS.filter(p=>p.u==='me');const tiles=[...document.querySelectorAll('#meBody .tile')];let i=mine.findIndex(p=>p.id===pid);if(i<0)return;const tt=document.querySelector('#meBody .tile[data-pid="'+pid+'"]')||tiles[i];if(!tt||tt.querySelector('.pintag'))return;const t=tt;t.style.position='relative';t.insertAdjacentHTML('afterbegin','<span class="pintag">📌 Pinned</span>');t.parentNode.insertBefore(t,t.parentNode.firstChild)}catch(_){}};
 new MutationObserver(()=>setTimeout(decorate,60)).observe(document.body,{childList:true,subtree:true});
 const addPin=()=>{const s=$('[data-ed=save]');if(!s||document.querySelector('[data-pinb]'))return;const id=s.dataset.id;const b=document.createElement('button');b.type='button';b.className='pinb b288';b.dataset.pinb=id;b.textContent=pinned()===id?'📌 Unpin from my profile':'📌 Pin to my profile';s.insertAdjacentElement('afterend',b)};
 new MutationObserver(addPin).observe(document.body,{childList:true,subtree:true});
@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='329';
+const BUILD='330';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15399,6 +15399,25 @@ document.addEventListener('click',e=>{
 #an325 .done{border:0;border-radius:20px;padding:16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563eb,#1d4ed8);cursor:pointer;width:100%}
 #an325 .note{font-size:13px;color:#b9c6ea;margin:0}
 body.ov325open #scrim{z-index:100003}
+#meBody .pg325{display:grid;gap:12px;padding:12px 12px 24px;background:var(--bg,transparent)}
+#meBody .pg325 .gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 4px 0;color:var(--ink)}
+#meBody .pg325 .gh b{font-size:17px;font-weight:800;color:var(--ink)}
+#meBody .pg325 .gh small{font-size:13px;color:var(--muted)}
+#meBody .pg325 .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:18px;overflow:hidden;background:var(--surface)}
+#meBody .pg325 .gp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}
+#meBody .pg325 .gp .pv{display:flex;flex:none}
+#meBody .pg325 .gp .pv i{width:46px;height:46px;border-radius:12px;overflow:hidden;margin-left:-14px;border:2px solid var(--surface);background:var(--surface2);display:grid;place-items:center;font-style:normal;font-size:9px;line-height:1.1;padding:3px;color:var(--ink);overflow-wrap:anywhere;position:relative}
+#meBody .pg325 .gp .pv i:first-child{margin-left:0}
+#meBody .pg325 .gp .pv i .art{position:absolute;inset:0}
+#meBody .pg325 .gp .tx{display:grid;gap:2px;min-width:0;flex:1}
+#meBody .pg325 .gp .tx b{font-size:16px;font-weight:800;color:var(--ink)}
+#meBody .pg325 .gp .tx small{font-size:13px;color:var(--muted)}
+#meBody .pg325 .gp .ch{flex:none;font-size:20px;color:var(--muted);transition:transform .2s}
+#meBody .pg325 .gp[aria-expanded="true"] .ch{transform:rotate(90deg)}
+#meBody .pg325 .gs{display:grid;gap:10px}
+#meBody .pg325 .gs[hidden]{display:none}
+#meBody .pg325 .yr{margin:6px 4px 0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
 #s-videos .lrow325{display:flex;gap:10px;margin:12px 16px 0}
 #s-videos .lrow325 .golive{flex:1 1 0;min-width:0;width:auto;margin:0;flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
 #s-videos .lrow325 .golive .gl{width:38px;height:38px;font-size:18px}
@@ -15573,6 +15592,52 @@ new MutationObserver(()=>{if(!rn)rn=requestAnimationFrame(rename)}).observe(docu
    else if(none)none.remove();
   }catch(e){}
   return r}
+})();
+
+/* Profile > Posts: this week first, then older posts folded into weeks, months and years */
+(function(){
+ const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const open=new Set();
+ const age=p=>{const t=String(p.t||'now');const m=t.match(/^(\d+)\s*([a-z]+)/i);if(!m)return 0;const n=+m[1],u=m[2].toLowerCase();return u==='d'?n:u==='w'?n*7:u==='mo'?n*30:u==='y'?n*365:0};
+ const dOf=a=>new Date(Date.now()-a*864e5);
+ function key(a){
+  if(a<7)return null;
+  const now=new Date(),d=dOf(a);
+  if(a<28){const w=Math.floor(a/7);return{k:'w'+w,t:w===1?'Last week':w+' weeks ago',o:a}}
+  if(d.getFullYear()===now.getFullYear())return{k:'m'+d.getMonth(),t:MN[d.getMonth()],o:a};
+  return{k:'y'+d.getFullYear(),t:String(d.getFullYear()),o:a,y:1}}
+ function build(){
+  if(S.pt!=='posts')return;const body=$('#meBody');if(!body)return;
+  const grid=body.querySelector(':scope>.grid');if(!grid)return;
+  const mine=POSTS.filter(p=>p.u==='me'),tiles=[...grid.children];
+  if(!tiles.length||tiles.length!==mine.length)return;
+  tiles.forEach((t,i)=>{t.dataset.pid=mine[i].id});
+  let pin='';try{pin=localStorage.getItem('blend_pin')||''}catch(e){}
+  const items=mine.map((p,i)=>({t:tiles[i],a:age(p),id:p.id}));
+  const wrap=document.createElement('div');wrap.className='pg325';
+  const mkGrid=arr=>{const g=document.createElement('div');g.className='gg';arr.forEach(x=>g.appendChild(x.t));return g};
+  const head=(t,n)=>{const h=document.createElement('div');h.className='gh';h.innerHTML='<b>'+t+'</b><small>'+n+(n===1?' post':' posts')+'</small>';return h};
+  const pinned=items.filter(x=>pin&&x.id===pin),rest=items.filter(x=>!(pin&&x.id===pin));
+  if(pinned.length){wrap.appendChild(head('📌 Pinned',1));wrap.appendChild(mkGrid(pinned))}
+  const week=rest.filter(x=>x.a<7).sort((x,y)=>x.a-y.a);
+  if(week.length){wrap.appendChild(head('This week',week.length));wrap.appendChild(mkGrid(week))}
+  const groups=new Map();
+  rest.filter(x=>x.a>=7).sort((x,y)=>x.a-y.a).forEach(x=>{const k=key(x.a);if(!groups.has(k.k))groups.set(k.k,{k:k.k,t:k.t,y:k.y,items:[]});groups.get(k.k).items.push(x)});
+  if(!week.length&&!pinned.length&&groups.size){const e=document.createElement('p');e.className='sub';e.style.cssText='margin:4px 6px;color:var(--muted);font-size:14px';e.textContent='Nothing posted this week. Older posts are grouped below.';wrap.appendChild(e)}
+  let lastYr=false;
+  groups.forEach(g=>{
+   if(g.y&&!lastYr){lastYr=true;const y=document.createElement('div');y.className='yr';y.textContent='Earlier years';wrap.appendChild(y)}
+   const sec=document.createElement('div');sec.className='gs';sec.hidden=!open.has(g.k);
+   const btn=document.createElement('button');btn.type='button';btn.className='gp';btn.dataset.g325=g.k;btn.setAttribute('aria-expanded',open.has(g.k)?'true':'false');
+   const pv=g.items.slice(0,4).map(x=>{const c=x.t.cloneNode(true);c.querySelectorAll('button,.pintag').forEach(z=>z.remove());c.className='';c.removeAttribute('data-pid');c.style.cssText='';return '<i>'+c.innerHTML+'</i>'}).join('');
+   btn.innerHTML='<span class="pv" aria-hidden="true">'+pv+'</span><span class="tx"><b>'+g.t+'</b><small>'+g.items.length+(g.items.length===1?' post':' posts')+'</small></span><span class="ch" aria-hidden="true">›</span>';
+   const gg=mkGrid(g.items);sec.appendChild(gg);
+   const box=document.createElement('div');box.appendChild(btn);box.appendChild(sec);box.style.display='grid';box.style.gap='10px';wrap.appendChild(box)});
+  grid.replaceWith(wrap)}
+ const rm=window.renderMe;if(typeof rm!=='function')return;
+ window.renderMe=function(){const r=rm.apply(this,arguments);try{build()}catch(e){}return r};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g325]');if(!b)return;
+  const k=b.dataset.g325,sec=b.parentElement.querySelector('.gs'),on=sec.hidden;sec.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');on?open.add(k):open.delete(k)},true);
 })();
 /* the old simple room: let its own summary stand, just hide the loading screen */
 window.__b325api={showLoad,hideLoad,showEnd,dbg:()=>({lst,tok})};
