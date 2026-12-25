@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='330';
+const BUILD='332';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15399,6 +15399,17 @@ document.addEventListener('click',e=>{
 #an325 .done{border:0;border-radius:20px;padding:16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563eb,#1d4ed8);cursor:pointer;width:100%}
 #an325 .note{font-size:13px;color:#b9c6ea;margin:0}
 body.ov325open #scrim{z-index:100003}
+/* one tab-bar size everywhere: same side margins, equal-width buttons, same spacing as the home page */
+html body :is(.seg:not(.nv3),.mkseg,.dmtabs,.ptseg,.rtseg,.dmseg,.tpseg,.bktabs,.seg2,.seg3){display:flex!important;box-sizing:border-box!important;width:auto!important;margin:4px 14px 0!important;padding:3px 6px!important;gap:8px!important;border-radius:22px;overflow:visible}
+html body :is(.seg:not(.nv3),.mkseg,.dmtabs,.ptseg,.rtseg,.dmseg,.tpseg,.bktabs,.seg2,.seg3)>button{flex:1 1 0!important;min-width:0!important;margin:0!important;white-space:nowrap;text-align:center}
+html body:not(#fz) .vsw:not(#x){margin-right:46px!important}
+html body .vsw{display:flex!important;box-sizing:border-box!important;gap:8px!important;margin:4px -2px 0!important;padding:3px 6px!important;flex:1 1 auto;min-width:0}
+html body .srch .scope .seg{margin:0!important;padding:0!important;gap:0!important;width:auto!important;border-radius:99px;overflow:hidden}
+html body .srch .scope .seg>button{min-height:0!important;padding:6px 11px!important;font-size:13px!important;flex:none!important;display:block!important}
+#pgce>div:first-child{gap:8px!important;justify-content:stretch!important;padding-left:14px!important;padding-right:14px!important;box-sizing:border-box}
+#pgce>div:first-child>span{flex:1 1 0;min-width:0;text-align:center}
+html body .vsw>button{flex:1 1 0!important;min-width:0!important;margin:0!important;white-space:nowrap;text-align:center}
+
 #meBody .pg325{display:grid;gap:12px;padding:12px 12px 24px;background:var(--bg,transparent)}
 #meBody .pg325 .gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 4px 0;color:var(--ink)}
 #meBody .pg325 .gh b{font-size:17px;font-weight:800;color:var(--ink)}
