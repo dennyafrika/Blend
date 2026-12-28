@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='336';
+const BUILD='337';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15518,10 +15518,20 @@ html body:not(#fz) .sheet.cl336 .dsrow input[type=checkbox]:checked:not(#q1){bac
 html body:not(#fz) .sheet.cl336 #clgo:not(#q1){border-radius:999px!important;min-height:52px;font-weight:700;letter-spacing:.3px;border:1px solid var(--gline)!important;background:linear-gradient(180deg,var(--on1),var(--on2))!important;color:#fff!important;box-shadow:0 14px 26px -12px var(--on2),inset 0 1px 0 rgba(255,255,255,.35)!important}
 html body:not(#fz) .sheet.cl336 #clgo:disabled:not(#q1){background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.2))!important;color:var(--gs)!important;box-shadow:inset 0 3px 8px -2px var(--gin)!important;opacity:1}
 html[data-theme="dark"] body:not(#fz) .sheet.cl336 #clgo:disabled:not(#q1){background:rgba(255,255,255,.10)!important;color:var(--gs)!important}
+html body:not(#fz) .sheet.cl336 .lb.wuf:not(#q1){padding:14px 18px 22px!important;gap:14px!important}
+html body:not(#fz) .sheet.cl336 .syopts:not(#q1){flex-direction:row!important;gap:12px!important}
+html body:not(#fz) .sheet.cl336 .syopts button:not(#q1){flex:1 1 0!important;min-width:0;flex-direction:column!important;text-align:center!important;gap:10px!important;padding:18px 10px 16px!important}
+html body:not(#fz) .sheet.cl336 .syopts button>span:last-child{display:block;text-align:center}
+html body:not(#fz) .sheet.cl336 .syopts b{font-size:15px!important}
+html body:not(#fz) .sheet.cl336 .syopts small{font-size:12px!important}
+html body:not(#fz) .sheet.cl336 .syopts .syo:not(#q1){width:60px!important;height:60px!important}
+html body:not(#fz) .sheet.cl336 .dsrow:not(#q1){display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;margin:0!important}
+html body:not(#fz) .sheet.cl336 .dsrow label:not(#q1){flex-direction:column;justify-content:center;text-align:center;padding:12px 8px!important;border-radius:26px!important;gap:8px!important;min-width:0}
+html body:not(#fz) .sheet.cl336 h3:not(#q1){padding-top:14px!important}
 </style>
 <script id="b336js">
 (function(){
-function tag(){const g=document.getElementById('clgo');if(!g)return;const sh=g.closest('.sheet');if(sh&&!sh.classList.contains('cl336'))sh.classList.add('cl336')}
+function tag(){const g=document.getElementById('clgo');if(!g)return;const sh=g.closest('.sheet');if(sh&&!sh.classList.contains('cl336')){sh.classList.add('cl336');const n=document.getElementById('clsnd');if(n)n.placeholder='Sound name (optional)'}}
 new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});tag();
 })();
 </script>
