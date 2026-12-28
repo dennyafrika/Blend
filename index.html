@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='334';
+const BUILD='335';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15400,47 +15400,47 @@ document.addEventListener('click',e=>{
 #an325 .note{font-size:13px;color:#b9c6ea;margin:0}
 body.ov325open #scrim{z-index:100003}
 /* ===== Settings drop-down: glass panel, white rail, pill rows ===== */
-html body:not(#fz) .hamenu:not(#x):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5){width:min(322px,calc(100vw - 16px))!important;right:8px!important;padding:16px 72px 18px 14px!important;border-radius:34px!important;color:#fff!important;
+html body:not(#fz) .hamenu:not(#x):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5){width:min(290px,calc(100vw - 16px))!important;right:8px!important;padding:12px 60px 14px 12px!important;border-radius:28px!important;color:#fff!important;
  border:1px solid rgba(255,255,255,.30)!important;
  background:
-  radial-gradient(circle at 50% 100%,#fff 25.5px,transparent 26px) right 10px top 14px/52px 26px no-repeat,
-  radial-gradient(circle at 50% 0,#fff 25.5px,transparent 26px) right 10px bottom 14px/52px 26px no-repeat,
-  linear-gradient(#fff,#fff) right 10px top 40px/52px calc(100% - 80px) no-repeat,
+  radial-gradient(circle at 50% 100%,#fff 22.5px,transparent 23px) right 8px top 12px/46px 23px no-repeat,
+  radial-gradient(circle at 50% 0,#fff 22.5px,transparent 23px) right 8px bottom 12px/46px 23px no-repeat,
+  linear-gradient(#fff,#fff) right 8px top 35px/46px calc(100% - 70px) no-repeat,
   linear-gradient(180deg,#5f92f2 0%,#3f68c0 22%,#1b2650 50%,#0c1125 100%)!important;
- background-attachment:scroll,scroll,scroll,local!important;min-height:min(430px,calc(100vh - 80px))!important;box-sizing:border-box;
+ background-attachment:scroll,scroll,scroll,local!important;min-height:min(380px,calc(100vh - 80px))!important;box-sizing:border-box;
  box-shadow:0 26px 60px rgba(4,10,30,.55),0 0 0 1px rgba(255,255,255,.06) inset!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow-y:auto;overflow-x:hidden}
 .hamenu .rail334{position:sticky;top:0;height:0;z-index:5;pointer-events:none}
-.hamenu .rail334 .rb{position:absolute;right:-62px;top:6px;width:52px;height:calc(100vh - 110px);display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px;pointer-events:none}
-.hamenu .rail334 button{pointer-events:auto;width:38px;height:38px;border-radius:13px;border:0;display:grid;place-items:center;background:#eef1f8;color:#40506e;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.04);padding:0}
+.hamenu .rail334 .rb{position:absolute;right:-54px;top:6px;width:46px;height:calc(100vh - 110px);display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px;pointer-events:none}
+.hamenu .rail334 button{pointer-events:auto;width:34px;height:34px;border-radius:12px;border:0;display:grid;place-items:center;background:#eef1f8;color:#40506e;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.04);padding:0}
 .hamenu .rail334 button.pri{background:linear-gradient(180deg,#2f6bff,#1b45c4);color:#fff;box-shadow:0 8px 18px rgba(30,70,200,.45)}
-.hamenu .rail334 button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.hamenu .rail334 .lab{position:absolute;bottom:22px;left:50%;margin-left:-8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:800;letter-spacing:.28em;color:#9aa6bf!important;-webkit-text-fill-color:#9aa6bf!important;text-transform:uppercase!important}
+.hamenu .rail334 button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hamenu .rail334 .lab{position:absolute;bottom:22px;left:50%;margin-left:-8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;letter-spacing:.26em;color:#9aa6bf!important;-webkit-text-fill-color:#9aa6bf!important;text-transform:uppercase!important}
 html body:not(#fz) .hamenu .hmlinks button:not(#x){color:#e3ecff!important;-webkit-text-fill-color:#e3ecff!important;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.4)!important;border-radius:0!important}
-html body:not(#fz) .hamenu .hmhead:not(#x){display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:0}
-.hamenu .hmhead::before{content:"⚙";flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),rgba(255,255,255,.12) 60%);border:1px solid rgba(255,255,255,.4);box-shadow:0 6px 16px rgba(10,30,90,.35)}
-html body:not(#fz) .hamenu .hmhead b:not(#x){flex:1;min-width:0;font-size:20px!important;font-weight:800!important;color:#fff!important;line-height:1.15}
-.hamenu .hmhead b::after{content:"Your account and app";display:block;font-size:13px;font-weight:600;color:#d3e1ff;margin-top:2px}
-html body:not(#fz) .hamenu .hmx:not(#x){width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important;display:grid;place-items:center;flex:none}
-.hamenu .srch334{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:0 14px;height:46px;border-radius:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#fff}
+html body:not(#fz) .hamenu .hmhead:not(#x){display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0}
+.hamenu .hmhead::before{content:"⚙";flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#fff;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),rgba(255,255,255,.12) 60%);border:1px solid rgba(255,255,255,.4);box-shadow:0 6px 16px rgba(10,30,90,.35)}
+html body:not(#fz) .hamenu .hmhead b:not(#x){flex:1;min-width:0;font-size:17px!important;font-weight:800!important;color:#fff!important;line-height:1.15}
+.hamenu .hmhead b::after{content:"Your account and app";display:block;font-size:12px;font-weight:600;color:#d3e1ff;margin-top:1px}
+html body:not(#fz) .hamenu .hmx:not(#x){width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important;display:grid;place-items:center;flex:none}
+.hamenu .srch334{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0 12px;height:40px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#fff}
 .hamenu .srch334 svg{width:19px;height:19px;stroke:#e5eeff;fill:none;stroke-width:2;stroke-linecap:round;flex:none}
 html body:not(#fz) .hamenu .srch334 input:not(#x):not(#y){flex:1;min-width:0;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:16px;font-family:inherit;padding:0!important;height:100%;-webkit-appearance:none;appearance:none}
 .hamenu .srch334 input::placeholder{color:#d3e1ff;opacity:1}
-html body:not(#fz) .hamenu :is(.hmcard,.hmthm):not(#x){display:flex;align-items:center;gap:12px;min-height:48px;margin:0 0 10px!important;padding:0 14px!important;border-radius:24px!important;color:#fff!important;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07))!important;box-shadow:0 8px 18px rgba(5,15,50,.25),inset 0 1px 0 rgba(255,255,255,.25);box-sizing:border-box}
-html body:not(#fz) .hamenu :is(.hmcard,.hmthm) .hmt:not(#x){flex:1;min-width:0;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:15.5px!important;font-weight:700!important;text-shadow:none!important}
-.hamenu .hmcard .hmgo{background:#fff!important;color:#17306a!important;-webkit-text-fill-color:#17306a!important;font-weight:800;border-radius:999px;padding:7px 15px;font-size:14px}
+html body:not(#fz) .hamenu :is(.hmcard,.hmthm):not(#x){display:flex;align-items:center;gap:12px;min-height:42px;margin:0 0 8px!important;padding:0 12px!important;border-radius:21px!important;color:#fff!important;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07))!important;box-shadow:0 8px 18px rgba(5,15,50,.25),inset 0 1px 0 rgba(255,255,255,.25);box-sizing:border-box}
+html body:not(#fz) .hamenu :is(.hmcard,.hmthm) .hmt:not(#x){flex:1;min-width:0;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13.5px!important;font-weight:700!important;text-shadow:none!important}
+.hamenu .hmcard .hmgo{background:#fff!important;color:#17306a!important;-webkit-text-fill-color:#17306a!important;font-weight:800;border-radius:999px;padding:5px 12px;font-size:12.5px}
 .hamenu .hmthm .tsw{background:rgba(255,255,255,.28)!important}
 .hamenu .hmthm[aria-checked="true"] .tsw{background:linear-gradient(135deg,#7fd0ff,#2f8cff)!important}
-html body:not(#fz) .hamenu .hmsec[data-dd]:not(#x):not(#y){display:flex!important;align-items:center;justify-content:space-between;min-height:48px;margin:0 0 10px!important;padding:0 16px!important;border-radius:24px!important;box-sizing:border-box;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:15.5px!important;font-weight:700;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07))!important;box-shadow:0 8px 18px rgba(5,15,50,.25),inset 0 1px 0 rgba(255,255,255,.25);transition:background .2s}
-html body:not(#fz) .hamenu .hmsec[data-dd][aria-expanded="true"]:not(#x):not(#y){background:#fff!important;color:#101b3a!important;-webkit-text-fill-color:#101b3a!important;border-color:#fff;border-radius:24px 0 0 24px!important;margin-right:-62px!important;padding-right:76px!important;position:relative;box-shadow:none}
+html body:not(#fz) .hamenu .hmsec[data-dd]:not(#x):not(#y){display:flex!important;align-items:center;justify-content:space-between;min-height:42px;margin:0 0 8px!important;padding:0 14px!important;border-radius:21px!important;box-sizing:border-box;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:14px!important;font-weight:700;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07))!important;box-shadow:0 8px 18px rgba(5,15,50,.25),inset 0 1px 0 rgba(255,255,255,.25);transition:background .2s}
+html body:not(#fz) .hamenu .hmsec[data-dd][aria-expanded="true"]:not(#x):not(#y){background:#fff!important;color:#101b3a!important;-webkit-text-fill-color:#101b3a!important;border-color:#fff;border-radius:21px 0 0 21px!important;margin-right:-52px!important;padding-right:64px!important;position:relative;box-shadow:none}
 .hamenu .hmsec[data-dd] i{font-size:15px;opacity:.9}
-html body:not(#fz) .hamenu .hmgrp:not(#x){margin:0 0 10px!important;padding:0!important}
-html body:not(#fz) .hamenu .hmr:not(#x):not(#y){display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 6px!important;padding:6px 12px!important;border-radius:16px!important;border:1px solid rgba(255,255,255,.10)!important;border-top:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.08)!important;color:#fff!important;box-sizing:border-box}
-html body:not(#fz) .hamenu .hmr .hmt:not(#x){flex:1;min-width:0;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:15px!important;font-weight:600!important}
-html body:not(#fz) .hamenu .hmr .hmt b:not(#x){color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:15px!important;font-weight:700!important}
-.hamenu .hmr .hmt small{display:block;color:#bfcdf0!important;-webkit-text-fill-color:#bfcdf0!important;font-size:12.5px;font-weight:500;margin-top:1px}
-.hamenu .hmr .hi{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:15px}
+html body:not(#fz) .hamenu .hmgrp:not(#x){margin:0 0 8px!important;padding:0!important}
+html body:not(#fz) .hamenu .hmr:not(#x):not(#y){display:flex;align-items:center;gap:9px;min-height:38px;margin:0 0 5px!important;padding:4px 10px!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.10)!important;border-top:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.08)!important;color:#fff!important;box-sizing:border-box}
+html body:not(#fz) .hamenu .hmr .hmt:not(#x){flex:1;min-width:0;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13.5px!important;font-weight:600!important}
+html body:not(#fz) .hamenu .hmr .hmt b:not(#x){color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13.5px!important;font-weight:700!important}
+.hamenu .hmr .hmt small{display:block;color:#bfcdf0!important;-webkit-text-fill-color:#bfcdf0!important;font-size:11.5px;font-weight:500;margin-top:1px}
+.hamenu .hmr .hi{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:13px}
 .hamenu .hmr .hi svg{stroke:#fff}
-.hamenu .hmr .hmpill,.hamenu .hmr .hmchip,.hamenu .hmr .hmlive{border-radius:999px;font-size:13px;font-weight:800;padding:5px 12px}
+.hamenu .hmr .hmpill,.hamenu .hmr .hmchip,.hamenu .hmr .hmlive{border-radius:999px;font-size:12px;font-weight:800;padding:4px 10px}
 .hamenu .hmr .hmpill{background:linear-gradient(180deg,#ffd978,#f2b53c)!important;color:#3a2600!important;-webkit-text-fill-color:#3a2600!important}
 .hamenu .hmr .hmchip{background:rgba(255,255,255,.18)!important;color:#fff!important}
 .hamenu .hmr .hmlive{background:rgba(255,80,100,.22)!important;color:#ffd4da!important;-webkit-text-fill-color:#ffd4da!important}
