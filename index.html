@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='344';
+const BUILD='345';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15957,7 +15957,7 @@ function fixColor(fg,list,aim){
  if(best)return best;
  return worst(WHITE,list)>=worst(INK,list)?WHITE:INK}
 function vis(e,pad){var r=e.getBoundingClientRect();if(!(r.width>0&&r.height>0&&r.bottom>-(pad||80)&&r.top<innerHeight+(pad||80)))return null;return r}
-function skipEl(e){return !!e.closest('script,style,noscript,#fxDefs,[data-cgskip],option')}
+function skipEl(e){return !!e.closest('script,style,noscript,#fxDefs,[data-cgskip],.stamp,option')}
 function textFill(cs){var f=parse(cs.webkitTextFillColor);var c=parse(cs.color);if(f&&f.a>0&&c)return f;return c}
 /* ---- collect what to change ---- */
 function decide(apply){
@@ -16119,5 +16119,10 @@ window.__U343={scan:scan};
 if(document.readyState==='complete')setTimeout(start,1200);else addEventListener('load',function(){setTimeout(start,1200)});
 })();
 </script>
+<style id="b347css">
+/* a chosen background colour must win over the accent-derived tint */
+html[data-halo][data-acc][data-pal][data-theme="light"]:not(#x):not(#y){--bg:color-mix(in srgb,var(--pal) calc(var(--pstr)*1%),#F4F5F7);--surface:color-mix(in srgb,var(--pal) calc(var(--pstr)*.45%),#FFFFFF);--surface2:color-mix(in srgb,var(--pal) calc(var(--pstr)*1.1%),#ebf6fe);--line:color-mix(in srgb,var(--pal) calc(var(--pstr)*.8%),#E4E7EC)}
+html[data-halo][data-acc][data-pal][data-theme="dark"]:not(#x):not(#y){--bg:color-mix(in srgb,var(--pal) calc(var(--pstr)*.6%),#0C0E16);--surface:color-mix(in srgb,var(--pal) calc(var(--pstr)*.35%),#151826);--surface2:color-mix(in srgb,var(--pal) calc(var(--pstr)*.8%),#1E2136);--line:color-mix(in srgb,var(--pal) calc(var(--pstr)*.6%),#252A3F)}
+</style>
 
 </body></html>
