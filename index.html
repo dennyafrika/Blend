@@ -12015,7 +12015,7 @@ html body:not(#fz) :is(.mkbtn,.mkfab) svg:not(#x):not(#y),html body:not(#fz) :is
 <script id="b211js">
 /* every pill-shaped bar outside the Home page is one third thinner (height x 2/3). Home is left exactly as it was. */
 (function(){
- const SEL='.mksearch,.mkbtn,.chip,.pill,.srchbtn,.mkloc';
+ const SEL='.mksearch,.srchbtn,.mkloc';
  const SKIP='#s-home,#xpl,#nav,#story,#mnu,#mkfab,#fabProxy,.mkth,.add';
  let busy=false;
  function run(){if(busy)return;busy=true;
@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='342';
+const BUILD='343';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16021,6 +16021,83 @@ function start(){
 function audit(){cache=new WeakMap();mcache=new WeakMap();ocache=new WeakMap();var f=decide().fails;cache=mcache=ocache=null;return f.map(function(x){return (x.e.className&&x.e.className.baseVal===undefined?x.e.className:x.e.tagName)+' | '+x.t+' | '+x.r})}
 window.__CG={pass:pass,restore:restore,audit:audit,sched:sched};
 if(document.readyState==='complete')setTimeout(start,1500);else addEventListener('load',function(){setTimeout(start,1500)});
+})();
+</script>
+
+<style id="b343css">
+/* One size system for every tab bar, chip row and button row:
+   level 1 = the main tabs at the top of a page, level 2 = a second row of tabs, level 3 = chips and filters.
+   Buttons in the same row are always the same height. */
+html body:not(#fz) [data-c343]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5){box-sizing:border-box!important;align-items:center!important}
+html body:not(#fz) [data-u343="1"][data-c343]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5){height:38px!important;min-height:0!important}
+html body:not(#fz) [data-u343="2"][data-c343]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5){height:35px!important;min-height:0!important}
+html body:not(#fz) [data-u343]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5)>button:not(#b1):not(#b2){display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;line-height:1!important;border-radius:999px!important;white-space:nowrap}
+html body:not(#fz) [data-u343="1"]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5)>button:not(#b1):not(#b2){height:32px!important;font-size:14px!important}
+html body:not(#fz) [data-u343="2"]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5)>button:not(#b1):not(#b2){height:29px!important;font-size:13.5px!important}
+html body:not(#fz) [data-u343="3"]:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5)>button:not(#b1):not(#b2){height:27px!important;font-size:12.5px!important;padding-left:13px!important;padding-right:13px!important}
+/* big stand-alone buttons inside cards come down to a sensible size too */
+html body:not(#fz) .tpme .tpbtn:not(#q1){height:38px!important;padding:0 18px!important;font-size:14px!important}
+html body:not(#fz) .tpme:not(#q1){padding:16px 18px!important}
+</style>
+<script id="b343js">
+(function(){
+var timer=0,busy=false,applied=[];
+var H={1:32,2:29,3:27,4:36},F={1:14,2:13.5,3:12.5,4:14},CH={1:38,2:35};
+var EXC='#nav,#navMsg,#navExp,.hamenu,.rail,.rail334,article,.reel,.stories,#lkr,#ov325,#an325,#cv325,#cam322,[data-cgskip],.dmact,.kbd,.emoji,svg,#mkfab,#fabProxy,.tpdock,.mkth';
+function rowLike(kids){var t={},ok=false;kids.forEach(function(k){var y=Math.round(k.getBoundingClientRect().top/6);t[y]=(t[y]||0)+1});for(var y in t)if(t[y]>=2)ok=true;return ok}
+function put(e,pairs){pairs.forEach(function(p){e.style.setProperty(p[0],p[1],'important')});applied.push(e)}
+function undo(){applied.forEach(function(e){['height','min-height','padding-top','padding-bottom','line-height','font-size','box-sizing','display','align-items','justify-content','border-radius'].forEach(function(k){e.style.removeProperty(k)})});applied=[]}
+function sizeBtn(b,lv,keepPad){put(b,[['height',H[lv]+'px'],['min-height','0'],['padding-top','0'],['padding-bottom','0'],['line-height','1'],['font-size',F[lv]+'px'],['box-sizing','border-box'],['display','inline-flex'],['align-items','center'],['justify-content','center'],['border-radius','999px']])}
+function scan(){
+ if(busy)return;busy=true;
+ try{
+  undo();
+  document.querySelectorAll('[data-u343]').forEach(function(e){e.removeAttribute('data-u343');e.removeAttribute('data-c343')});
+  var cands=[],inGroup=new Set(),all=document.body.querySelectorAll('div,nav,section,span,label,p'),i,k;
+  for(i=0;i<all.length;i++){var el=all[i],ch=el.children;if(ch.length<2||ch.length>14)continue;
+   var bt=[];for(k=0;k<ch.length;k++)if(ch[k].tagName==='BUTTON')bt.push(ch[k]);
+   if(bt.length<2||bt.length<ch.length*.6)continue;
+   var r=el.getBoundingClientRect();if(!(r.width>0&&r.height>0&&r.bottom>-50&&r.top<innerHeight+50))continue;
+   if(el.closest(EXC))continue;
+   var ok=true,allShort=true;
+   for(k=0;k<bt.length;k++){var b=bt[k],tx=(b.textContent||'').trim(),br=b.getBoundingClientRect();
+    if(!tx||br.height>64||br.height<14||br.width<30){ok=false;break}
+    if(tx.length>2)allShort=false;
+    if(b.querySelector('img,.av,.ring,video'))ok=false}
+   if(!ok||allShort||!rowLike(bt))continue;
+   var cs=getComputedStyle(el),cls=(typeof el.className==='string'?el.className:'');
+   var sel=bt.some(function(b){return b.hasAttribute('aria-selected')||b.getAttribute('role')==='tab'});
+   var ws=bt.map(function(b){return b.getBoundingClientRect().width}),mn=Math.min.apply(0,ws),mx=Math.max.apply(0,ws),sum=ws.reduce(function(a,b){return a+b},0);
+   var fills=sum>r.width*.8&&mx-mn<8;
+   var tabby=sel||/seg|tabs|vsw|switch|toggle/i.test(cls);
+   var inSheet=!!el.closest('.sheet,#tppg');
+   var kind=tabby?'tab':(inSheet?'chip':((fills||(bt.length===2&&!/auto|scroll/.test(cs.overflowX)))?'action':'chip'));
+   cands.push({el:el,bt:bt,kind:kind,top:r.top,scroll:/auto|scroll/.test(cs.overflowX),root:el.closest('.sheet')||el.closest('.screen,#bkp,#panel,.dm,#scrim,[id^="s-"]')||document.body,sheet:inSheet});
+   bt.forEach(function(b){inGroup.add(b)})}
+  var byRoot=new Map();cands.forEach(function(c){if(c.kind==='tab'){if(!byRoot.has(c.root))byRoot.set(c.root,[]);byRoot.get(c.root).push(c)}});
+  byRoot.forEach(function(list){list.sort(function(a,b){return a.top-b.top});list.forEach(function(c,i){c.level=c.sheet?2:(i===0?1:2)})});
+  cands.forEach(function(c){var lv=c.kind==='tab'?c.level:(c.kind==='action'?4:3);
+   c.el.setAttribute('data-u343',String(lv));
+   c.bt.forEach(function(b){sizeBtn(b,lv)});
+   if(c.kind==='tab'&&!c.scroll&&CH[lv]){c.el.setAttribute('data-c343','1');put(c.el,[['height',CH[lv]+'px'],['min-height','0'],['box-sizing','border-box'],['align-items','center']])}});
+  /* single stand-alone pill buttons (Create my job profile, Post, Sell, Add a channel ...) */
+  var singles=document.body.querySelectorAll('button');
+  for(i=0;i<singles.length;i++){var b2=singles[i];if(inGroup.has(b2))continue;
+   var tx2=(b2.textContent||'').trim();if(!tx2||tx2.length>34)continue;
+   var rr=b2.getBoundingClientRect();if(rr.width<44||rr.height<10||rr.height>72||rr.bottom<-50||rr.top>innerHeight+50)continue;
+   if(b2.closest(EXC)||b2.closest('.sheet,#tppg')||b2.closest('[role=tablist],[data-u343]'))continue;
+   if(b2.querySelector('img,.av,video'))continue;
+   var br2=parseFloat(getComputedStyle(b2).borderTopLeftRadius)||0;if(br2<rr.height/2-4)continue;
+   sizeBtn(b2,4);b2.setAttribute('data-u343','4')}
+ }catch(e){}
+ busy=false}
+function sched(ms){clearTimeout(timer);timer=setTimeout(scan,ms||250)}
+function start(){scan();
+ new MutationObserver(function(){sched(250)}).observe(document.body,{childList:true,subtree:true});
+ new MutationObserver(function(){sched(40);setTimeout(scan,600)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-pal','class']});
+ addEventListener('resize',function(){sched(200)});addEventListener('scroll',function(){sched(300)},{passive:true,capture:true})}
+window.__U343={scan:scan};
+if(document.readyState==='complete')setTimeout(start,1200);else addEventListener('load',function(){setTimeout(start,1200)});
 })();
 </script>
 
