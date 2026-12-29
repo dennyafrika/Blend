@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='352';
+const BUILD='353';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16157,36 +16157,46 @@ html[data-halo][data-acc][data-pal][data-theme="dark"]:not(#x):not(#y){--bg:colo
 </script>
 
 <style id="b351css">
-html body .rp351.bkrpm{flex-direction:row!important;gap:6px!important}
-.rp351{position:fixed;z-index:60;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);padding:0;margin:0;animation:rp351in .16s ease-out;pointer-events:auto}
-@keyframes rp351in{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
-html body .rp351 .bkrpb{flex:0 0 auto;flex-direction:row;align-items:center;gap:0;width:auto;margin:0;padding:7px 13px;border-radius:16px;border:1px solid var(--line,rgba(120,140,170,.35));background:linear-gradient(180deg,var(--surface,#fff),var(--surface2,var(--surface,#f1f5f9)));color:var(--ink,#111);box-shadow:0 6px 16px -6px rgba(10,20,50,.35),inset 0 1px 0 rgba(255,255,255,.5);font:inherit;-webkit-text-fill-color:currentColor;cursor:pointer;white-space:nowrap}
-html body .rp351 .bkrpb b{font-size:13px;font-weight:650;letter-spacing:-.1px}
+.rp351{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483000;pointer-events:none;padding:0;margin:0;display:block}
+html body .rp351.bkrpm{display:block!important;flex-direction:row!important}
+html body .rp351 .bkrpb{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;width:auto;height:27px;margin:0;padding:0 12px;border-radius:14px;border:1px solid var(--line,rgba(120,140,170,.35));background:linear-gradient(180deg,var(--surface,#fff),var(--surface2,var(--surface,#f1f5f9)));color:var(--ink,#111);box-shadow:0 5px 12px -5px rgba(10,20,50,.4),inset 0 1px 0 rgba(255,255,255,.45);font:inherit;-webkit-text-fill-color:currentColor;cursor:pointer;white-space:nowrap;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:transform .2s cubic-bezier(.2,.9,.3,1.2),opacity .15s}
+html body .rp351.on .bkrpb{transform:translate(-50%,-50%) scale(1);opacity:1}
+html body .rp351 .bkrpb b{font-size:12.5px;font-weight:650;letter-spacing:-.1px;line-height:1}
 html body .rp351 .bkrpb small{display:none}
-html body .rp351 .bkrpb:active{transform:scale(.96);border-color:var(--ac,#5ab4ff);background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#5ab4ff) 30%,var(--surface,#fff)),var(--surface,#fff))}
-html body .rp351 p{flex:0 0 100%;margin:2px 0 0!important;text-align:center;font-size:11px!important;color:var(--muted,#667)}
+html body .rp351 .bkrpb:active{border-color:var(--ac,#5ab4ff);background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#5ab4ff) 30%,var(--surface,#fff)),var(--surface,#fff))}
+html body .rp351 p{display:none!important}
 </style>
 <script id="b351js">
 (function(){
- function close(){var e=document.querySelector('.rp351');if(e){e.remove();return true}return false}
+ var btnRef=null;
+ function close(){var e=document.querySelector('.rp351');if(e){e.remove();btnRef=null;return true}return false}
+ function layout(d){
+  if(!d||!btnRef||!document.body.contains(btnRef))return;
+  var r=btnRef.getBoundingClientRect(),vw=window.innerWidth,cx=r.left+r.width/2,cy=r.top;
+  var cs=[].slice.call(d.querySelectorAll('.bkrpb')),n=cs.length;if(!n)return;
+  var up=cy>110,a=n===1?0:Math.min(66,30*(n-1))*Math.PI/180,Rx=n<=3?92:104,Ry=n<=3?46:52,ps=[],i;
+  for(i=0;i<n;i++){var f=n===1?0:-a+2*a*i/(n-1);ps.push({x:cx+Rx*Math.sin(f),y:up?cy-9-Ry*Math.cos(f):r.bottom+9+Ry*Math.cos(f)})}
+  var dx=0;cs.forEach(function(c,k){var w=c.offsetWidth/2;dx=Math.max(dx,8+w-ps[k].x)});
+  if(!dx)cs.forEach(function(c,k){var w=c.offsetWidth/2;dx=Math.min(dx,vw-8-w-ps[k].x)});
+  cs.forEach(function(c,k){c.style.left=(ps[k].x+dx)+'px';c.style.top=ps[k].y+'px';c.style.transitionDelay=(k*30)+'ms'})}
  window.__rp351=function(btn,id,done){
   var same=document.querySelector('.rp351[data-id="'+id+'"]');if(close()&&same)return true;
-  var d=document.createElement('div');d.className='bkrpm rp351';d.dataset.id=id;
+  var d=document.createElement('div');d.className='bkrpm rp351';d.dataset.id=id;btnRef=btn;
   function chip(k,t){return '<button class="bkrpb" data-bkrp="'+k+'" data-id="'+id+'"><b>'+t+'</b><small></small></button>'}
-  d.style.left='8px';d.style.top='0';d.innerHTML=chip('plain',done?'Undo repost':'Repost')+chip('quote','Quote')+chip('link','Copy link');
-  document.body.appendChild(d);
-  var r=btn.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,vw=window.innerWidth;
-  var x=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),y=r.top-h-8;
-  if(y<8)y=r.bottom+8;
-  d.style.left=x+'px';d.style.top=y+'px';
+  d.innerHTML=chip('plain',done?'Undo repost':'Repost')+chip('quote','Quote')+chip('link','Copy link');
+  document.body.appendChild(d);layout(d);
+  new MutationObserver(function(){layout(d)}).observe(d,{childList:true});
+  requestAnimationFrame(function(){d.classList.add('on')});
+  [120,350,700].forEach(function(t){setTimeout(function(){layout(d)},t)});
   setTimeout(function(){try{window.__CG&&window.__CG.pass()}catch(e){}},60);
   return true};
  document.addEventListener('click',function(e){
   var p=document.querySelector('.rp351');if(!p)return;
   if(e.target.closest('[data-a="repost"]'))return;
-  if(p.contains(e.target)){var dl=e.target.closest('[data-dsx]');setTimeout(close,0);return}
+  if(p.contains(e.target)){setTimeout(close,0);return}
   close()},true);
- window.addEventListener('scroll',close,true);
+ window.addEventListener('scroll',function(e){var p=document.querySelector('.rp351');if(p&&!p.contains(e.target))close()},true);
+ window.addEventListener('resize',close);
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
@@ -16195,6 +16205,17 @@ html body .rp351 p{flex:0 0 100%;margin:2px 0 0!important;text-align:center;font
 html body #scrim .sheet.cxsheet:not(#n1):not(#n2){background:rgba(10,12,18,.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.1)!important;backdrop-filter:blur(14px) saturate(1.1)!important}
 html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxdock{background:transparent!important}
 html body:not(#fz) article.cxactive:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5),html body:not(#fz) .post.cxactive:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){box-shadow:0 0 0 2.5px var(--ac,#35a2f0),0 12px 30px rgba(0,0,0,.25)!important;outline:2.5px solid var(--ac,#35a2f0)!important;outline-offset:0!important;position:relative;z-index:1}
+</style>
+
+<style id="b353css">
+/* comments: everything fits the frame, no sideways drag */
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2){overflow-x:hidden!important;overscroll-behavior:contain;max-width:calc(100% - 28px)!important;box-sizing:border-box}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) *{max-width:100%;box-sizing:border-box}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxh{flex-wrap:nowrap;gap:4px;padding-left:8px;padding-right:8px;overflow:hidden}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxh button{min-width:0;flex:1 1 0;padding:0 4px;gap:4px;font-size:12px;height:40px;overflow:hidden}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxh button svg{width:19px;height:19px;flex:none}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxscroll,html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxs{overflow-x:hidden;overscroll-behavior:contain;min-height:0}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2){max-height:min(var(--cxh,92%),calc(100dvh - 24px))!important}
 </style>
 
 </body></html>
