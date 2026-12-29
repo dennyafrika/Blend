@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='347';
+const BUILD='348';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15996,7 +15996,7 @@ function decide(apply){
   else ic=parse(col);
   if(!ic)continue;
   ic={r:ic.r,g:ic.g,b:ic.b,a:ic.a*(+(cs3.strokeOpacity||1))*opac(s)};if(ic.a<=.05)continue;
-  var lb=s.closest('#nav button,#navMsg,#navExp,#nav .emask')?chromeBack(s):backs(s.parentElement,ptOf(s));if(!lb)continue;var w3=worst(ic,lb);
+  var lb=s.closest('#nav button,#navMsg,#navExp,#nav .emask')?CHROME:backs(s.parentElement,ptOf(s));if(!lb)continue;var w3=worst(ic,lb);
   if(lb._chrome){var cw=99,cd=99,WH={r:255,g:255,b:255,a:1},DK={r:10,g:20,b:40,a:1};lb.forEach(function(q){cw=Math.min(cw,cr(WH,q));cd=Math.min(cd,cr(DK,q))});jobs.push({e:s,k:'i',c:cw>=cd||!s.closest('[aria-current]')?WH:DK});continue}
   if(w3<MIN_I){jobs.push({e:s,k:'i',c:fixColor(ic,lb,AIM_I)});fails.push({e:s,t:'icon',r:+w3.toFixed(2)})}}
  /* buttons that would melt into the page get a faint ring */
@@ -16131,23 +16131,6 @@ html{--nvA:color-mix(in srgb,var(--ac,#5ab4ff) 16%,color-mix(in srgb,var(--bg,#0
 html[data-halo][data-acc][data-pal][data-theme="light"]:not(#x):not(#y){--bg:color-mix(in srgb,var(--pal) calc(var(--pstr)*1%),#F4F5F7);--surface:color-mix(in srgb,var(--pal) calc(var(--pstr)*.45%),#FFFFFF);--surface2:color-mix(in srgb,var(--pal) calc(var(--pstr)*1.1%),#ebf6fe);--line:color-mix(in srgb,var(--pal) calc(var(--pstr)*.8%),#E4E7EC)}
 html[data-halo][data-acc][data-pal][data-theme="dark"]:not(#x):not(#y){--bg:color-mix(in srgb,var(--pal) calc(var(--pstr)*.6%),#0C0E16);--surface:color-mix(in srgb,var(--pal) calc(var(--pstr)*.35%),#151826);--surface2:color-mix(in srgb,var(--pal) calc(var(--pstr)*.8%),#1E2136);--line:color-mix(in srgb,var(--pal) calc(var(--pstr)*.6%),#252A3F)}
 </style>
-<style id="b348css">
-/* bottom bar: same glass as the Settings drop-down */
-html body:not(#fz) nav#nav:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6){
- background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#5ab4ff) 72%,#000) 0%,color-mix(in srgb,var(--ac,#5ab4ff) 42%,#000) 45%,color-mix(in srgb,var(--ac,#5ab4ff) 16%,#000) 100%)!important;
- border:1px solid rgba(255,255,255,.30)!important;border-radius:30px!important;
- box-shadow:0 18px 40px rgba(4,10,30,.5),0 0 0 1px rgba(255,255,255,.06) inset,inset 0 1px 0 rgba(255,255,255,.28)!important;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html body:not(#fz) nav#nav>button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6){
- border:1px solid rgba(255,255,255,.22)!important;border-radius:20px!important;
- background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07))!important;
- box-shadow:0 6px 12px rgba(5,15,50,.28),inset 0 1px 0 rgba(255,255,255,.28)!important;color:#fff!important}
-html body:not(#fz) nav#nav>button[aria-current]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6){
- background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#5ab4ff) 62%,#fff) 0%,color-mix(in srgb,var(--ac,#5ab4ff) 85%,#fff) 55%,var(--ac,#5ab4ff) 100%)!important;
- border-color:rgba(255,255,255,.7)!important;
- box-shadow:0 8px 18px -4px var(--ac,#5ab4ff),inset 0 1px 0 rgba(255,255,255,.8)!important}
-html body nav#nav>button::before,html body nav#nav>button::after{display:none!important}
-html body:not(#fz) nav#nav svg:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6){filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))!important}
-</style>
+
 
 </body></html>
