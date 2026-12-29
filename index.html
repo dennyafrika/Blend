@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='349';
+const BUILD='350';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16142,13 +16142,15 @@ html[data-halo][data-acc][data-pal][data-theme="dark"]:not(#x):not(#y){--bg:colo
 </style>
 <script id="b349js">
 (function(){
- function fix(){var a=document.getElementById('app');if(!a)return;
-  var pop=a.classList.contains('navpop'),hb=a.classList.contains('hidebar'),ov=a.classList.contains('hasov');
-  if(pop&&hb&&!ov){a.classList.remove('hidebar');try{window.__CG&&(setTimeout(window.__CG.pass,120),setTimeout(window.__CG.pass,500))}catch(e){}return}
-  if(!pop&&!hb){var home=(typeof S!=='undefined'&&S.tab==='home');if(!home&&!ov&&a.__b349){try{window.__NBK.sync()}catch(e){}}}
-  if(a.__b349!==pop){try{window.__CG&&(setTimeout(window.__CG.pass,120),setTimeout(window.__CG.pass,500))}catch(e){}}
-  a.__b349=pop}
  function init(){var a=document.getElementById('app');if(!a){setTimeout(init,300);return}
+  var cl=a.classList,tg=cl.toggle.bind(cl),was=false;
+  /* while the bar is popped the app must not put "hidebar" back (that is what made it blink) */
+  cl.toggle=function(n,f){if(n==='hidebar'&&f&&cl.contains('navpop')&&!cl.contains('hasov'))return false;return tg.apply(null,arguments)};
+  function fix(){var pop=cl.contains('navpop'),ov=cl.contains('hasov');
+   if(pop&&!ov&&cl.contains('hidebar')){cl.remove('hidebar')}
+   if(pop&&!was){setTimeout(function(){try{window.__CG&&window.__CG.pass()}catch(e){}},150);setTimeout(function(){try{window.__CG&&window.__CG.pass()}catch(e){}},600)}
+   if(!pop&&was){try{window.__NBK.sync()}catch(e){}}
+   was=pop}
   new MutationObserver(fix).observe(a,{attributes:true,attributeFilter:['class']});fix()}
  init();
 })();
