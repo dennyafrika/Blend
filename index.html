@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='348';
+const BUILD='349';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16132,5 +16132,26 @@ html[data-halo][data-acc][data-pal][data-theme="light"]:not(#x):not(#y){--bg:col
 html[data-halo][data-acc][data-pal][data-theme="dark"]:not(#x):not(#y){--bg:color-mix(in srgb,var(--pal) calc(var(--pstr)*.6%),#0C0E16);--surface:color-mix(in srgb,var(--pal) calc(var(--pstr)*.35%),#151826);--surface2:color-mix(in srgb,var(--pal) calc(var(--pstr)*.8%),#1E2136);--line:color-mix(in srgb,var(--pal) calc(var(--pstr)*.6%),#252A3F)}
 </style>
 
+<style id="b349css">
+/* popped bottom bar = the same bar as on the Home page (the app drops its "hidebar" state while popped) */
+#app.navpop nav#nav{z-index:27}
+#app.navpop #mkfab,#app.navpop #fabProxy{display:none!important}
+#app.navpop:not(.xon) #hback{display:grid}
+@keyframes navup349{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#app.navpop nav#nav{animation:navup349 .26s ease}
+</style>
+<script id="b349js">
+(function(){
+ function fix(){var a=document.getElementById('app');if(!a)return;
+  var pop=a.classList.contains('navpop'),hb=a.classList.contains('hidebar'),ov=a.classList.contains('hasov');
+  if(pop&&hb&&!ov){a.classList.remove('hidebar');try{window.__CG&&(setTimeout(window.__CG.pass,120),setTimeout(window.__CG.pass,500))}catch(e){}return}
+  if(!pop&&!hb){var home=(typeof S!=='undefined'&&S.tab==='home');if(!home&&!ov&&a.__b349){try{window.__NBK.sync()}catch(e){}}}
+  if(a.__b349!==pop){try{window.__CG&&(setTimeout(window.__CG.pass,120),setTimeout(window.__CG.pass,500))}catch(e){}}
+  a.__b349=pop}
+ function init(){var a=document.getElementById('app');if(!a){setTimeout(init,300);return}
+  new MutationObserver(fix).observe(a,{attributes:true,attributeFilter:['class']});fix()}
+ init();
+})();
+</script>
 
 </body></html>
