@@ -6952,7 +6952,7 @@ document.addEventListener('click',e=>{
   if(!B.ok||!me)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   const id=b.dataset.id,done=S.rep.has(id);
-  openSheet('<h3 style="margin:0 0 10px">Share this post</h3><div class="bkrpm"><button class="bkrpb" data-bkrp="plain" data-id="'+id+'"><b>'+(done?'Undo repost':'Repost')+'</b><small>'+(done?'Remove it from your profile':'Share it with your followers as it is')+'</small></button><button class="bkrpb" data-bkrp="quote" data-id="'+id+'"><b>Quote</b><small>Add words, a photo or a video</small></button><button class="bkrpb" data-bkrp="link" data-id="'+id+'"><b>Copy link</b><small>Share it outside Blend</small></button></div>');
+  if(window.__rp351&&window.__rp351(b,id,done))return;openSheet('<h3 style="margin:0 0 10px">Share this post</h3><div class="bkrpm"><button class="bkrpb" data-bkrp="plain" data-id="'+id+'"><b>'+(done?'Undo repost':'Repost')+'</b><small>'+(done?'Remove it from your profile':'Share it with your followers as it is')+'</small></button><button class="bkrpb" data-bkrp="quote" data-id="'+id+'"><b>Quote</b><small>Add words, a photo or a video</small></button><button class="bkrpb" data-bkrp="link" data-id="'+id+'"><b>Copy link</b><small>Share it outside Blend</small></button></div>');
   return;
  }
  const m=e.target.closest('[data-bkrp]');if(!m)return;
@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='350';
+const BUILD='351';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16153,6 +16153,41 @@ html[data-halo][data-acc][data-pal][data-theme="dark"]:not(#x):not(#y){--bg:colo
    was=pop}
   new MutationObserver(fix).observe(a,{attributes:true,attributeFilter:['class']});fix()}
  init();
+})();
+</script>
+
+<style id="b351css">
+html body .rp351.bkrpm{flex-direction:row!important;gap:6px!important}
+.rp351{position:fixed;z-index:60;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);padding:0;margin:0;animation:rp351in .16s ease-out;pointer-events:auto}
+@keyframes rp351in{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+html body .rp351 .bkrpb{flex:0 0 auto;flex-direction:row;align-items:center;gap:0;width:auto;margin:0;padding:7px 13px;border-radius:16px;border:1px solid var(--line,rgba(120,140,170,.35));background:linear-gradient(180deg,var(--surface,#fff),var(--surface2,var(--surface,#f1f5f9)));color:var(--ink,#111);box-shadow:0 6px 16px -6px rgba(10,20,50,.35),inset 0 1px 0 rgba(255,255,255,.5);font:inherit;-webkit-text-fill-color:currentColor;cursor:pointer;white-space:nowrap}
+html body .rp351 .bkrpb b{font-size:13px;font-weight:650;letter-spacing:-.1px}
+html body .rp351 .bkrpb small{display:none}
+html body .rp351 .bkrpb:active{transform:scale(.96);border-color:var(--ac,#5ab4ff);background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#5ab4ff) 30%,var(--surface,#fff)),var(--surface,#fff))}
+html body .rp351 p{flex:0 0 100%;margin:2px 0 0!important;text-align:center;font-size:11px!important;color:var(--muted,#667)}
+</style>
+<script id="b351js">
+(function(){
+ function close(){var e=document.querySelector('.rp351');if(e){e.remove();return true}return false}
+ window.__rp351=function(btn,id,done){
+  var same=document.querySelector('.rp351[data-id="'+id+'"]');if(close()&&same)return true;
+  var d=document.createElement('div');d.className='bkrpm rp351';d.dataset.id=id;
+  function chip(k,t){return '<button class="bkrpb" data-bkrp="'+k+'" data-id="'+id+'"><b>'+t+'</b><small></small></button>'}
+  d.style.left='8px';d.style.top='0';d.innerHTML=chip('plain',done?'Undo repost':'Repost')+chip('quote','Quote')+chip('link','Copy link');
+  document.body.appendChild(d);
+  var r=btn.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,vw=window.innerWidth;
+  var x=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),y=r.top-h-8;
+  if(y<8)y=r.bottom+8;
+  d.style.left=x+'px';d.style.top=y+'px';
+  setTimeout(function(){try{window.__CG&&window.__CG.pass()}catch(e){}},60);
+  return true};
+ document.addEventListener('click',function(e){
+  var p=document.querySelector('.rp351');if(!p)return;
+  if(e.target.closest('[data-a="repost"]'))return;
+  if(p.contains(e.target)){var dl=e.target.closest('[data-dsx]');setTimeout(close,0);return}
+  close()},true);
+ window.addEventListener('scroll',close,true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
 
