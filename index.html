@@ -8076,28 +8076,45 @@ function richText(a,t){
  const hm=handleMap(a);
  return esc(t).replace(/@([a-z0-9_.]{3,20})/gi,(m,h)=>{const u=hm[h.toLowerCase()];return u?`<a class="cxm" data-xp="person" data-u="${a.pe(u)}">@${h}</a>`:m}).replace(/#(\w+)/g,'<span class="tag">#$1</span>')
 }
-function likeCount(a,cid){return a.st.clikes.filter(x=>x.c===cid&&!x.d).length}
-function iLiked(a,cid){return a.st.clikes.some(x=>x.c===cid&&x.u===a.uid()&&!x.d)}
+function likeCount(a,cid){return a.st.clikes.filter(x=>x.c===cid&&!x.d&&x.r!=='h').length}
+const X=window.__CXS=window.__CXS||{sort:'rel',q:'',more:0};
+const SORTS={rel:'Most Relevant',new:'Newest',old:'Oldest',top:'Most liked'};
+function postAuthor(a,it){if(it.u==='me')return a.uid();if(it.remote&&it.doc){const o=a.st.posts.find(p=>p.id===it.doc);return o?o.uid:null}return null}
+function topFan(a,au){if(!au)return null;const mine=new Set(a.st.posts.filter(p=>p.uid===au).map(p=>p.id)),n={};a.st.comments.forEach(c=>{if(mine.has(c.pid)&&c.uid!==au)n[c.uid]=(n[c.uid]||0)+1});let b=null,m=2;Object.keys(n).forEach(u=>{if(n[u]>m){m=n[u];b=u}});return b}
+function cnt(a,it){return a.st.comments.filter(c=>c.pid===pidOf(it)).length+((!it.remote&&it.comments)?it.comments.length:0)}
+function emoCount(a,it,e){const pid=pidOf(it);let n=0;a.st.comments.forEach(c=>{if(c.pid===pid&&c.text)n+=c.text.split(e).length-1});return n}
+function iLiked(a,cid){return a.st.clikes.some(x=>x.c===cid&&x.u===a.uid()&&!x.d&&x.r!=='h')}
 function iDis(a,cid){return a.st.clikes.some(x=>x.c===cid&&x.u===a.uid()&&x.d)}
 const TH_UP='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1.2 2.3 2.8L13 9h5.4a2 2 0 0 1 2 2.4l-1.3 6.6a2.4 2.4 0 0 1-2.4 2H7"/></svg>';
 const TH_DN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13V4H4v9zM7 13l4 8c1.7 0 2.6-1.2 2.3-2.8L13 15h5.4a2 2 0 0 0 2-2.4L19.1 6a2.4 2.4 0 0 0-2.4-2H7"/></svg>';
 function cmedia(c){const m=c&&c.media&&c.media[0];if(!m||!m.u)return '';return m.k==='video'?`<video class="cxmv" src="${esc(m.u)}#t=0.1" controls playsinline preload="metadata"></video>`:`<img class="cxmv" src="${esc(m.u)}" alt="Photo in a comment" loading="lazy">`}
-function oneComment(a,c,isReply){
- const L=iLiked(a,c.id),D=iDis(a,c.id),n=likeCount(a,c.id),mine=c.uid===a.uid();
- return `<div class="cxc ${isReply?'rep':''}" data-cid="${c.id}">${avFor(a,c.uid)}<div class="cxb"><div class="cxbub"><b data-xp="person" data-u="${a.pe(c.uid)}" role="button" tabindex="0">${esc(a.nameOf(c.uid))}</b>${c.text?`<p>${richText(a,c.text)}</p>`:''}${cmedia(c)}</div>
- <div class="cxa"><span>${a.rel(c.ts)}</span><button data-cx="reply" data-cid="${c.id}" data-h="${esc(a.hOf(c.uid))}">Reply</button>${mine?`<button data-cx="cdel" data-cid="${c.id}">Delete</button>`:`<button data-cx="crep" data-cid="${c.id}">Report</button>`}<span class="cxthw"><button class="cxth" data-cx="clike" data-cid="${c.id}" aria-pressed="${L}" aria-label="Like">${TH_UP}${n?'<em>'+n+'</em>':''}</button><button class="cxth" data-cx="cdis" data-cid="${c.id}" aria-pressed="${D}" aria-label="Dislike">${TH_DN}</button></span></div></div></div>`;
+function oneComment(a,c,isReply,ctx){
+ ctx=ctx||{};
+ const cl=a.st.clikes.filter(x=>x.c===c.id&&!x.d),n=cl.filter(x=>x.r!=='h').length,h=cl.filter(x=>x.r==='h').length,my=cl.find(x=>x.u===a.uid()),mine=c.uid===a.uid(),isA=ctx.auth&&c.uid===ctx.auth,isF=ctx.fan&&c.uid===ctx.fan;
+ return `<div class="cxc ${isReply?'rep':''}${isA?' auth':''}" data-cid="${c.id}"><span class="cxav${isF?' top':''}">${avFor(a,c.uid)}${isF?'<i class="cxmed">★</i>':''}</span><div class="cxcard"><div class="cxch"><b data-xp="person" data-u="${a.pe(c.uid)}" role="button" tabindex="0">${esc(a.nameOf(c.uid))}</b>${isA?'<em class="cxbg au">Author</em>':''}<span class="cxts">· ${a.rel(c.ts)}</span>${isF?'<em class="cxbg tf">★ Top Fan</em>':''}</div>${c.text?`<p>${richText(a,c.text)}</p>`:''}${cmedia(c)}
+ <div class="cxrx"><button class="cxr" data-cx="clike" data-cid="${c.id}" aria-pressed="${!!my&&my.r!=='h'}" aria-label="Like">👍${n?' <em>'+n+'</em>':''}</button><button class="cxr" data-cx="cheart" data-cid="${c.id}" aria-pressed="${!!my&&my.r==='h'}" aria-label="Love">❤️${h?' <em>'+h+'</em>':''}</button><button class="cxr" data-cx="reply" data-cid="${c.id}" data-h="${esc(a.hOf(c.uid))}">Reply</button>${mine?`<button class="cxr del" data-cx="cdel" data-cid="${c.id}">Delete</button>`:`<button class="cxr" data-cx="crep" data-cid="${c.id}">Report</button>`}</div></div></div>`;
 }
 function listHTML(a,it){
- const pid=pidOf(it),all=a.st.comments.filter(c=>c.pid===pid&&!a.st.blocks.has(c.uid)&&!a.st.ban.has(c.uid)).sort((x,y)=>x.ts-y.ts);
- const top=all.filter(c=>!c.parent||!all.some(x=>x.id===c.parent)),by={};all.forEach(c=>{if(c.parent)(by[c.parent]=by[c.parent]||[]).push(c)});
- const demo=(!it.remote&&it.comments&&it.comments.length&&!/^r_/.test(it.id))?it.comments.filter(c=>P[c.u]).map(c=>`<div class="cxc">${av(c.u,34)}<div class="cxb"><div class="cxbub"><b data-xp="person" data-u="${c.u}" role="button" tabindex="0">${esc(P[c.u].n)}</b><p>${esc(c.t)}</p></div></div></div>`).join(''):'';
+ const pid=pidOf(it),au=postAuthor(a,it),fan=topFan(a,au),ctx={auth:au,fan};
+ let all=a.st.comments.filter(c=>c.pid===pid&&!a.st.blocks.has(c.uid)&&!a.st.ban.has(c.uid)).sort((x,y)=>x.ts-y.ts);
+ const lk=c=>a.st.clikes.filter(x=>x.c===c.id&&!x.d).length;
+ const demoAll=(!it.remote&&it.comments&&it.comments.length&&!/^r_/.test(it.id))?it.comments.filter(c=>P[c.u]):[];
+ const dm=c=>`<div class="cxc"><span class="cxav">${av(c.u,34)}</span><div class="cxcard"><div class="cxch"><b data-xp="person" data-u="${c.u}" role="button" tabindex="0">${esc(P[c.u].n)}</b></div><p>${esc(c.t)}</p></div></div>`;
+ if(X.q){
+  const w=X.q,m=all.filter(c=>(c.text||'').toLowerCase().includes(w)||a.nameOf(c.uid).toLowerCase().includes(w)),dd=demoAll.filter(c=>(c.t||'').toLowerCase().includes(w)||P[c.u].n.toLowerCase().includes(w));
+  return (dd.map(dm).join('')+m.map(c=>oneComment(a,c,false,ctx)).join(''))||'<div class="empty" style="padding:24px">No comments match.</div>';
+ }
+ let top=all.filter(c=>!c.parent||!all.some(x=>x.id===c.parent));const by={};all.forEach(c=>{if(c.parent)(by[c.parent]=by[c.parent]||[]).push(c)});
+ const score=c=>lk(c)*3+(by[c.id]||[]).length*2;
+ if(X.sort==='new')top.sort((x,y)=>y.ts-x.ts);else if(X.sort==='old')top.sort((x,y)=>x.ts-y.ts);else if(X.sort==='top')top.sort((x,y)=>lk(y)-lk(x)||x.ts-y.ts);else top.sort((x,y)=>score(y)-score(x)||x.ts-y.ts);
  const V=window.__CXV=window.__CXV||new Set();
- const real=top.map(c=>{const rs=by[c.id]||[];const open=V.has(c.id);return oneComment(a,c,false)+(rs.length?(open?rs.map(r=>oneComment(a,r,true)).join('')+`<button class="cxvr" data-cx="vr" data-cid="${c.id}">Hide repl${rs.length===1?'y':'ies'}</button>`:`<button class="cxvr" data-cx="vr" data-cid="${c.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg> View ${rs.length} repl${rs.length===1?'y':'ies'}</button>`):'')}).join('');
- return (demo+real)||'<div class="empty" style="padding:24px">Be the first to comment.</div>';
+ const real=top.map(c=>{const rs=by[c.id]||[],open=V.has(c.id),shown=open?rs:rs.slice(0,2),hid=rs.length-shown.length;
+  return `<div class="cxt">${oneComment(a,c,false,ctx)}${rs.length?`<div class="cxrs">${shown.map(r=>oneComment(a,r,true,ctx)).join('')}${hid>0?`<button class="cxvr" data-cx="vr" data-cid="${c.id}">Show ${hid} more repl${hid===1?'y':'ies'} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:(open&&rs.length>2?`<button class="cxvr" data-cx="vr" data-cid="${c.id}">Hide replies</button>`:'')}</div>`:''}</div>`}).join('');
+ return (demoAll.map(dm).join('')+real)||'<div class="empty" style="padding:24px">Be the first to comment.</div>';
 }
 function head(it){
- const a=A(),L=S.liked.has(it.id),n=a?a.st.comments.filter(c=>c.pid===pidOf(it)).length+((!it.remote&&it.comments)?it.comments.length:0):it.cc||0;
- return `<div class="cxh"><button data-a="like" data-id="${it.id}" aria-pressed="${L}">${I('heart',22)}<span>${fmt(lk(it.id,it.likes||0))}</span></button><button data-cx="focus">${I('chat',22)}<span>${fmt(n)}</span></button>${it.type?`<button data-a="repost" data-id="${it.id}" aria-pressed="${S.rep.has(it.id)}">${I('repost',22)}<span>${fmt((it.rp||0)+(S.rep.has(it.id)?1:0))}</span></button><button data-a="share" data-id="${it.id}">${I('share',22)}<span>Share</span></button><button data-a="save" data-id="${it.id}" aria-pressed="${S.saved.has(it.id)}">${I('bookmark',22)}<span>Save</span></button>`:''}</div>`;
+ const a=A(),L=S.liked.has(it.id),n=a?cnt(a,it):it.cc||0;
+ return `<div class="cxh"><button data-a="like" data-id="${it.id}" aria-pressed="${L}">${I('heart',20)}<span>${fmt(lk(it.id,it.likes||0))}</span></button><button data-cx="focus">${I('chat',20)}<span>${fmt(n)}</span></button>${it.type?`<button data-a="repost" data-id="${it.id}" aria-pressed="${S.rep.has(it.id)}">${I('repost',20)}<span>${fmt((it.rp||0)+(S.rep.has(it.id)?1:0))}</span></button><button data-a="save" data-id="${it.id}" aria-pressed="${S.saved.has(it.id)}">${I('bookmark',20)}<span>Save</span></button><button data-a="share" data-id="${it.id}">${I('share',20)}<span>Share</span></button>`:''}</div>`;
 }
 function mediaHTML(it){
  if(it.type==='text')return '';
@@ -8112,17 +8129,26 @@ function paint(){
  const l=q('#cxl'),y=l.scrollTop;
  if(a)l.innerHTML=listHTML(a,it);
  const h=q('#cxhead');if(h)h.innerHTML=head(it);
+ const n=q('#cxn');if(n&&a)n.textContent=cnt(a,it);
+ const sp=q('#cxsp');if(sp)sp.textContent=SORTS[X.sort];
  l.scrollTop=y;
 }
 function open(id,full){
  const a=A(),it=find(id);
  if(!a||!it){return _oc(id)}
- cur={id,full};replyTo=null;
+ cur={id,full};replyTo=null;X.q='';X.sort='rel';
  const who=it.u?(P[it.u]?`<div class="cxauth"><span data-xp="person" data-u="${it.u}" role="button" tabindex="0" class="cxwho">${av(it.u,40)}<span><b>${esc(P[it.u].n)}</b><small>@${esc(P[it.u].h)} · ${esc(it.t||'')}</small></span></span></div>`:''):'';
  const body=full?`${who}${it.text||it.cap?`<div class="cxtxt">${tagify(it.text||it.cap)}</div>`:''}${mediaHTML(it)}`:'';
- openSheet(`<div class="cxs"><div class="cxscroll" id="cxscroll">${body}<div id="cxhead">${head(it)}</div><h3 class="cxtitle">Comments</h3><div id="cxl">${listHTML(a,it)}</div></div>
+ const pn=(it.u&&P[it.u])?P[it.u].n:(it.u==='me'?a.nameOf(a.uid()):''),ptx=((it.text||it.cap||'')+'').replace(/\s+/g,' ').trim().slice(0,90),
+  th=it.img?`<span class="cxth2" style="background-image:url('${String(it.img).replace(/'/g,'%27')}')"></span>`:((it.c!=null&&it.type&&it.type!=='text')?`<span class="cxth2" style="${art(it.c)}"></span>`:'');
+ const card=full?'':`<div class="cxpost">${th}<div class="cxpm"><div class="cxpr"><b>${esc(pn||'Post')}</b><button type="button" class="cxsp" data-cx="cxsort">✨ <span id="cxsp">${SORTS[X.sort]}</span> ⌄</button></div>${ptx?`<p>${esc(ptx)}</p>`:''}</div><div id="cxhead">${head(it)}</div></div>`;
+ const ic=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+ const EM=['❤️','🙌','🔥','👏','😢','😍','😮','😂'],EX=['👍','🎉','🤩','💯','🙏','😅'];
+ const eb=(e,x)=>{const n=emoCount(a,it,e);return `<button type="button"${x?' class="x"':''} data-cx="emo" data-e="${e}" aria-label="Add ${e}">${e}${n?`<small>${n}</small>`:''}</button>`};
+ openSheet(`<div class="cxs"><div class="cxtop"><h3 class="cxtt">Comments <em class="cxn" id="cxn">${cnt(a,it)}</em></h3><div class="cxtb"><button type="button" data-cx="cxsearch" aria-label="Search comments">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}</button><button type="button" data-cx="cxsort" aria-label="Sort comments">${ic('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>')}</button><button type="button" data-cx="cxclose" aria-label="Close comments">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div></div><div class="cxsrch" id="cxsrch" hidden><input id="cxq" placeholder="Search comments" autocomplete="off" aria-label="Search comments"></div>
+ <div class="cxscroll" id="cxscroll">${body}${card||`<div id="cxhead">${head(it)}</div>`}<div id="cxl">${listHTML(a,it)}</div></div>
  <div class="cxdock"><div class="cxreply" id="cxreply" hidden></div><div class="cxsug" id="cxsug" hidden></div>
- <div class="cxemo" id="cxemo">${['❤️','🙌','🔥','👏','😢','😍','😮','😂'].map(e=>`<button type="button" data-cx="emo" data-e="${e}" aria-label="Add ${e}">${e}</button>`).join('')}</div><div class="cxpv" id="cxpv" hidden></div><form class="cxf" data-cx="form">${av('me',34)}<div class="cxpill"><input id="cxin" data-noem="1" placeholder="Comment as ${esc(a.nameOf(a.uid())||'you')}" autocomplete="off" autocapitalize="sentences" aria-label="Write a comment"><button type="button" class="cxatt" data-cx="camera" aria-label="Take a photo or video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 6.4l1.3-2.3h5l1.3 2.3"/><rect x="2.8" y="6.4" width="18.4" height="13.4" rx="3.4"/><circle cx="12" cy="13.2" r="3.9"/></svg></button><button type="button" class="cxatt" data-cx="attach" aria-label="Add a photo or video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg></button></div><input type="file" id="cxfile" accept="image/*,video/*" hidden><input type="file" id="cxcam" accept="image/*,video/*" capture hidden><button class="send" aria-label="Post comment">${I('send',18)}</button></form></div></div>`);
+ <div class="cxemo" id="cxemo">${EM.map(e=>eb(e)).join('')}${EX.map(e=>eb(e,1)).join('')}<button type="button" class="pl" data-cx="cxmore" aria-label="More emoji">+</button></div><div class="cxpv" id="cxpv" hidden></div><form class="cxf" data-cx="form"><span class="cxme">${av('me',34)}<i></i></span><div class="cxpill"><input id="cxin" data-noem="1" placeholder="Comment as ${esc((a.nameOf(a.uid())||'you').split(' ')[0])}…" autocomplete="off" autocapitalize="sentences" aria-label="Write a comment"><button type="button" class="cxatt" data-cx="camera" aria-label="Take a photo or video">${ic('<path d="M8.2 6.4l1.3-2.3h5l1.3 2.3"/><rect x="2.8" y="6.4" width="18.4" height="13.4" rx="3.4"/><circle cx="12" cy="13.2" r="3.9"/>')}</button><button type="button" class="cxatt" data-cx="attach" aria-label="Add a photo or video">${ic('<rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.500 4 3.500 3-2.500 4 3.500"/>')}</button><button type="button" class="cxatt" data-cx="cxat" aria-label="Mention someone">${ic('<circle cx="12" cy="12" r="3.600"/><path d="M15.600 12v1.500a2.500 2.500 0 0 0 5 0V12a8.600 8.600 0 1 0-3.400 6.800"/>')}</button></div><input type="file" id="cxfile" accept="image/*,video/*" hidden><input type="file" id="cxcam" accept="image/*,video/*" capture hidden><button class="send" aria-label="Post comment">${I('send',18)}</button></form></div></div>`);
  const sh=q('#scrim .sheet');if(sh)sh.classList.add('cxsheet');
 }
 window.openComments=function(id){open(id,false)};
@@ -8137,11 +8163,21 @@ document.addEventListener('click',e=>{
  e.stopPropagation();open(it.id,true);
 },true);
 document.addEventListener('click',async e=>{
+ {const mm=q('#cxmenu');if(mm&&!e.target.closest('#cxmenu,[data-cx=cxsort]'))mm.remove()}
  const b=e.target.closest('[data-cx]');if(!b)return;const a=A();if(!a)return;
  const k=b.dataset.cx,cid=b.dataset.cid;
  if(k==='focus'){const i=q('#cxin');i&&i.focus();return}
  if(k==='vr'){const V=window.__CXV=window.__CXV||new Set();V.has(cid)?V.delete(cid):V.add(cid);paint();return}
   if(k==='emo'){const i=q('#cxin');if(!i)return;const p=(i.selectionStart==null?i.value.length:i.selectionStart),e2=(i.selectionEnd==null?p:i.selectionEnd);i.value=i.value.slice(0,p)+b.dataset.e+i.value.slice(e2);const np=p+b.dataset.e.length;i.focus();try{i.setSelectionRange(np,np)}catch(_){}return}
+  if(k==='cheart'){const key=cid+'_'+a.uid(),hh=a.st.clikes.some(x=>x.c===cid&&x.u===a.uid()&&!x.d&&x.r==='h'),c=a.st.comments.find(x=>x.id===cid);
+   if(hh){a.st.clikes=a.st.clikes.filter(x=>!(x.c===cid&&x.u===a.uid()));paint();await a.guard(()=>a.col('clikes').doc(key).delete())}
+   else{a.st.clikes=a.st.clikes.filter(x=>!(x.c===cid&&x.u===a.uid()));a.st.clikes.push({c:cid,u:a.uid(),ts:a.now(),r:'h'});paint();await a.guard(()=>a.col('clikes').doc(key).set({c:cid,u:a.uid(),ts:a.now(),r:'h'}));if(c&&c.uid!==a.uid())a.notify(c.uid,'like',c.pid)}return}
+  if(k==='cxclose'){try{closeSheet()}catch(_){}return}
+  if(k==='cxsearch'){const w=q('#cxsrch');w.hidden=!w.hidden;if(!w.hidden)q('#cxq').focus();else{X.q='';q('#cxq').value='';paint()}return}
+  if(k==='cxsort'){const old=q('#cxmenu');if(old){old.remove();return}const m=document.createElement('div');m.id='cxmenu';m.className='cxmenu';m.innerHTML=Object.keys(SORTS).map(s=>`<button type="button" data-cx="cxsets" data-s="${s}" aria-pressed="${X.sort===s}">${SORTS[s]}</button>`).join('');(q('#scrim .cxs')||document.body).appendChild(m);return}
+  if(k==='cxsets'){X.sort=b.dataset.s;const m=q('#cxmenu');m&&m.remove();paint();return}
+  if(k==='cxat'){const i=q('#cxin');i.value+=(i.value&&!/\s$/.test(i.value)?' ':'')+'@';i.focus();i.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(k==='cxmore'){X.more=X.more?0:1;q('#cxemo').classList.toggle('more',!!X.more);return}
   if(k==='cdis'){const key=cid+'_'+a.uid(),had=iDis(a,cid);
    if(had){a.st.clikes=a.st.clikes.filter(x=>!(x.c===cid&&x.u===a.uid()));paint();await a.guard(()=>a.col('clikes').doc(key).delete())}
    else{a.st.clikes=a.st.clikes.filter(x=>!(x.c===cid&&x.u===a.uid()));a.st.clikes.push({c:cid,u:a.uid(),ts:a.now(),d:1});paint();await a.guard(()=>a.col('clikes').doc(key).set({c:cid,u:a.uid(),ts:a.now(),d:1}))}return}
@@ -8156,6 +8192,7 @@ document.addEventListener('click',async e=>{
 });
 /* @ suggestions */
 document.addEventListener('input',e=>{
+ if(e.target.id==='cxq'){X.q=e.target.value.toLowerCase().trim();paint();return}
  if(e.target.id!=='cxin')return;const a=A();if(!a)return;
  const v=e.target.value,at=v.lastIndexOf('@'),sg=q('#cxsug');
  if(at<0||/\s/.test(v.slice(at+1))){sg.hidden=true;return}
@@ -11606,7 +11643,7 @@ function apply(id){
  const vh=window.visualViewport?visualViewport.height:innerHeight;
  const el=document.querySelector(SEL(id));
  let h=vh*0.45;
- if(el){const hp=el.getBoundingClientRect().height;h=Math.max(vh*0.38,Math.min(vh*0.62,vh-(64+hp+10)))}
+ if(el){const hp=el.getBoundingClientRect().height;h=Math.max(vh*0.52,Math.min(vh*0.74,vh-(64+hp+10)))}
  h=Math.round(h);
  document.documentElement.style.setProperty('--cxh',h+'px');
  const app=$('#app');app&&app.style.setProperty('--cxhpx',h+'px');
@@ -14127,7 +14164,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='360';
+const BUILD='361';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16601,5 +16638,75 @@ html body:not(#fz) .xpd .xprow:not(#n1):not(#n2){background:color-mix(in srgb,va
  window.__P359={dec:dec,card:cardSheet,load:load};
 })();
 </script>
+
+<style id="b361css">
+/* ===== Comments redesign: dark glass, threaded cards, reactions ===== */
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2){border-radius:30px 30px 0 0!important;border:1px solid rgba(255,255,255,.16)!important;border-bottom:0!important;box-shadow:0 -10px 40px -10px rgba(110,130,255,.55),inset 0 1px 0 rgba(255,255,255,.18)!important;overflow:hidden!important}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2)::before{content:"";position:absolute;left:10%;right:10%;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#4f8cff,#a35cff,#ff6a8d,#ffc857);box-shadow:0 0 14px 1px rgba(163,92,255,.8);z-index:3;pointer-events:none}
+.cxsheet .cxtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 8px;border-bottom:1px solid rgba(255,255,255,.1)}
+html body #scrim .sheet.cxsheet .cxtt{margin:0;display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800;color:#fff!important;letter-spacing:-.01em}
+.cxsheet .cxtt .cxn{font-style:normal;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.cxsheet .cxtb{display:flex;gap:8px}
+html body #scrim .sheet.cxsheet .cxtb button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.2);color:#fff!important}
+.cxsheet .cxtb svg{stroke:currentColor}
+.cxsheet .cxsrch{padding:8px 4px 0}
+.cxsheet .cxsrch input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font:inherit}
+.cxsheet .cxsrch input::placeholder{color:rgba(255,255,255,.55)}
+html body #scrim .sheet.cxsheet .cxpost{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 2px 6px;padding:12px;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
+.cxsheet .cxpost .cxth2{grid-row:1;width:54px;height:54px;border-radius:12px;background-size:cover;background-position:center;background-color:rgba(255,255,255,.1)}
+.cxsheet .cxpost .cxpm{min-width:0;display:flex;flex-direction:column;gap:4px;grid-column:2}
+.cxsheet .cxpost:not(:has(.cxth2)) .cxpm{grid-column:1/-1}
+.cxsheet .cxpr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cxsheet .cxpr b{color:#fff;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #scrim .sheet.cxsheet .cxsp{flex:none;padding:6px 11px;border-radius:99px;font:700 12.5px/1 var(--font-body,inherit);color:#fff!important;background:rgba(120,110,255,.28)!important;border:1px solid rgba(160,150,255,.7)}
+.cxsheet .cxpm p{margin:0;color:rgba(255,255,255,.92);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxpost #cxhead{grid-column:1/-1}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxpost .cxh{display:flex;flex-wrap:nowrap;gap:5px;padding:4px 0 0!important;border:0!important;overflow:visible}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxpost .cxh button:not(#n3){flex:1 1 auto;justify-content:center;height:30px;min-width:0;padding:0 6px;gap:3px;border-radius:99px;font-size:12px;font-weight:650;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16);color:#fff!important}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxpost .cxh button svg{width:15px;height:15px}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxpost .cxh button[aria-pressed=true]:not(#n3){background:rgba(255,80,110,.18)!important;border-color:rgba(255,100,130,.6);color:#ff8fa8!important}
+/* comment cards */
+.cxsheet .cxt{position:relative}
+html body #scrim .sheet.cxsheet .cxc{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;padding:0}
+.cxsheet .cxav{position:relative;flex:none;padding:2px;border-radius:50%;background:linear-gradient(135deg,var(--ac,#5ab4ff),#a35cff);line-height:0}
+.cxsheet .cxav.top{background:linear-gradient(135deg,#ffd34d,#ff9f1a)}
+.cxsheet .cxav .cxmed{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#ffb21a;color:#5b3600;font:700 9px/15px sans-serif;text-align:center;font-style:normal;border:1.5px solid #14161f}
+.cxsheet .cxc.rep .cxav>*{transform:scale(.88)}
+html body #scrim .sheet.cxsheet .cxcard{flex:1;min-width:0;padding:10px 12px 10px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff}
+html body #scrim .sheet.cxsheet .cxc.auth .cxcard{border:1.5px solid transparent;background:linear-gradient(rgba(18,20,32,.96),rgba(18,20,32,.96)) padding-box,linear-gradient(120deg,#7c8cff,#c26bff,#ffc857) border-box;box-shadow:0 0 16px -4px rgba(170,110,255,.55)}
+.cxsheet .cxch{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px}
+html body #scrim .sheet.cxsheet .cxch b{color:#fff!important;font-size:15px;font-weight:750;cursor:pointer}
+.cxsheet .cxts{color:rgba(255,255,255,.62);font-size:12.5px}
+.cxsheet .cxbg{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px}
+.cxsheet .cxbg.au{color:#cfc4ff;background:rgba(139,92,246,.25);border:1px solid rgba(170,140,255,.6)}
+.cxsheet .cxbg.tf{margin-left:auto;color:#ffc857;background:transparent}
+html body #scrim .sheet.cxsheet .cxcard p{margin:4px 0 0;color:#fff!important;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.cxsheet .cxrx{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+html body #scrim .sheet.cxsheet .cxr{padding:5px 11px;border-radius:99px;font-size:13px;font-weight:650;line-height:1.1;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.16);color:#fff!important;display:inline-flex;align-items:center;gap:4px}
+.cxsheet .cxr em{font-style:normal}
+html body #scrim .sheet.cxsheet .cxr[aria-pressed=true]{background:rgba(90,140,255,.28)!important;border-color:rgba(130,170,255,.8)}
+html body #scrim .sheet.cxsheet .cxr.del{color:#ff7b8b!important;background:rgba(255,70,90,.14)!important;border-color:rgba(255,100,120,.45)}
+.cxsheet .cxrs{position:relative;margin-left:51px}
+.cxsheet .cxrs::before{content:"";position:absolute;left:-32px;top:-4px;bottom:22px;width:2px;border-radius:2px;background:linear-gradient(rgba(140,150,255,.65),rgba(140,150,255,.18))}
+html body #scrim .sheet.cxsheet .cxvr{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9)!important;font-weight:650;font-size:13.5px}
+.cxsheet .cxmenu{position:absolute;right:12px;top:62px;z-index:6;display:flex;flex-direction:column;min-width:170px;padding:6px;border-radius:16px;background:rgba(20,22,34,.96);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.cxsheet .cxmenu button{text-align:left;padding:11px 12px;border-radius:10px;color:#fff;font-weight:650;font-size:14.5px}
+.cxsheet .cxmenu button[aria-pressed=true]{background:rgba(120,110,255,.3)}
+/* reactions + composer */
+html body #scrim .sheet.cxsheet .cxemo{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:2px;margin:6px 6px 8px;padding:4px 6px;border-radius:24px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08)}
+.cxsheet .cxemo.more{flex-wrap:wrap!important}
+html body #scrim .sheet.cxsheet .cxemo button{position:relative;font-size:19px;line-height:1;padding:5px 1px;flex:none;min-width:0!important;min-height:0!important;width:auto!important;height:auto!important;background:none!important;border:0}
+.cxsheet .cxemo button small{position:absolute;right:-3px;bottom:-1px;font-size:10px;font-weight:700;line-height:1;padding:2px 5px;border-radius:9px;background:rgba(255,255,255,.22);color:#fff}
+html body #scrim .sheet.cxsheet .cxemo .x{display:none}html body #scrim .sheet.cxsheet .cxemo.more .x{display:block}
+.cxsheet .cxemo .pl{width:28px!important;height:28px!important;padding:0!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff!important;font-size:20px;display:grid;place-items:center}
+.cxsheet .cxf{display:flex;align-items:center;gap:8px;padding:0 6px}
+.cxsheet .cxme{position:relative;flex:none;padding:2px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#a35cff,#ff6a8d);line-height:0}
+.cxsheet .cxme i{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#2fc46b;border:2px solid #14161f}
+html body #scrim .sheet.cxsheet .cxpill{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:0 6px 0 14px;height:48px;border-radius:99px;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.2)}
+html body #scrim .sheet.cxsheet .cxpill input{flex:1;min-width:0;font-size:15px!important;background:none!important;border:0!important;color:#fff!important;font:inherit;outline:0}
+html body #scrim .sheet.cxsheet .cxpill input::placeholder{color:rgba(255,255,255,.6)}
+html body #scrim .sheet.cxsheet .cxatt{width:32px;height:36px;display:grid;place-items:center;color:rgba(255,255,255,.8)!important;background:none!important;border:0}
+html body #scrim .sheet.cxsheet .cxf .send{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:0;color:#fff!important;background:linear-gradient(135deg,#3b82f6,#8b5cf6)!important;box-shadow:0 8px 20px -6px rgba(110,100,255,.9)}
+</style>
 
 </body></html>
