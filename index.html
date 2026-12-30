@@ -8141,7 +8141,7 @@ function open(id,full){
  const body=full?`${who}${it.text||it.cap?`<div class="cxtxt">${tagify(it.text||it.cap)}</div>`:''}${mediaHTML(it)}`:'';
  const pn=(it.u&&P[it.u])?P[it.u].n:(it.u==='me'?a.nameOf(a.uid()):''),ptx=((it.text||it.cap||'')+'').replace(/\s+/g,' ').trim().slice(0,90),
   th=it.img?`<span class="cxth2" style="background-image:url('${String(it.img).replace(/'/g,'%27')}')"></span>`:((it.c!=null&&it.type&&it.type!=='text')?`<span class="cxth2" style="${art(it.c)}"></span>`:'');
- const card=full?'':`<div class="cxpost">${th}<div class="cxpm"><div class="cxpr"><b>${esc(pn||'Post')}</b><button type="button" class="cxsp" data-cx="cxsort">✨ <span id="cxsp">${SORTS[X.sort]}</span> ⌄</button></div>${ptx?`<p>${esc(ptx)}</p>`:''}</div><div id="cxhead">${head(it)}</div></div>`;
+ const card=full?'':`<div class="cxpost">${th}<div class="cxpm"><div class="cxpr"><b>${esc(pn||'Post')}</b><button type="button" class="cxsp" data-cx="cxsort"><span>✨</span><span id="cxsp">${SORTS[X.sort]}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>${ptx?`<p>${esc(ptx)}</p>`:''}</div><div id="cxhead">${head(it)}</div></div>`;
  const ic=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
  const EM=['❤️','🙌','🔥','👏','😢','😍','😮','😂'],EX=['👍','🎉','🤩','💯','🙏','😅'];
  const eb=(e,x)=>{const n=emoCount(a,it,e);return `<button type="button"${x?' class="x"':''} data-cx="emo" data-e="${e}" aria-label="Add ${e}">${e}${n?`<small>${n}</small>`:''}</button>`};
@@ -16749,6 +16749,14 @@ html body #scrim .sheet.cxsheet .cxpill{height:44px!important}
 html body #scrim .sheet.cxsheet .cxf .send{width:44px!important;height:44px!important}
 html body #scrim .sheet.cxsheet .cxatt{width:30px!important}
 html body #scrim .sheet.cxsheet .cxdock.emo [data-cx=cxemot]{color:#ffc857!important}
+</style>
+
+<style id="b361ccss">
+html body #scrim .sheet.cxsheet .cxsp{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;line-height:1!important;padding:0 12px!important;height:30px;background:color-mix(in srgb,var(--ac,#5ab4ff) 30%,rgba(10,12,18,.5))!important;border:1px solid color-mix(in srgb,var(--ac,#5ab4ff) 85%,#fff)!important;box-shadow:0 0 14px -4px var(--ac,#5ab4ff)}
+html body #scrim .sheet.cxsheet .cxsp svg{flex:none;display:block;margin-top:0}
+.cxsheet .cxlk{display:contents!important}
+html body #scrim .sheet.cxsheet .cxlk button{padding:4px 11px!important;border-radius:99px!important;font-size:12.5px!important;font-weight:650;line-height:1.1;color:#fff!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.1)!important}
+html body #scrim .sheet.cxsheet .cxlk button.del{color:#ff7b8b!important;background:rgba(255,70,90,.14)!important;border-color:rgba(255,100,120,.4)!important}
 </style>
 
 </body></html>
