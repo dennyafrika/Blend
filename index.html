@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='361';
+const BUILD='365';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16871,5 +16871,127 @@ html body:not(#fz) #s-videos .clnew:not(#n1):not(#n2){top:calc(env(safe-area-ins
  },true);
 })();
 </script>
+
+<style id="b365css">
+/* Market: Shop / Jobs / Services glass redesign (theme-variable based) */
+html body:not(#fz) #s-market .topbar:not(#n1):not(#n2){padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 6px!important;background:transparent!important;border:0!important}
+html body:not(#fz) #s-market .topbar .logo:not(#n1):not(#n2){font-weight:850!important;letter-spacing:-.02em;font-size:26px!important;color:var(--ink)!important}
+html body:not(#fz) #s-market .mkloc:not(#n1):not(#n2){display:inline-flex!important;align-items:center;gap:6px;height:38px;padding:0 13px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--surface) 88%,transparent)!important;color:var(--ink)!important;font-weight:650;font-size:13.5px;box-shadow:0 6px 16px -10px rgba(0,0,0,.4);max-width:215px}
+html body:not(#fz) #s-market .mkloc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)!important}
+html body:not(#fz) #s-market .mkloc svg{flex:none}
+html body:not(#fz) #s-market .topbar .ib:not(#n1):not(#n2){width:38px;height:38px;border-radius:50%!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--surface) 88%,transparent)!important;display:grid;place-items:center;box-shadow:0 6px 16px -10px rgba(0,0,0,.4)}
+/* main tabs */
+html body:not(#fz) #s-market .mkseg:not(#n1):not(#n2){margin:6px 14px 10px!important;padding:4px!important;gap:2px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--surface) 90%,transparent)!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.45);height:auto!important;min-height:0!important}
+html body:not(#fz) #s-market .mkseg button:not(#n1):not(#n2){flex:1;height:36px!important;border:0!important;margin:0!important;border-radius:999px!important;background:transparent!important;color:var(--muted)!important;font-weight:700!important;font-size:15px!important;box-shadow:none!important}
+html body:not(#fz) #s-market .mkseg button[aria-selected="true"]:not(#n1):not(#n2){background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;box-shadow:0 8px 20px -8px var(--ac)!important}
+/* find a job / talent */
+html body:not(#fz) #s-market .tpseg:not(#n1):not(#n2){margin:2px 14px 12px!important;padding:4px!important;gap:2px!important;border-radius:999px!important;border:0!important;background:var(--surface2)!important;display:flex!important;overflow:visible!important;box-shadow:none!important;height:auto!important}
+html body:not(#fz) #s-market .tpseg button:not(#n1):not(#n2){flex:1;height:34px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:var(--muted)!important;font-weight:700!important;font-size:14.5px!important;box-shadow:none!important;position:relative}
+html body:not(#fz) #s-market .tpseg button[aria-pressed="true"]:not(#n1):not(#n2){background:var(--surface)!important;color:var(--ac)!important;box-shadow:0 4px 12px -6px rgba(0,0,0,.45)!important}
+html body:not(#fz) #s-market .tpseg button[aria-pressed="true"]::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ac)}
+/* Be found by employers hero */
+html body:not(#fz) #s-market .tpme:not(#n1):not(#n2){position:relative;overflow:hidden;margin:0 14px 12px!important;padding:18px 18px 18px!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.28)!important;background:radial-gradient(90% 120% at 100% 100%,rgba(34,211,238,.75),transparent 60%),radial-gradient(80% 100% at 0% 0%,rgba(139,92,246,.7),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--ac) 85%,#1d4ed8),color-mix(in srgb,var(--ac) 60%,#22d3ee))!important;box-shadow:0 18px 40px -20px var(--ac)!important;color:#fff!important}
+html body:not(#fz) #s-market .tpme::before{content:"";position:absolute;right:-24px;top:-24px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+html body:not(#fz) #s-market .tpme h4,html body:not(#fz) #s-market .tpme p,html body:not(#fz) #s-market .tpme small,html body:not(#fz) #s-market .tpme b{color:#fff!important;position:relative}
+html body:not(#fz) #s-market .tpme h4{font-size:23px!important;font-weight:850;letter-spacing:-.01em;margin:0 0 6px!important}
+html body:not(#fz) #s-market .tpme p{font-size:14px;line-height:1.45;opacity:.95;margin:0 0 14px!important}
+html body:not(#fz) #s-market .tpme .tpbtn:not(#n1):not(#n2){position:relative;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px!important;border-radius:999px!important;border:0!important;background:#fff!important;color:#1d4ed8!important;font-weight:800;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.5)!important}
+html body:not(#fz) #s-market .tpme .tpbtn svg{stroke:#1d4ed8!important}
+/* job search card */
+html body:not(#fz) #s-market .mkpref:not(#n1):not(#n2){margin:0 14px 12px!important;padding:16px!important;border-radius:22px!important;border:1px solid var(--line)!important;background:radial-gradient(70% 90% at 100% 100%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 70%),var(--surface)!important;box-shadow:0 14px 30px -22px rgba(0,0,0,.5)}
+html body:not(#fz) #s-market .mkpref small{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;color:var(--muted)!important}
+html body:not(#fz) #s-market .mkpref b{display:block;font-size:19px;font-weight:800;color:var(--ink)!important;line-height:1.25;margin:4px 0 10px}
+/* search + action */
+html body:not(#fz) #s-market .mkbar:not(#n1):not(#n2){display:flex;gap:10px;align-items:center;margin:0 14px 10px!important;padding:0!important;background:transparent!important}
+html body:not(#fz) #s-market .mksearch:not(#n1):not(#n2){flex:1;display:flex;align-items:center;gap:8px;padding:0 14px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:0 8px 20px -16px rgba(0,0,0,.5);color:var(--muted)}
+html body:not(#fz) #s-market .mksearch input{background:transparent!important;border:0!important;color:var(--ink)!important;font-size:15px;min-width:0;flex:1}
+html body:not(#fz) #s-market .mksearch input::placeholder{color:var(--muted)!important;opacity:1}
+html body:not(#fz) #s-market .mkbar .mkbtn:not(#n1):not(#n2){height:42px!important;padding:0 18px!important;border-radius:999px!important;border:0!important;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;font-weight:800!important;font-size:15px!important;box-shadow:0 12px 24px -10px var(--ac)!important}
+html body:not(#fz) #s-market .mkbar .mkbtn svg{stroke:currentColor!important}
+html body:not(#fz) #s-market .mkpref .mkbtn:not(#n1):not(#n2){height:38px;padding:0 14px!important;border-radius:999px!important;font-weight:750;font-size:14px}
+html body:not(#fz) #s-market .mkpref .mkbtn:not(.ghost):not(#n1):not(#n2){border:0!important;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;box-shadow:0 10px 20px -10px var(--ac)!important}
+html body:not(#fz) #s-market .mkpref .mkbtn.ghost:not(#n1):not(#n2){background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+/* chips + sort pills */
+html body:not(#fz) #s-market .cats:not(#n1):not(#n2){padding:2px 14px 8px!important;gap:8px!important;background:transparent!important;border:0!important}
+html body:not(#fz) #s-market .chip:not(#n1):not(#n2){height:36px!important;padding:0 15px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;font-weight:650!important;font-size:13.5px!important;box-shadow:0 6px 14px -12px rgba(0,0,0,.5)!important}
+html body:not(#fz) #s-market .chip[aria-pressed="true"]:not(#n1):not(#n2){background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;border-color:transparent!important;box-shadow:0 8px 18px -8px var(--ac)!important}
+html body:not(#fz) #s-market .mksort:not(#n1):not(#n2){display:flex;gap:8px;padding:6px 14px 10px!important;overflow-x:auto;border-top:1px solid var(--line);background:transparent!important}
+html body:not(#fz) #s-market .mksort button:not(#n1):not(#n2){flex:none;height:34px;padding:0 13px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;font-size:13px!important;font-weight:600}
+html body:not(#fz) #s-market .mksort button[aria-pressed="true"]:not(#n1):not(#n2){background:color-mix(in srgb,var(--ac) 16%,var(--surface))!important;color:var(--ac)!important;border-color:color-mix(in srgb,var(--ac) 50%,transparent)!important;font-weight:750}
+/* protect strip */
+html body:not(#fz) #s-market .mkstrip:not(#n1):not(#n2){display:flex;align-items:center;gap:12px;margin:6px 14px 10px!important;padding:12px 14px!important;border-radius:18px!important;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line))!important;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 14%,var(--surface)),color-mix(in srgb,#22c55e 12%,var(--surface)))!important;box-shadow:0 10px 24px -20px var(--ac)}
+html body:not(#fz) #s-market .mkstrip>svg{flex:none;width:30px;height:30px;stroke:var(--ac)!important}
+html body:not(#fz) #s-market .mkstrip b{color:var(--ink)!important;font-size:15px;font-weight:800}
+html body:not(#fz) #s-market .mkstrip small{color:var(--muted)!important;font-size:12.5px}
+html body:not(#fz) #s-market .mkstrip button:not(#n1):not(#n2){flex:none;margin-left:auto;height:30px;padding:0 12px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;font-size:12.5px!important;font-weight:700;text-decoration:none!important}
+html body:not(#fz) #s-market .mkcount:not(#n1):not(#n2){padding:6px 16px!important;background:transparent!important;color:var(--muted)!important;font-size:14px}
+/* shop product cards */
+html body:not(#fz) #s-market .mkgrid:not(#n1):not(#n2){gap:12px!important;padding:6px 14px 18px!important}
+html body:not(#fz) #s-market .mkc:not(#n1):not(#n2){border-radius:20px!important}
+html body:not(#fz) #s-market div.mkc:not(#n1):not(#n2){background:var(--surface)!important;border:1px solid var(--line)!important;padding:6px 6px 12px!important;box-shadow:0 14px 28px -22px rgba(0,0,0,.55)}
+html body:not(#fz) #s-market button.mkc:not(#n1):not(#n2){border:0!important;background:transparent!important;padding:0!important;text-align:left;color:var(--ink)!important}
+html body:not(#fz) #s-market .mkc .mkth:not(#n1):not(#n2){border-radius:15px!important;overflow:hidden}
+html body:not(#fz) #s-market .mkc b{display:block;padding:10px 8px 0;font-size:19px!important;font-weight:850!important;color:var(--ink)!important;letter-spacing:-.01em}
+html body:not(#fz) #s-market .mkc .tt{display:block;padding:2px 8px 0;font-size:14.5px;font-weight:650;color:var(--ink)!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body:not(#fz) #s-market .mkc small{display:block;padding:3px 8px 0;color:var(--muted)!important;font-size:12.5px}
+html body:not(#fz) #s-market .mkc .mktag:not(#n1):not(#n2){border-radius:999px!important;padding:4px 10px!important;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;font-weight:800;font-size:11px;letter-spacing:.04em;box-shadow:0 6px 14px -6px var(--ac)}
+html body:not(#fz) #s-market .mkheart:not(#n1):not(#n2){background:color-mix(in srgb,var(--surface) 80%,transparent)!important;border:1px solid var(--line)!important;backdrop-filter:blur(6px)}
+/* job + service cards */
+html body:not(#fz) #s-market button.mkcard:not(#n1):not(#n2){display:flex!important;gap:12px;margin:0 14px 12px!important;width:calc(100% - 28px)!important;padding:14px!important;border-radius:22px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;text-align:left;box-shadow:0 14px 28px -22px rgba(0,0,0,.55)}
+html body:not(#fz) #s-market .mkcard .mkmono:not(#n1):not(#n2){flex:none;width:54px;height:54px;border-radius:50%!important;display:grid;place-items:center;font-weight:850;font-size:21px;color:#fff!important;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--ac) 70%,#fff),color-mix(in srgb,var(--ac) 55%,#0b1020))!important;box-shadow:0 0 0 3px var(--surface),0 0 0 5px color-mix(in srgb,var(--ac) 60%,transparent)}
+html body:not(#fz) #s-market .mkcard .t{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;min-width:0;flex:1}
+html body:not(#fz) #s-market .mkcard .t b{flex:0 0 100%;font-size:17px;font-weight:800;color:var(--ink)!important;letter-spacing:-.01em}
+html body:not(#fz) #s-market .mkcard .t small{flex:0 0 100%;color:var(--muted)!important;font-size:13px}
+html body:not(#fz) #s-market .mkcard .pay{flex:0 0 100%;margin-top:2px;font-size:16px;font-weight:850;color:var(--ink)!important}
+html body:not(#fz) #s-market .mkcard .mkpill:not(#n1):not(#n2){height:26px;display:inline-flex;align-items:center;gap:4px;padding:0 10px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface2)!important;color:var(--ink)!important;font-size:12.5px!important;font-weight:600}
+html body:not(#fz) #s-market .mkcard .mkpill.fill,html body:not(#fz) #s-market .mkcard .mkv{color:#16a34a!important}
+html body:not(#fz) #s-market .mkcard .mkv{display:inline-flex;align-items:center;gap:3px;font-weight:700}
+html body:not(#fz) #s-market .mkcard .mkv svg{stroke:#16a34a!important}
+html body:not(#fz) #s-market .mkcard .mkpill svg{stroke:#16a34a!important}
+html body:not(#fz) #s-market .pgn:not(#n1):not(#n2){border-radius:999px!important}
+</style>
+
+<style id="b365bcss">
+html body:not(#fz) #s-market .mkseg button:not(#n1):not(#n2){background-image:none!important;-webkit-text-fill-color:currentColor}
+html body:not(#fz) #s-market .mkseg button[aria-selected="true"]:not(#n1):not(#n2){background-image:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important}
+html body:not(#fz) #s-market .tpseg button:not(#n1):not(#n2),html body:not(#fz) #s-market .chip:not(#n1):not(#n2),html body:not(#fz) #s-market .mksort button:not(#n1):not(#n2){background-image:none!important}
+html body:not(#fz) #s-market .chip[aria-pressed="true"]:not(#n1):not(#n2){background-image:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important}
+html body:not(#fz) #s-market .mkcard .t .mkpill:not(#n1):not(#n2){flex:0 0 auto!important;width:auto!important;margin:4px 0 0!important}
+html body:not(#fz) #s-market .mkcard .t>.mkpill{display:inline-flex!important}
+html body:not(#fz) #s-market .tpme *{-webkit-text-fill-color:currentColor!important}
+</style>
+<script id="b365js">
+(function(){
+ function fix(){var s=document.getElementById('s-market');if(!s)return;
+  s.querySelectorAll('.tpme').forEach(function(m){
+   m.setAttribute('data-cgskip','');
+   m.querySelectorAll('h4,p,small,b').forEach(function(e){e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color');e.style.setProperty('color','#fff','important')});
+   var b=m.querySelector('.tpbtn');if(b){b.style.setProperty('color','#1d4ed8','important');b.style.setProperty('-webkit-text-fill-color','#1d4ed8','important')}
+  })}
+ var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;fix()})}
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+ sched();
+})();
+</script>
+
+<style id="b365ccss">
+html body:not(#fz) #s-market .mkseg:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;text-shadow:none!important;margin:0!important}
+html body:not(#fz) #s-market .mkseg:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) button[aria-selected="true"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background-image:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;-webkit-text-fill-color:var(--acink,#fff)!important;box-shadow:0 8px 20px -8px var(--ac)!important}
+</style>
+
+<style id="b365dcss">
+html body:not(#fz) #s-market .mkcard .t:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){display:block!important}
+html body:not(#fz) #s-market .mkcard .t>small,html body:not(#fz) #s-market .mkcard .t>b,html body:not(#fz) #s-market .mkcard .t>.pay:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){display:block!important}
+html body:not(#fz) #s-market .mkcard .t>.mkpill:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){display:inline-flex!important;margin:6px 6px 0 0!important;vertical-align:top}
+</style>
+
+<style id="b365ecss">
+html body:not(#fz) #s-market .mksort button[aria-pressed="true"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;border-color:var(--ac)!important;font-weight:800}
+</style>
+
+<style id="b365fcss">
+html body:not(#fz) #s-market .mksort button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background-image:none!important;background-color:var(--surface)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
+html body:not(#fz) #s-market .mksort button[aria-pressed="true"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background-color:var(--surface2)!important;border:2px solid var(--ac)!important}
+</style>
 
 </body></html>
