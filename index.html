@@ -8092,7 +8092,7 @@ function oneComment(a,c,isReply,ctx){
  ctx=ctx||{};
  const cl=a.st.clikes.filter(x=>x.c===c.id&&!x.d),n=cl.filter(x=>x.r!=='h').length,h=cl.filter(x=>x.r==='h').length,my=cl.find(x=>x.u===a.uid()),mine=c.uid===a.uid(),isA=ctx.auth&&c.uid===ctx.auth,isF=ctx.fan&&c.uid===ctx.fan;
  return `<div class="cxc ${isReply?'rep':''}${isA?' auth':''}" data-cid="${c.id}"><span class="cxav${isF?' top':''}">${avFor(a,c.uid)}${isF?'<i class="cxmed">★</i>':''}</span><div class="cxcard"><div class="cxch"><b data-xp="person" data-u="${a.pe(c.uid)}" role="button" tabindex="0">${esc(a.nameOf(c.uid))}</b>${isA?'<em class="cxbg au">Author</em>':''}<span class="cxts">· ${a.rel(c.ts)}</span>${isF?'<em class="cxbg tf">★ Top Fan</em>':''}</div>${c.text?`<p>${richText(a,c.text)}</p>`:''}${cmedia(c)}
- <div class="cxrx"><button class="cxr" data-cx="clike" data-cid="${c.id}" aria-pressed="${!!my&&my.r!=='h'}" aria-label="Like">👍${n?' <em>'+n+'</em>':''}</button><button class="cxr" data-cx="cheart" data-cid="${c.id}" aria-pressed="${!!my&&my.r==='h'}" aria-label="Love">❤️${h?' <em>'+h+'</em>':''}</button><button class="cxr" data-cx="reply" data-cid="${c.id}" data-h="${esc(a.hOf(c.uid))}">Reply</button>${mine?`<button class="cxr del" data-cx="cdel" data-cid="${c.id}">Delete</button>`:`<button class="cxr" data-cx="crep" data-cid="${c.id}">Report</button>`}</div></div></div>`;
+ <div class="cxrx"><button class="cxr" data-cx="clike" data-cid="${c.id}" aria-pressed="${!!my&&my.r!=='h'}" aria-label="Like">👍${n?' <em>'+n+'</em>':''}</button><button class="cxr" data-cx="cheart" data-cid="${c.id}" aria-pressed="${!!my&&my.r==='h'}" aria-label="Love">❤️${h?' <em>'+h+'</em>':''}</button><span class="cxlk"><button type="button" data-cx="reply" data-cid="${c.id}" data-h="${esc(a.hOf(c.uid))}">Reply</button>${mine?`<button type="button" class="del" data-cx="cdel" data-cid="${c.id}">Delete</button>`:`<button type="button" data-cx="crep" data-cid="${c.id}">Report</button>`}</span></div></div></div>`;
 }
 function listHTML(a,it){
  const pid=pidOf(it),au=postAuthor(a,it),fan=topFan(a,au),ctx={auth:au,fan};
@@ -8145,10 +8145,10 @@ function open(id,full){
  const ic=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
  const EM=['❤️','🙌','🔥','👏','😢','😍','😮','😂'],EX=['👍','🎉','🤩','💯','🙏','😅'];
  const eb=(e,x)=>{const n=emoCount(a,it,e);return `<button type="button"${x?' class="x"':''} data-cx="emo" data-e="${e}" aria-label="Add ${e}">${e}${n?`<small>${n}</small>`:''}</button>`};
- openSheet(`<div class="cxs"><div class="cxtop"><h3 class="cxtt">Comments <em class="cxn" id="cxn">${cnt(a,it)}</em></h3><div class="cxtb"><button type="button" data-cx="cxsearch" aria-label="Search comments">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}</button><button type="button" data-cx="cxsort" aria-label="Sort comments">${ic('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>')}</button><button type="button" data-cx="cxclose" aria-label="Close comments">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div></div><div class="cxsrch" id="cxsrch" hidden><input id="cxq" placeholder="Search comments" autocomplete="off" aria-label="Search comments"></div>
+ openSheet(`<div class="cxs"><div class="cxtop"><h3 class="cxtt">Comments <em class="cxn" id="cxn">${cnt(a,it)}</em></h3><div class="cxtb"><button type="button" data-cx="cxsearch" aria-label="Search comments">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}</button>${full?`<button type="button" data-cx="cxsort" aria-label="Sort comments">${ic('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>')}</button>`:''}<button type="button" data-cx="cxclose" aria-label="Close comments">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div></div><div class="cxsrch" id="cxsrch" hidden><input id="cxq" placeholder="Search comments" autocomplete="off" aria-label="Search comments"></div>
  <div class="cxscroll" id="cxscroll">${body}${card||`<div id="cxhead">${head(it)}</div>`}<div id="cxl">${listHTML(a,it)}</div></div>
  <div class="cxdock"><div class="cxreply" id="cxreply" hidden></div><div class="cxsug" id="cxsug" hidden></div>
- <div class="cxemo" id="cxemo">${EM.map(e=>eb(e)).join('')}${EX.map(e=>eb(e,1)).join('')}<button type="button" class="pl" data-cx="cxmore" aria-label="More emoji">+</button></div><div class="cxpv" id="cxpv" hidden></div><form class="cxf" data-cx="form"><span class="cxme">${av('me',34)}<i></i></span><div class="cxpill"><input id="cxin" data-noem="1" placeholder="Comment as ${esc((a.nameOf(a.uid())||'you').split(' ')[0])}…" autocomplete="off" autocapitalize="sentences" aria-label="Write a comment"><button type="button" class="cxatt" data-cx="camera" aria-label="Take a photo or video">${ic('<path d="M8.2 6.4l1.3-2.3h5l1.3 2.3"/><rect x="2.8" y="6.4" width="18.4" height="13.4" rx="3.4"/><circle cx="12" cy="13.2" r="3.9"/>')}</button><button type="button" class="cxatt" data-cx="attach" aria-label="Add a photo or video">${ic('<rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.500 4 3.500 3-2.500 4 3.500"/>')}</button><button type="button" class="cxatt" data-cx="cxat" aria-label="Mention someone">${ic('<circle cx="12" cy="12" r="3.600"/><path d="M15.600 12v1.500a2.500 2.500 0 0 0 5 0V12a8.600 8.600 0 1 0-3.400 6.800"/>')}</button></div><input type="file" id="cxfile" accept="image/*,video/*" hidden><input type="file" id="cxcam" accept="image/*,video/*" capture hidden><button class="send" aria-label="Post comment">${I('send',18)}</button></form></div></div>`);
+ <div class="cxemo" id="cxemo">${EM.map(e=>eb(e)).join('')}${EX.map(e=>eb(e,1)).join('')}<button type="button" class="pl" data-cx="cxmore" aria-label="More emoji">+</button></div><div class="cxpv" id="cxpv" hidden></div><form class="cxf" data-cx="form"><span class="cxme">${av('me',34)}<i></i></span><div class="cxpill"><input id="cxin" data-noem="1" placeholder="Comment as ${esc((a.nameOf(a.uid())||'you').split(' ')[0])}…" autocomplete="off" autocapitalize="sentences" aria-label="Write a comment"><button type="button" class="cxatt" data-cx="camera" aria-label="Take a photo or video">${ic('<path d="M8.2 6.4l1.3-2.3h5l1.3 2.3"/><rect x="2.8" y="6.4" width="18.4" height="13.4" rx="3.4"/><circle cx="12" cy="13.2" r="3.9"/>')}</button><button type="button" class="cxatt" data-cx="attach" aria-label="Add a photo or video">${ic('<rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.500 4 3.500 3-2.500 4 3.500"/>')}</button><button type="button" class="cxatt" data-cx="cxemot" aria-label="Quick reactions">${ic('<circle cx="12" cy="12" r="9"/><path d="M8.500 14.200a4.200 4.200 0 0 0 7 0"/><path d="M9 9.800h.01M15 9.800h.01"/>')}</button></div><input type="file" id="cxfile" accept="image/*,video/*" hidden><input type="file" id="cxcam" accept="image/*,video/*" capture hidden><button class="send" aria-label="Post comment">${I('send',18)}</button></form></div></div>`);
  const sh=q('#scrim .sheet');if(sh)sh.classList.add('cxsheet');
 }
 window.openComments=function(id){open(id,false)};
@@ -8177,6 +8177,7 @@ document.addEventListener('click',async e=>{
   if(k==='cxsort'){const old=q('#cxmenu');if(old){old.remove();return}const m=document.createElement('div');m.id='cxmenu';m.className='cxmenu';m.innerHTML=Object.keys(SORTS).map(s=>`<button type="button" data-cx="cxsets" data-s="${s}" aria-pressed="${X.sort===s}">${SORTS[s]}</button>`).join('');(q('#scrim .cxs')||document.body).appendChild(m);return}
   if(k==='cxsets'){X.sort=b.dataset.s;const m=q('#cxmenu');m&&m.remove();paint();return}
   if(k==='cxat'){const i=q('#cxin');i.value+=(i.value&&!/\s$/.test(i.value)?' ':'')+'@';i.focus();i.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(k==='cxemot'){const d=q('.cxsheet .cxdock');d&&d.classList.toggle('emo');return}
   if(k==='cxmore'){X.more=X.more?0:1;q('#cxemo').classList.toggle('more',!!X.more);return}
   if(k==='cdis'){const key=cid+'_'+a.uid(),had=iDis(a,cid);
    if(had){a.st.clikes=a.st.clikes.filter(x=>!(x.c===cid&&x.u===a.uid()));paint();await a.guard(()=>a.col('clikes').doc(key).delete())}
@@ -16707,6 +16708,47 @@ html body #scrim .sheet.cxsheet .cxpill input{flex:1;min-width:0;font-size:15px!
 html body #scrim .sheet.cxsheet .cxpill input::placeholder{color:rgba(255,255,255,.6)}
 html body #scrim .sheet.cxsheet .cxatt{width:32px;height:36px;display:grid;place-items:center;color:rgba(255,255,255,.8)!important;background:none!important;border:0}
 html body #scrim .sheet.cxsheet .cxf .send{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:0;color:#fff!important;background:linear-gradient(135deg,#3b82f6,#8b5cf6)!important;box-shadow:0 8px 20px -6px rgba(110,100,255,.9)}
+</style>
+
+<style id="b361bcss">
+/* ===== polish pass: lighter, roomier, calmer ===== */
+.cxsheet .cxtop{padding:2px 4px 8px!important;border-bottom:0!important}
+html body #scrim .sheet.cxsheet .cxtt{font-size:20px!important}
+.cxsheet .cxtt .cxn{font-size:12px;padding:3px 9px}
+html body #scrim .sheet.cxsheet .cxtb button{width:36px;height:36px;background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.14)}
+.cxsheet .cxtb svg{width:18px;height:18px}
+/* slim post strip */
+html body #scrim .sheet.cxsheet .cxpost{margin:2px 0 8px!important;padding:10px 12px!important;gap:4px 10px!important;border-radius:18px!important;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03))!important;border-color:rgba(255,255,255,.12)!important}
+.cxsheet .cxpost .cxth2{width:44px!important;height:44px!important;border-radius:11px!important}
+.cxsheet .cxpr b{font-size:14.5px!important}
+html body #scrim .sheet.cxsheet .cxsp{padding:5px 9px!important;font-size:11.5px!important}
+.cxsheet .cxpm p{font-size:13px!important;line-height:1.3!important;color:rgba(255,255,255,.7)!important;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxpost .cxh{border-top:1px solid rgba(255,255,255,.08)!important;padding-top:8px!important;margin-top:2px}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxpost .cxh button:not(#n3){height:28px!important;background:transparent!important;border-color:transparent!important;font-size:12px!important;color:rgba(255,255,255,.82)!important}
+html body #scrim .sheet.cxsheet:not(#n1):not(#n2) .cxpost .cxh button[aria-pressed=true]:not(#n3){background:rgba(255,80,110,.16)!important;color:#ff8fa8!important}
+/* calmer comment cards */
+html body #scrim .sheet.cxsheet .cxc{margin-top:12px!important;gap:9px!important}
+.cxsheet .cxav{padding:1.5px}
+.cxsheet .cxav>*{transform:scale(.94)}
+html body #scrim .sheet.cxsheet .cxcard{padding:10px 13px 8px!important;border-radius:20px 20px 20px 8px!important;border-color:rgba(255,255,255,.1)!important;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04))!important}
+html body #scrim .sheet.cxsheet .cxc.rep .cxcard{border-radius:18px 18px 18px 8px!important}
+html body #scrim .sheet.cxsheet .cxch b{font-size:14px!important}
+.cxsheet .cxts{font-size:12px!important}
+.cxsheet .cxbg{font-size:10.5px!important;padding:2px 7px!important}
+html body #scrim .sheet.cxsheet .cxcard p{font-size:14.5px!important;line-height:1.42!important;color:rgba(255,255,255,.95)!important;margin-top:3px!important}
+.cxsheet .cxrx{align-items:center;gap:5px!important;margin-top:8px!important}
+html body #scrim .sheet.cxsheet .cxr{padding:4px 9px!important;font-size:12.5px!important;background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.1)!important}
+.cxsheet .cxlk{margin-left:auto;display:flex;gap:14px}
+html body #scrim .sheet.cxsheet .cxlk button{padding:4px 0;font-size:12.5px;font-weight:650;color:rgba(255,255,255,.62)!important;background:none!important;border:0}
+html body #scrim .sheet.cxsheet .cxlk button.del{color:#ff7b8b!important}
+html body #scrim .sheet.cxsheet .cxvr{margin-top:8px!important;padding:6px 12px!important;font-size:12.5px!important;background:rgba(255,255,255,.07)!important}
+/* dock: composer first, reactions on demand */
+html body #scrim .sheet.cxsheet .cxdock:not(.emo) .cxemo{display:none!important}
+html body #scrim .sheet.cxsheet .cxdock{padding-top:6px!important;border-top:1px solid rgba(255,255,255,.08)!important;background:linear-gradient(0deg,rgba(10,12,18,.96),rgba(10,12,18,.7))!important}
+html body #scrim .sheet.cxsheet .cxpill{height:44px!important}
+html body #scrim .sheet.cxsheet .cxf .send{width:44px!important;height:44px!important}
+html body #scrim .sheet.cxsheet .cxatt{width:30px!important}
+html body #scrim .sheet.cxsheet .cxdock.emo [data-cx=cxemot]{color:#ffc857!important}
 </style>
 
 </body></html>
