@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='354';
+const BUILD='355';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15307,8 +15307,8 @@ async function startCam(){
   setTimeout(()=>{const n=$('.note'),vv=$('video');if(n&&vv&&stream&&!vv.videoWidth){n.hidden=false;n.textContent='The camera is on but no picture yet. Tap the switch-camera button at the top right.'}},2500);
   return true}
  catch(e){const n=$('.note');if(n){n.hidden=false;n.textContent=(e&&e.name==='NotAllowedError')?'Camera is blocked. Allow it in your browser settings to see yourself. You can still go on.':'No camera found. You can still go on.'}return false}}
-function showChoice(){if(!ov)return;$('.cnt').hidden=true;$('.setup').hidden=true;$('.pair').hidden=false;$('.hint').hidden=false;$('.cancel').hidden=true}
-function showSetup(){$('.pair').hidden=true;$('.hint').hidden=true;$('.setup').hidden=false;const t=$('#c322t');t&&t.focus()}
+function showChoice(){if(!ov)return;$('.cnt').hidden=true;$('.setup').hidden=true;$('.pair').hidden=false;$('.hint').hidden=false;$('.cancel').hidden=true;const cs=$('.cstat');if(cs)cs.hidden=!stream;const vv=$('video');if(vv&&stream){try{const q=vv.play();q&&q.catch&&q.catch(()=>{})}catch(_){}setTimeout(()=>{const v2=$('video');if(v2&&stream&&!v2.videoWidth&&!window.__rs355){window.__rs355=1;startCam()}},900)}}
+function showSetup(){const cs=$('.cstat');if(cs)cs.hidden=true;$('.pair').hidden=true;$('.hint').hidden=true;$('.setup').hidden=false;const t=$('#c322t');t&&t.focus()}
 /* go live: fill the ordinary stream sheets for the person, out of sight, then let the normal start run */
 async function runLive(title,g,au){
  document.body.classList.add('auto322');setTimeout(()=>document.body.classList.remove('auto322'),6000);
@@ -15333,9 +15333,9 @@ function openPriv(){
 function open(){
  window.__want322=false;close();ov=document.createElement('div');ov.id='cam322';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Camera preview');
  ov.innerHTML='<video autoplay playsinline muted></video><div class="shade"></div>'
-  +'<div class="top"><button class="rb" data-c="x" type="button" aria-label="Close">\u2715</button><button class="rb" data-c="flip" type="button" aria-label="Switch camera">\u21BB</button></div>'
+  +'<div class="gr"></div><div class="frm"><i></i><i></i><i></i><i></i><b class="ret"></b></div><div class="top"><button class="rb" data-c="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="lvp"><i></i>LIVE SETUP</span><button class="rb" data-c="flip" type="button" aria-label="Switch camera"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></button></div>'
   +'<div class="mid"><div class="cnt" aria-live="assertive"><div class="ring"><b class="num">3</b></div><span class="lab">Get ready</span></div><p class="note" hidden></p></div>'
-  +'<div class="bot"><p class="hint" hidden>Look good? Pick how you want to go.</p><div class="pair" hidden><button class="gl" data-c="live" type="button"><span>\u25CF Go stream</span><small>Stream to everyone</small></button><button class="ps" data-c="priv" type="button"><span>\uD83D\uDD12 Private session</span><small>1:1 with a viewer</small></button></div><button class="cancel" data-c="cancel" type="button" hidden>Cancel</button></div>'
+  +'<div class="bot"><span class="cstat" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/></svg>Camera active</span><p class="hint" hidden>Look good? Pick how you want to go.</p><div class="pair" hidden><button class="gl" data-c="live" type="button"><em>PUBLIC</em><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="4.5" fill="currentColor"/><path d="M15.5 15.5a12 12 0 0 0 0 17M32.5 15.5a12 12 0 0 1 0 17M9.5 9.5a20 20 0 0 0 0 29M38.5 9.5a20 20 0 0 1 0 29"/></svg><span>Go stream</span><small>Stream to everyone</small></button><button class="ps" data-c="priv" type="button"><em>PRIVATE</em><svg viewBox="0 0 48 48" width="46" height="46" fill="currentColor"><path d="M24 5a10 10 0 0 0-10 10v6h-1a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V24a3 3 0 0 0-3-3h-1v-6A10 10 0 0 0 24 5zm-6 10a6 6 0 0 1 12 0v6H18v-6z"/></svg><span>Private session</span><small>1:1 with a viewer</small></button></div><button class="cancel" data-c="cancel" type="button" hidden>Cancel</button></div>'
   +'<div class="setup" hidden><div class="card"><h3>Set up your stream</h3><label class="f" for="c322t">What is your stream about?</label><input id="c322t" maxlength="80" value="Chatting with you" autocomplete="off"><div class="row"><span>Let viewers send gifts</span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Gifts" data-c="gifts"></button></div><div class="seg" role="group" aria-label="Stream type"><button type="button" class="on" data-c="vid">Video</button><button type="button" data-c="aud">Audio room</button></div><button class="start" type="button" data-c="start">Start stream</button><button class="back" type="button" data-c="back">Back</button></div></div>';
  document.body.appendChild(ov);document.body.classList.add('cam322open');document.addEventListener('keydown',esc,true);
  gifts=true;audio=false;
@@ -16257,5 +16257,41 @@ html body:not(#fz) .sheet.gl338 .xpr .mkbtn{flex:1}
 /* mark "Active now" lines so the little dot turns green */
 function dots(){document.querySelectorAll('.dmpick .t small:not([data-d354])').forEach(function(s){s.dataset.d354='1';if(/active now/i.test(s.textContent))s.classList.add('on')})}
 new MutationObserver(dots).observe(document.body,{childList:true,subtree:true});dots()})();</script>
+
+<style id="b355css">
+/* camera set-up screen: viewfinder look */
+html body #cam322 .gr{position:absolute;inset:0;pointer-events:none;z-index:1;background:
+ linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.26) calc(33.33% - .5px),rgba(255,255,255,.26) calc(33.33% + .5px),transparent calc(33.33% + .5px)),
+ linear-gradient(90deg,transparent calc(66.66% - .5px),rgba(255,255,255,.26) calc(66.66% - .5px),rgba(255,255,255,.26) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
+ linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.26) calc(33.33% - .5px),rgba(255,255,255,.26) calc(33.33% + .5px),transparent calc(33.33% + .5px)),
+ linear-gradient(180deg,transparent calc(66.66% - .5px),rgba(255,255,255,.26) calc(66.66% - .5px),rgba(255,255,255,.26) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+html body #cam322 .frm{position:absolute;z-index:1;pointer-events:none;left:22px;right:22px;top:calc(env(safe-area-inset-top,0px) + 92px);bottom:calc(env(safe-area-inset-bottom,0px) + 330px)}
+html body #cam322 .frm i{position:absolute;width:34px;height:34px;border:0 solid rgba(255,255,255,.7)}
+html body #cam322 .frm i:nth-child(1){left:0;top:0;border-top-width:2.5px;border-left-width:2.5px;border-top-left-radius:12px}
+html body #cam322 .frm i:nth-child(2){right:0;top:0;border-top-width:2.5px;border-right-width:2.5px;border-top-right-radius:12px}
+html body #cam322 .frm i:nth-child(3){left:0;bottom:0;border-bottom-width:2.5px;border-left-width:2.5px;border-bottom-left-radius:12px}
+html body #cam322 .frm i:nth-child(4){right:0;bottom:0;border-bottom-width:2.5px;border-right-width:2.5px;border-bottom-right-radius:12px}
+html body #cam322 .frm .ret{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;background:
+ linear-gradient(#fff,#fff) 0 0/14px 1.5px no-repeat,linear-gradient(#fff,#fff) 0 0/1.5px 14px no-repeat,
+ linear-gradient(#fff,#fff) 100% 0/14px 1.5px no-repeat,linear-gradient(#fff,#fff) 100% 0/1.5px 14px no-repeat,
+ linear-gradient(#fff,#fff) 0 100%/14px 1.5px no-repeat,linear-gradient(#fff,#fff) 0 100%/1.5px 14px no-repeat,
+ linear-gradient(#fff,#fff) 100% 100%/14px 1.5px no-repeat,linear-gradient(#fff,#fff) 100% 100%/1.5px 14px no-repeat;opacity:.6}
+html body #cam322 .top{justify-content:space-between;gap:10px;z-index:3}
+html body #cam322 .rb{width:46px;height:46px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 6px 16px -8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+html body #cam322 .lvp{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13px;font-weight:700;letter-spacing:.1em;color:#fff}
+html body #cam322 .lvp i{width:9px;height:9px;border-radius:50%;background:#ff3b4e;box-shadow:0 0 8px #ff3b4e}
+html body #cam322 .bot{padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 20px);margin:0}
+html body #cam322 .bot:has(.pair:not([hidden])){background:linear-gradient(180deg,rgba(24,26,40,.72),rgba(10,12,22,.86));border-radius:30px 30px 0 0;border-top:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}
+html body #cam322 .cstat{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:999px;white-space:nowrap;background:rgba(20,22,34,.55);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13.5px;font-weight:600;color:#fff}
+html body #cam322 .hint{font-size:15px;font-weight:700;margin:0 0 14px;text-shadow:none}
+html body #cam322 .pair{gap:12px}
+html body #cam322 .pair button{position:relative;min-height:158px;padding:44px 10px 16px;border-radius:26px;gap:5px;place-items:center;align-content:center;overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+html body #cam322 .pair .gl{background:linear-gradient(150deg,#ff2d6f 0%,#ff5a3c 100%);box-shadow:0 14px 30px -10px rgba(255,45,100,.7),inset 0 1px 0 rgba(255,255,255,.45)}
+html body #cam322 .pair .ps{background:linear-gradient(150deg,#3454ff 0%,#1e8bff 100%);box-shadow:0 14px 30px -10px rgba(40,110,255,.7),inset 0 1px 0 rgba(255,255,255,.45)}
+html body #cam322 .pair button em{position:absolute;top:11px;right:11px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3)}
+html body #cam322 .pair button svg{margin:2px 0 4px;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+html body #cam322 .pair button span{font-size:19px;font-weight:800;letter-spacing:-.2px}
+html body #cam322 .pair button small{font-size:13px;font-weight:500;opacity:.85}
+</style>
 
 </body></html>
