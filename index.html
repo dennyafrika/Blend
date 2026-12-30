@@ -4736,7 +4736,7 @@ const page=(title,sub,body,dock='',right='')=>put(head(title,sub,right)+`<div cl
 let sec;
 function renderMarket(){
  if(!sec)return;
- const t=M.tab,loc=PL[M.loc];
+ const t=M.tab,loc=PL[M.loc];try{window.__MKC={shop:allL().length,jobs:M.myJobs.filter(j=>j.st!=='review').length+JOBS.length,svc:M.myServices.length+SVC.length}}catch(_){}
  sec.innerHTML=`<div class="topbar"><div class="logo" style="font-size:22px">Market</div><div class="icons"><button class="mkloc" data-m="loc" aria-label="Change location">${I('mappin',16)}<span>${esc(loc.n)}${M.scope==='near'?' · '+M.rad+' km':M.scope==='country'?' · country':' · anywhere'}</span></button><button class="ib" data-m="activity" aria-label="Your activity">${I('list')}</button></div></div>
  <div class="mkseg" role="tablist">${[['shop','Shop'],['jobs','Jobs'],['svc','Services']].map(([k,l])=>`<button role="tab" data-m="tab" data-k="${k}" aria-selected="${t===k}">${l}</button>`).join('')}</div>
  <div class="scroll" id="mkbody"></div>`;
@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='365';
+const BUILD='366';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16883,14 +16883,14 @@ html body:not(#fz) #s-market .topbar .ib:not(#n1):not(#n2){width:38px;height:38p
 /* main tabs */
 html body:not(#fz) #s-market .mkseg:not(#n1):not(#n2){margin:6px 14px 10px!important;padding:4px!important;gap:2px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--surface) 90%,transparent)!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.45);height:auto!important;min-height:0!important}
 html body:not(#fz) #s-market .mkseg button:not(#n1):not(#n2){flex:1;height:36px!important;border:0!important;margin:0!important;border-radius:999px!important;background:transparent!important;color:var(--muted)!important;font-weight:700!important;font-size:15px!important;box-shadow:none!important}
-html body:not(#fz) #s-market .mkseg button[aria-selected="true"]:not(#n1):not(#n2){background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;box-shadow:0 8px 20px -8px var(--ac)!important}
+html body:not(#fz) #s-market .mkseg button[aria-selected="true"]:not(#n1):not(#n2){background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;box-shadow:0 8px 20px -8px rgba(47,107,255,.6)!important}
 /* find a job / talent */
 html body:not(#fz) #s-market .tpseg:not(#n1):not(#n2){margin:2px 14px 12px!important;padding:4px!important;gap:2px!important;border-radius:999px!important;border:0!important;background:var(--surface2)!important;display:flex!important;overflow:visible!important;box-shadow:none!important;height:auto!important}
 html body:not(#fz) #s-market .tpseg button:not(#n1):not(#n2){flex:1;height:34px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:var(--muted)!important;font-weight:700!important;font-size:14.5px!important;box-shadow:none!important;position:relative}
-html body:not(#fz) #s-market .tpseg button[aria-pressed="true"]:not(#n1):not(#n2){background:var(--surface)!important;color:var(--ac)!important;box-shadow:0 4px 12px -6px rgba(0,0,0,.45)!important}
+html body:not(#fz) #s-market .tpseg button[aria-pressed="true"]:not(#n1):not(#n2){background:var(--surface)!important;color:#2f6bff!important;box-shadow:0 4px 12px -6px rgba(0,0,0,.45)!important}
 html body:not(#fz) #s-market .tpseg button[aria-pressed="true"]::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ac)}
 /* Be found by employers hero */
-html body:not(#fz) #s-market .tpme:not(#n1):not(#n2){position:relative;overflow:hidden;margin:0 14px 12px!important;padding:18px 18px 18px!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.28)!important;background:radial-gradient(90% 120% at 100% 100%,rgba(34,211,238,.75),transparent 60%),radial-gradient(80% 100% at 0% 0%,rgba(139,92,246,.7),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--ac) 85%,#1d4ed8),color-mix(in srgb,var(--ac) 60%,#22d3ee))!important;box-shadow:0 18px 40px -20px var(--ac)!important;color:#fff!important}
+html body:not(#fz) #s-market .tpme:not(#n1):not(#n2){position:relative;overflow:hidden;margin:0 14px 12px!important;padding:18px 18px 18px!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.28)!important;background:radial-gradient(90% 120% at 100% 100%,rgba(34,211,238,.75),transparent 60%),radial-gradient(80% 100% at 0% 0%,rgba(139,92,246,.7),transparent 55%),linear-gradient(135deg,#1d4ed8,#2f6bff 55%,#22c7e8)!important;box-shadow:0 18px 40px -20px rgba(47,107,255,.7)!important;color:#fff!important}
 html body:not(#fz) #s-market .tpme::before{content:"";position:absolute;right:-24px;top:-24px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
 html body:not(#fz) #s-market .tpme h4,html body:not(#fz) #s-market .tpme p,html body:not(#fz) #s-market .tpme small,html body:not(#fz) #s-market .tpme b{color:#fff!important;position:relative}
 html body:not(#fz) #s-market .tpme h4{font-size:23px!important;font-weight:850;letter-spacing:-.01em;margin:0 0 6px!important}
@@ -16906,15 +16906,15 @@ html body:not(#fz) #s-market .mkbar:not(#n1):not(#n2){display:flex;gap:10px;alig
 html body:not(#fz) #s-market .mksearch:not(#n1):not(#n2){flex:1;display:flex;align-items:center;gap:8px;padding:0 14px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:0 8px 20px -16px rgba(0,0,0,.5);color:var(--muted)}
 html body:not(#fz) #s-market .mksearch input{background:transparent!important;border:0!important;color:var(--ink)!important;font-size:15px;min-width:0;flex:1}
 html body:not(#fz) #s-market .mksearch input::placeholder{color:var(--muted)!important;opacity:1}
-html body:not(#fz) #s-market .mkbar .mkbtn:not(#n1):not(#n2){height:42px!important;padding:0 18px!important;border-radius:999px!important;border:0!important;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;font-weight:800!important;font-size:15px!important;box-shadow:0 12px 24px -10px var(--ac)!important}
+html body:not(#fz) #s-market .mkbar .mkbtn:not(#n1):not(#n2){height:42px!important;padding:0 18px!important;border-radius:999px!important;border:0!important;background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;font-weight:800!important;font-size:15px!important;box-shadow:0 12px 24px -10px rgba(47,107,255,.6)!important}
 html body:not(#fz) #s-market .mkbar .mkbtn svg{stroke:currentColor!important}
 html body:not(#fz) #s-market .mkpref .mkbtn:not(#n1):not(#n2){height:38px;padding:0 14px!important;border-radius:999px!important;font-weight:750;font-size:14px}
-html body:not(#fz) #s-market .mkpref .mkbtn:not(.ghost):not(#n1):not(#n2){border:0!important;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;box-shadow:0 10px 20px -10px var(--ac)!important}
+html body:not(#fz) #s-market .mkpref .mkbtn:not(.ghost):not(#n1):not(#n2){border:0!important;background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;box-shadow:0 10px 20px -10px rgba(47,107,255,.6)!important}
 html body:not(#fz) #s-market .mkpref .mkbtn.ghost:not(#n1):not(#n2){background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
 /* chips + sort pills */
 html body:not(#fz) #s-market .cats:not(#n1):not(#n2){padding:2px 14px 8px!important;gap:8px!important;background:transparent!important;border:0!important}
 html body:not(#fz) #s-market .chip:not(#n1):not(#n2){height:36px!important;padding:0 15px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;font-weight:650!important;font-size:13.5px!important;box-shadow:0 6px 14px -12px rgba(0,0,0,.5)!important}
-html body:not(#fz) #s-market .chip[aria-pressed="true"]:not(#n1):not(#n2){background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;border-color:transparent!important;box-shadow:0 8px 18px -8px var(--ac)!important}
+html body:not(#fz) #s-market .chip[aria-pressed="true"]:not(#n1):not(#n2){background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 18px -8px rgba(47,107,255,.6)!important}
 html body:not(#fz) #s-market .mksort:not(#n1):not(#n2){display:flex;gap:8px;padding:6px 14px 10px!important;overflow-x:auto;border-top:1px solid var(--line);background:transparent!important}
 html body:not(#fz) #s-market .mksort button:not(#n1):not(#n2){flex:none;height:34px;padding:0 13px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;font-size:13px!important;font-weight:600}
 html body:not(#fz) #s-market .mksort button[aria-pressed="true"]:not(#n1):not(#n2){background:color-mix(in srgb,var(--ac) 16%,var(--surface))!important;color:var(--ac)!important;border-color:color-mix(in srgb,var(--ac) 50%,transparent)!important;font-weight:750}
@@ -16934,7 +16934,7 @@ html body:not(#fz) #s-market .mkc .mkth:not(#n1):not(#n2){border-radius:15px!imp
 html body:not(#fz) #s-market .mkc b{display:block;padding:10px 8px 0;font-size:19px!important;font-weight:850!important;color:var(--ink)!important;letter-spacing:-.01em}
 html body:not(#fz) #s-market .mkc .tt{display:block;padding:2px 8px 0;font-size:14.5px;font-weight:650;color:var(--ink)!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html body:not(#fz) #s-market .mkc small{display:block;padding:3px 8px 0;color:var(--muted)!important;font-size:12.5px}
-html body:not(#fz) #s-market .mkc .mktag:not(#n1):not(#n2){border-radius:999px!important;padding:4px 10px!important;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;font-weight:800;font-size:11px;letter-spacing:.04em;box-shadow:0 6px 14px -6px var(--ac)}
+html body:not(#fz) #s-market .mkc .mktag:not(#n1):not(#n2){border-radius:999px!important;padding:4px 10px!important;background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;font-weight:800;font-size:11px;letter-spacing:.04em;box-shadow:0 6px 14px -6px rgba(47,107,255,.6)}
 html body:not(#fz) #s-market .mkheart:not(#n1):not(#n2){background:color-mix(in srgb,var(--surface) 80%,transparent)!important;border:1px solid var(--line)!important;backdrop-filter:blur(6px)}
 /* job + service cards */
 html body:not(#fz) #s-market button.mkcard:not(#n1):not(#n2){display:flex!important;gap:12px;margin:0 14px 12px!important;width:calc(100% - 28px)!important;padding:14px!important;border-radius:22px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;text-align:left;box-shadow:0 14px 28px -22px rgba(0,0,0,.55)}
@@ -16953,9 +16953,9 @@ html body:not(#fz) #s-market .pgn:not(#n1):not(#n2){border-radius:999px!importan
 
 <style id="b365bcss">
 html body:not(#fz) #s-market .mkseg button:not(#n1):not(#n2){background-image:none!important;-webkit-text-fill-color:currentColor}
-html body:not(#fz) #s-market .mkseg button[aria-selected="true"]:not(#n1):not(#n2){background-image:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important}
+html body:not(#fz) #s-market .mkseg button[aria-selected="true"]:not(#n1):not(#n2){background-image:linear-gradient(135deg,#2f6bff,#22c7e8)!important}
 html body:not(#fz) #s-market .tpseg button:not(#n1):not(#n2),html body:not(#fz) #s-market .chip:not(#n1):not(#n2),html body:not(#fz) #s-market .mksort button:not(#n1):not(#n2){background-image:none!important}
-html body:not(#fz) #s-market .chip[aria-pressed="true"]:not(#n1):not(#n2){background-image:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important}
+html body:not(#fz) #s-market .chip[aria-pressed="true"]:not(#n1):not(#n2){background-image:linear-gradient(135deg,#2f6bff,#22c7e8)!important}
 html body:not(#fz) #s-market .mkcard .t .mkpill:not(#n1):not(#n2){flex:0 0 auto!important;width:auto!important;margin:4px 0 0!important}
 html body:not(#fz) #s-market .mkcard .t>.mkpill{display:inline-flex!important}
 html body:not(#fz) #s-market .tpme *{-webkit-text-fill-color:currentColor!important}
@@ -16976,7 +16976,7 @@ html body:not(#fz) #s-market .tpme *{-webkit-text-fill-color:currentColor!import
 
 <style id="b365ccss">
 html body:not(#fz) #s-market .mkseg:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;text-shadow:none!important;margin:0!important}
-html body:not(#fz) #s-market .mkseg:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) button[aria-selected="true"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background-image:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#22d3ee))!important;color:var(--acink,#fff)!important;-webkit-text-fill-color:var(--acink,#fff)!important;box-shadow:0 8px 20px -8px var(--ac)!important}
+html body:not(#fz) #s-market .mkseg:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) button[aria-selected="true"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background-image:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 8px 20px -8px rgba(47,107,255,.6)!important}
 </style>
 
 <style id="b365dcss">
@@ -16992,6 +16992,121 @@ html body:not(#fz) #s-market .mksort button[aria-pressed="true"]:not(#n1):not(#n
 <style id="b365fcss">
 html body:not(#fz) #s-market .mksort button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background-image:none!important;background-color:var(--surface)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
 html body:not(#fz) #s-market .mksort button[aria-pressed="true"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background-color:var(--surface2)!important;border:2px solid var(--ac)!important}
+</style>
+
+<style id="b366css">
+html body:not(#fz) #s-market .chip[data-c="Electronics"]::before,html body:not(#fz) #s-market .chip[data-k="Electronics"]::before{content:"🔌";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Home"]::before,html body:not(#fz) #s-market .chip[data-k="Home"]::before{content:"🏠";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Vehicles"]::before,html body:not(#fz) #s-market .chip[data-k="Vehicles"]::before{content:"🚗";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Fashion"]::before,html body:not(#fz) #s-market .chip[data-k="Fashion"]::before{content:"👚";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Baby"]::before,html body:not(#fz) #s-market .chip[data-k="Baby"]::before{content:"🍼";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Sports"]::before,html body:not(#fz) #s-market .chip[data-k="Sports"]::before{content:"⚽";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Hobbies"]::before,html body:not(#fz) #s-market .chip[data-k="Hobbies"]::before{content:"🎨";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Free"]::before,html body:not(#fz) #s-market .chip[data-k="Free"]::before{content:"🎁";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Full-time"]::before,html body:not(#fz) #s-market .chip[data-k="Full-time"]::before{content:"💼";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Part-time"]::before,html body:not(#fz) #s-market .chip[data-k="Part-time"]::before{content:"⏱️";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Contract"]::before,html body:not(#fz) #s-market .chip[data-k="Contract"]::before{content:"📄";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Internship"]::before,html body:not(#fz) #s-market .chip[data-k="Internship"]::before{content:"🎓";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Casual"]::before,html body:not(#fz) #s-market .chip[data-k="Casual"]::before{content:"⚡";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Plumbing"]::before,html body:not(#fz) #s-market .chip[data-k="Plumbing"]::before{content:"🔧";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Electrical"]::before,html body:not(#fz) #s-market .chip[data-k="Electrical"]::before{content:"⚡";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Cleaning"]::before,html body:not(#fz) #s-market .chip[data-k="Cleaning"]::before{content:"🧹";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Tutoring"]::before,html body:not(#fz) #s-market .chip[data-k="Tutoring"]::before{content:"📖";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Gardening"]::before,html body:not(#fz) #s-market .chip[data-k="Gardening"]::before{content:"🌿";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Beauty"]::before,html body:not(#fz) #s-market .chip[data-k="Beauty"]::before{content:"💅";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Moving"]::before,html body:not(#fz) #s-market .chip[data-k="Moving"]::before{content:"🚚";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Photography"]::before,html body:not(#fz) #s-market .chip[data-k="Photography"]::before{content:"📷";margin-right:6px}
+html body:not(#fz) #s-market .chip[data-c="Repairs"]::before,html body:not(#fz) #s-market .chip[data-k="Repairs"]::before{content:"🛠️";margin-right:6px}
+
+html body:not(#fz) #s-market .mkseg button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) .mkn{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);-webkit-text-fill-color:var(--muted);font-size:11.5px;font-weight:700}
+html body:not(#fz) #s-market .mkseg button[aria-selected="true"] .mkn{background:rgba(255,255,255,.25);color:inherit;-webkit-text-fill-color:inherit}
+html body:not(#fz) #s-market .topbar .ib[data-m="activity"]{display:none!important}
+html body:not(#fz) #s-market .b366r{display:inline-flex;align-items:center;gap:8px;margin-left:8px}
+html body:not(#fz) #s-market .b366r button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0;box-shadow:0 6px 16px -10px rgba(0,0,0,.4);font-weight:800;position:relative}
+html body:not(#fz) #s-market .b366r svg{stroke:var(--ink)!important}
+html body:not(#fz) #s-market .b366me{background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;border:2px solid var(--surface)!important;box-shadow:0 0 0 2px var(--ac)!important}
+html body:not(#fz) #s-market .b366bell i{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--ac);border:2px solid var(--surface)}
+html body:not(#fz) #s-market[data-tab="shop"] .topbar{position:relative}
+html body:not(#fz) #s-market[data-tab="shop"] .topbar .logo{position:absolute;left:50%;transform:translateX(-50%)}
+html body:not(#fz) #s-market[data-tab="shop"] .topbar .icons{width:100%;justify-content:space-between}
+html body:not(#fz) #s-market[data-tab="shop"] .topbar .icons .mkloc{order:0}
+html body:not(#fz) #s-market[data-tab="shop"] .topbar .icons .b366r{order:2;margin-left:auto}
+html body:not(#fz) #s-market .mkcount{display:flex;align-items:center;gap:10px}
+html body:not(#fz) #s-market .mkcount .b366sp{flex:1}
+html body:not(#fz) #s-market .b366v{display:inline-flex;gap:4px;padding:3px;border-radius:12px;background:var(--surface2)}
+html body:not(#fz) #s-market .b366v button,html body:not(#fz) #s-market .b366f{width:34px;height:30px;border:0;border-radius:9px;background:transparent;color:var(--muted);display:grid;place-items:center;padding:0;font-size:16px}
+html body:not(#fz) #s-market .b366v button[aria-pressed="true"]{background:var(--surface);color:var(--ac);box-shadow:0 3px 8px -4px rgba(0,0,0,.5)}
+html body:not(#fz) #s-market .b366f{background:transparent;margin-left:auto}
+html body:not(#fz) #s-market .b366f svg{stroke:var(--muted)!important}
+html body:not(#fz) #s-market[data-view="list"] .mkgrid{grid-template-columns:1fr!important}
+html body:not(#fz) #s-market[data-view="list"] div.mkc>button.mkc{display:grid!important;grid-template-columns:110px 1fr;column-gap:12px;align-items:start}
+html body:not(#fz) #s-market[data-view="list"] .mkc .mkth{grid-row:1/5;height:110px!important;aspect-ratio:auto!important}
+html body:not(#fz) #s-market[data-view="list"] .mkc b,html body:not(#fz) #s-market[data-view="list"] .mkc .tt,html body:not(#fz) #s-market[data-view="list"] .mkc small{padding-left:0!important}
+html body:not(#fz) #s-market .b366vo{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600}
+html body:not(#fz) #s-market .b366vo[aria-pressed="true"]{border:2px solid #16a34a;color:#16a34a;font-weight:800}
+html body:not(#fz) #s-market .b366hide{display:none!important}
+html body:not(#fz) #s-market button.mkcard{position:relative}
+html body:not(#fz) #s-market .b366qa,html body:not(#fz) #s-market .b366bk{position:absolute;right:14px;display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:linear-gradient(135deg,#2f6bff,#22c7e8);color:#fff;-webkit-text-fill-color:#fff;font-weight:800;font-size:13px;box-shadow:0 8px 16px -8px var(--ac)}
+html body:not(#fz) #s-market .b366qa{top:14px}
+html body:not(#fz) #s-market .b366bk{bottom:14px}
+html body:not(#fz) #s-market .mkcard[data-m="job"] .t b{padding-right:104px}
+html body:not(#fz) #s-market .mkcard[data-m="prov"] .t .mkpill{background:color-mix(in srgb,#22c55e 16%,var(--surface))!important;border-color:color-mix(in srgb,#22c55e 40%,var(--line))!important}
+</style>
+<script id="b366js">
+(function(){
+ var view='grid',vo=false,svo=false;
+ var BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+ var FIL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>';
+ function nm(){try{var a=window.__BK.api;return (a.nameOf(a.uid())||'?')[0].toUpperCase()}catch(e){return '☺'}}
+ function fix(){
+  var S=document.getElementById('s-market');if(!S)return;
+  var sel=S.querySelector('.mkseg [aria-selected="true"]');if(!sel)return;var tab=sel.dataset.k;
+  if(S.dataset.tab!==tab)S.dataset.tab=tab;if(S.dataset.view!==view)S.dataset.view=view;
+  var C=window.__MKC||{};
+  S.querySelectorAll('.mkseg button').forEach(function(b){var k=b.dataset.k;if(b.querySelector('.mkn')||C[k]==null)return;var n=C[k];b.insertAdjacentHTML('beforeend','<span class="mkn">+'+(n>=1000?(n/1000).toFixed(1)+'k':n)+'</span>')});
+  S.querySelectorAll('.mkloc span').forEach(function(x){var t=x.textContent;if(t.indexOf(' · ')>0)x.textContent=t.split(' · ')[0]});var ic=S.querySelector('.topbar .icons');if(ic){var ob=ic.querySelector('.ib[data-m="activity"]');if(ob)ob.style.setProperty('display','none','important')}
+  if(ic&&!ic.querySelector('.b366r'))ic.insertAdjacentHTML('beforeend','<span class="b366r"><button class="b366bell" data-b366="bell" aria-label="Notifications">'+BELL+'<i></i></button><button class="b366me" data-b366="me" aria-label="Your profile">'+nm()+'</button></span>');
+  var cnt=S.querySelector('.mkcount');
+  if(tab==='shop'&&cnt&&!cnt.querySelector('.b366v')){cnt.insertAdjacentHTML('beforeend','<span class="b366sp"></span><span class="b366v"><button data-b366="grid" aria-label="Grid view" aria-pressed="'+(view==='grid')+'">▦</button><button data-b366="list" aria-label="List view" aria-pressed="'+(view==='list')+'">☰</button></span>')}
+  if(tab==='jobs'&&cnt&&!cnt.querySelector('.b366f'))cnt.insertAdjacentHTML('beforeend','<button class="b366f" data-m="jobprefs" aria-label="Filters">'+FIL+'</button>');
+  var so=S.querySelector('.mksort');
+  if(so&&!so.querySelector('.b366vo')){var on=tab==='shop'?vo:svo;so.insertAdjacentHTML('beforeend','<button class="b366vo" data-b366="vo" aria-pressed="'+on+'">'+(tab==='shop'?'Verified Sellers Only':'Verified Pros Only')+' ✓</button>')}
+  S.querySelectorAll('.mkcard[data-m="job"]').forEach(function(c){if(!c.querySelector('.b366qa'))c.insertAdjacentHTML('beforeend','<span class="b366qa">Quick Apply</span>');
+   c.querySelectorAll('.mkv').forEach(function(v){if(!v.dataset.d366&&/verified$/.test(v.textContent.trim())){v.dataset.d366=1;v.appendChild(document.createTextNode(' Employer'))}})});
+  S.querySelectorAll('.mkcard[data-m="prov"]').forEach(function(c){if(!c.querySelector('.b366bk'))c.insertAdjacentHTML('beforeend','<span class="b366bk">Book Now</span>')});
+  if(tab==='shop')S.querySelectorAll('div.mkc').forEach(function(d){var ok=!vo||/VERIFIED/.test((d.querySelector('.mktag')||{}).textContent||'');d.classList.toggle('b366hide',!ok)});
+  if(tab==='svc')S.querySelectorAll('.mkcard[data-m="prov"]').forEach(function(d){var ok=!svo||/ID verified/.test(d.textContent);d.classList.toggle('b366hide',!ok)});
+ }
+ document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-b366]');if(!b)return;var S=document.getElementById('s-market');if(!S||!S.contains(b))return;
+  var k=b.dataset.b366;e.stopPropagation();
+  if(k==='bell'){var a=S.querySelector('[data-m="activity"]');a&&a.click()}
+  else if(k==='me'){try{setTab('me')}catch(_){}}
+  else if(k==='grid'||k==='list'){view=k;S.dataset.view=k;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.b366===k)})}
+  else if(k==='vo'){var t=S.dataset.tab;if(t==='shop')vo=!vo;else svo=!svo;b.setAttribute('aria-pressed',t==='shop'?vo:svo);fix()}
+ },true);
+ var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;fix()})}
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+ sched();
+})();
+</script>
+
+<style id="b366bcss">
+html body:not(#fz) #s-market .mkloc:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) span{display:inline!important;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+html body:not(#fz) #s-market .mkloc:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){width:auto!important;max-width:170px;padding:0 12px!important}
+html body:not(#fz) #s-market .topbar .icons:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){gap:0!important;min-width:0}
+</style>
+
+<style id="b366ccss">
+html body:not(#fz) #s-market .mkloc:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){height:38px!important;min-height:38px!important;max-height:none!important;display:inline-flex!important;align-items:center!important;line-height:1!important;padding:0 12px!important}
+html body:not(#fz) #s-market[data-tab="shop"] .mkloc:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){max-width:130px}
+html body:not(#fz) #s-market .mkcard[data-m="prov"] .t{padding-bottom:42px}
+</style>
+
+<style id="b366dcss">
+html body:not(#fz) #s-market .b366v button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;opacity:1}
+html body:not(#fz) #s-market .b366v button[aria-pressed="true"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){opacity:1;background:var(--surface)!important;box-shadow:0 0 0 2px #2f6bff inset}
+html body:not(#fz) #s-market .b366f svg{stroke:var(--ink)!important}
 </style>
 
 </body></html>
