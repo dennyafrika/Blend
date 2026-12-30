@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='356';
+const BUILD='357';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16313,5 +16313,62 @@ html body #cam322 .pair button svg{margin:2px 0 4px;color:#fff;filter:drop-shado
 html body #cam322 .pair button span{font-size:19px;font-weight:800;letter-spacing:-.2px}
 html body #cam322 .pair button small{font-size:13px;font-weight:500;opacity:.85}
 </style>
+
+<style id="b357css">
+/* Streams page redesign: theme-aware (colours come from the chosen accent/background) */
+html body:not(#fz) #s-videos:has(.lrow325) .vsw:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6){border:1px solid var(--line,rgba(120,140,170,.35))!important;border-radius:999px!important;background:color-mix(in srgb,var(--surface,#fff) 82%,transparent)!important;padding:4px!important;gap:2px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important;height:46px!important;align-items:center!important}
+html body:not(#fz) #s-videos:has(.lrow325) .vsw:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6)>button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6){height:36px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--muted,#5b6b8a)!important;font-size:15px!important;font-weight:650!important;opacity:1!important;text-shadow:none!important;filter:none!important}
+html body:not(#fz) #s-videos:has(.lrow325) .vsw:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6)>button[aria-pressed="true"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6){background:linear-gradient(135deg,color-mix(in srgb,var(--ac,#5ab4ff) 92%,#000),color-mix(in srgb,var(--ac,#5ab4ff) 55%,#14c8d8))!important;color:var(--acink,#fff)!important;box-shadow:0 6px 16px -6px var(--ac,#5ab4ff)!important}
+html body:not(#fz) #s-videos:has(.lrow325) .vsw>button[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 25%,transparent);vertical-align:1px}
+/* the two big cards */
+html body:not(#fz) #s-videos .lrow325{gap:12px!important;margin:14px 16px 0!important}
+html body:not(#fz) #s-videos .lrow325 .golive:not(#n1):not(#n2){position:relative;min-height:176px;padding:16px 14px 14px!important;border-radius:22px!important;gap:6px!important;justify-content:flex-start;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;-webkit-text-fill-color:#fff;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--ac,#5ab4ff) 48%,#0b1a4a),color-mix(in srgb,var(--ac,#5ab4ff) 38%,#0a6f86))!important;box-shadow:0 14px 28px -14px color-mix(in srgb,var(--ac,#5ab4ff) 80%,#000),inset 0 1px 0 rgba(255,255,255,.3)!important}
+html body:not(#fz) #s-videos .lrow325 .golive.psent:not(#n1):not(#n2){background:linear-gradient(145deg,color-mix(in srgb,var(--ac,#5ab4ff) 18%,#3a2a9a),color-mix(in srgb,var(--ac,#5ab4ff) 10%,#1b1a52))!important;box-shadow:0 14px 28px -14px rgba(40,30,120,.8),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body:not(#fz) #s-videos .lrow325 .golive .gl{background:rgba(255,255,255,.2)!important;color:#fff!important;width:46px!important;height:46px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html body:not(#fz) #s-videos .lrow325 .golive .gl svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body:not(#fz) #s-videos .lrow325 .golive b{color:#fff!important;font-size:19px!important;margin-top:6px}
+html body:not(#fz) #s-videos .lrow325 .golive small{color:rgba(255,255,255,.86)!important;opacity:1!important;font-size:13px!important}
+#s-videos .lrow325 .golive .gtag{position:absolute;top:10px;right:10px;padding:4px 7px;border-radius:99px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.25);color:#fff;font:700 8px/1 var(--font-body,inherit);font-style:normal;letter-spacing:.05em}
+#s-videos .lrow325 .golive .gbtn{margin-top:auto;display:inline-flex;align-items:center;padding:8px 13px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;font:700 13.5px/1 var(--font-body,inherit);font-style:normal}
+#s-videos .lrow325 .golive>span:last-of-type{display:block}
+/* categories */
+html body:not(#fz) #s-videos .lcats{background:transparent!important;gap:9px!important;padding:14px 16px 6px!important}
+html body:not(#fz) #s-videos .lcats .chip:not(#n1):not(#n2){border:1px solid var(--line,rgba(120,140,170,.35))!important;background:color-mix(in srgb,var(--surface,#fff) 90%,transparent)!important;color:var(--ink,#111)!important;box-shadow:none!important;padding:8px 14px!important;font-weight:650!important}
+html body:not(#fz) #s-videos .lcats .chip[aria-pressed="true"]:not(#n1):not(#n2){background:linear-gradient(135deg,color-mix(in srgb,var(--ac,#5ab4ff) 92%,#000),color-mix(in srgb,var(--ac,#5ab4ff) 60%,#14c8d8))!important;color:var(--acink,#fff)!important;border-color:transparent!important;box-shadow:0 6px 16px -6px var(--ac,#5ab4ff)!important}
+#s-videos .lcats .chip[data-c="Hot now"]::after{content:" 🔥"}
+#s-videos .lcats .chip[data-c="Video"]::after{content:" 📹"}
+#s-videos .lcats .chip[data-c="Audio"]::after{content:" 🎙️"}
+#s-videos .lcats .chip[data-c="Selling"]::after{content:" 🛍️"}
+/* header + empty state */
+#s-videos .uh{padding-top:16px!important}
+#s-videos .uh b::after{content:"";display:inline-block;width:9px;height:9px;margin-left:9px;border-radius:50%;background:var(--ac,#5ab4ff);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac,#5ab4ff) 25%,transparent),0 0 12px var(--ac,#5ab4ff);vertical-align:2px}
+html body:not(#fz) #s-videos .lnone325{margin:10px 16px 0!important;padding:26px 18px 22px!important;border-radius:22px;border:1px solid var(--line,rgba(120,140,170,.35));background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--ac,#5ab4ff) 16%,var(--surface,#fff)),var(--surface,#fff))!important;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--muted,#5b6b8a)}
+#s-videos .lnone325 svg{width:132px;height:112px;margin-bottom:4px}
+#s-videos .lnone325 .lnt{font-size:20px;font-weight:800;color:var(--ink,#111);font-family:var(--font-display,inherit);letter-spacing:-.01em}
+#s-videos .lnone325 .lns{font-size:14.5px;line-height:1.4;color:var(--muted,#5b6b8a)}
+html body:not(#fz) #s-videos .lnone325 .lnb{margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;border:0;background:linear-gradient(135deg,color-mix(in srgb,var(--ac,#5ab4ff) 92%,#000),color-mix(in srgb,var(--ac,#5ab4ff) 60%,#14c8d8));color:var(--acink,#fff);font:700 15px/1 var(--font-body,inherit);box-shadow:0 10px 22px -10px var(--ac,#5ab4ff)}
+#s-videos .lnone325 .lnb svg{width:20px;height:20px;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script id="b357js">
+(function(){
+ var BC='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="#fff" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>';
+ var CAM='<svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-2.5v8l-5-2.5"/></svg>';
+ var ILL='<svg viewBox="0 0 132 112"><circle cx="66" cy="58" r="50" style="fill:var(--ac,#5ab4ff);fill-opacity:.16"/><circle cx="66" cy="58" r="34" style="fill:var(--ac,#5ab4ff);fill-opacity:.12"/><g fill="none" stroke-linecap="round" style="stroke:var(--ac,#5ab4ff)"><rect x="52" y="24" width="28" height="44" rx="14" stroke-width="5"/><path d="M52 40h28M52 52h28" stroke-width="3.5"/><path d="M40 58a26 26 0 0 0 52 0M66 84v12M52 96h28" stroke-width="5"/><path d="M92 26a22 22 0 0 1 8 16M98 18a32 32 0 0 1 12 24" stroke-width="4"/></g><path d="M26 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" style="fill:var(--ac,#5ab4ff)"/><circle cx="112" cy="72" r="3" style="fill:var(--ac,#5ab4ff)"/></svg>';
+ var busy=0;
+ function dec(){
+  busy=0;var sc=document.querySelector('#s-videos');if(!sc)return;
+  sc.querySelectorAll('.lrow325 .golive').forEach(function(b){
+   if(b.dataset.d357)return;b.dataset.d357='1';b.setAttribute('data-cgskip','1');
+   var ps=b.classList.contains('psent');
+   if(!ps){var g=b.querySelector('.gl');if(g)g.innerHTML=BC;b.insertAdjacentHTML('beforeend','<i class="gtag">GIFTS ENABLED</i>');}
+   b.insertAdjacentHTML('beforeend','<em class="gbtn">'+(ps?'Schedule →':'Go Live →')+'</em>')});
+  var n=sc.querySelector('.lnone325');
+  if(n&&!n.dataset.d357){n.dataset.d357='1';n.innerHTML=ILL+'<span class="lnt">No one is live right now</span><span class="lns">Check back soon, or tap Go stream to be the first.</span><button class="lnb" type="button" data-n357="1">'+CAM+'<span>Go stream now</span></button>'}}
+ function sch(){if(!busy){busy=1;requestAnimationFrame(dec)}}
+ new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-n357]');if(!b)return;e.preventDefault();e.stopPropagation();var g=document.querySelector('#s-videos .golive:not(.psent)');if(g)g.click()},true);
+ sch();
+})();
+</script>
 
 </body></html>
