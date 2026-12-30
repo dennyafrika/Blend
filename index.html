@@ -16100,7 +16100,7 @@ html body:not(#fz) .tpme:not(#q1){padding:16px 18px!important}
 (function(){
 var timer=0,busy=false,applied=[];
 var H={1:32,2:29,3:27,4:36},F={1:14,2:13.5,3:12.5,4:14},CH={1:38,2:35};
-var EXC='#nav,#navMsg,#navExp,.hamenu,.rail,.rail334,article,.reel,.stories,#lkr,#ov325,#an325,#cv325,#cam322,[data-cgskip],.dmact,.kbd,.emoji,svg,#mkfab,#fabProxy,.tpdock,.mkth';
+var EXC='#nav,#navMsg,#navExp,.hamenu,.rail,.rail334,article,.reel,.stories,#lkr,#ov325,#an325,#cv325,#cam322,[data-cgskip],.dmact,.kbd,.emoji,svg,#mkfab,#fabProxy,.tpdock,.mkth,.mkbar';
 function rowLike(kids){var t={},ok=false;kids.forEach(function(k){var y=Math.round(k.getBoundingClientRect().top/6);t[y]=(t[y]||0)+1});for(var y in t)if(t[y]>=2)ok=true;return ok}
 function put(e,pairs){pairs.forEach(function(p){e.style.setProperty(p[0],p[1],'important')});applied.push(e)}
 function unput(e){['height','min-height','padding-top','padding-bottom','line-height','font-size','box-sizing','display','align-items','justify-content','border-radius'].forEach(function(k){e.style.removeProperty(k)})}
@@ -17066,6 +17066,8 @@ html body:not(#fz) #s-market .mkcard[data-m="prov"] .t .mkpill{background:color-
   S.querySelectorAll('.mkseg button').forEach(function(b){var k=b.dataset.k;if(b.querySelector('.mkn')||C[k]==null)return;var n=C[k];b.insertAdjacentHTML('beforeend','<span class="mkn">+'+(n>=1000?(n/1000).toFixed(1)+'k':n)+'</span>')});
   S.querySelectorAll('.mkloc span').forEach(function(x){var t=x.textContent;if(t.indexOf(' · ')>0)x.textContent=t.split(' · ')[0]});var ic=S.querySelector('.topbar .icons');if(ic){var ob=ic.querySelector('.ib[data-m="activity"]');if(ob)ob.style.setProperty('display','none','important')}
   if(ic&&!ic.querySelector('.b366r'))ic.insertAdjacentHTML('beforeend','<span class="b366r"><button class="b366bell" data-b366="bell" aria-label="Notifications">'+BELL+'<i></i></button><button class="b366me" data-b366="me" aria-label="Your profile">'+nm()+'</button></span>');
+  S.querySelectorAll('.mkbar .mksearch,.mkbar .mkbtn').forEach(function(x){if(x.classList.contains('mksearch'))x.dataset.h0='60';if(x.style.height!=='40px'){x.style.setProperty('height','40px','important');x.style.setProperty('min-height','40px','important');if(x.classList.contains('mkbtn')){x.style.setProperty('color','#fff','important');x.style.setProperty('-webkit-text-fill-color','#fff','important');x.style.setProperty('font-size','14.5px','important')}x.style.setProperty('padding-top','0','important');x.style.setProperty('padding-bottom','0','important')}});S.querySelectorAll('.mkbar .mkbtn,.chip,.mkseg button,.b366qa,.b366bk,.mksort button').forEach(function(x){var on=x.classList.contains('mkbtn')||x.classList.contains('b366qa')||x.classList.contains('b366bk')||x.getAttribute('aria-pressed')==='true'&&x.classList.contains('chip')||x.getAttribute('aria-selected')==='true';
+   var has=x.hasAttribute('data-cgskip');if(on&&!has){x.setAttribute('data-cgskip','');x.style.removeProperty('color');x.style.removeProperty('-webkit-text-fill-color')}else if(!on&&has){x.removeAttribute('data-cgskip')}});
   var cnt=S.querySelector('.mkcount');
   if(tab==='shop'&&cnt&&!cnt.querySelector('.b366v')){cnt.insertAdjacentHTML('beforeend','<span class="b366sp"></span><span class="b366v"><button data-b366="grid" aria-label="Grid view" aria-pressed="'+(view==='grid')+'">▦</button><button data-b366="list" aria-label="List view" aria-pressed="'+(view==='list')+'">☰</button></span>')}
   if(tab==='jobs'&&cnt&&!cnt.querySelector('.b366f'))cnt.insertAdjacentHTML('beforeend','<button class="b366f" data-m="jobprefs" aria-label="Filters">'+FIL+'</button>');
@@ -17107,6 +17109,11 @@ html body:not(#fz) #s-market .mkcard[data-m="prov"] .t{padding-bottom:42px}
 html body:not(#fz) #s-market .b366v button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;opacity:1}
 html body:not(#fz) #s-market .b366v button[aria-pressed="true"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){opacity:1;background:var(--surface)!important;box-shadow:0 0 0 2px #2f6bff inset}
 html body:not(#fz) #s-market .b366f svg{stroke:var(--ink)!important}
+</style>
+
+<style id="b366ecss">
+html body:not(#fz) #s-market .mkbar:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) .mksearch,html body:not(#fz) #s-market .mkbar:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) .mkbtn{box-sizing:border-box!important}
+html body:not(#fz) #s-market .mkbar:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) .mkbtn{padding:0 16px!important;font-size:14.5px!important}
 </style>
 
 </body></html>
