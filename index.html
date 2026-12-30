@@ -14127,7 +14127,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='357';
+const BUILD='358';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -16157,11 +16157,11 @@ html[data-halo][data-acc][data-pal][data-theme="dark"]:not(#x):not(#y){--bg:colo
 </script>
 
 <style id="b351css">
-.rp351{position:fixed;left:0;top:0;width:252px;height:130px;z-index:2147483000;pointer-events:none;padding:0;margin:0;display:block;transform-origin:126px 126px;transform:scale(.55);opacity:0;transition:transform .22s cubic-bezier(.2,.9,.3,1.15),opacity .15s}
+.rp351{position:fixed;left:0;top:0;width:252px;height:130px;z-index:2147483000;pointer-events:none;padding:0;margin:0;display:block;transform-origin:126px 126px;transform:scale(.45);opacity:0;transition:transform .22s cubic-bezier(.2,.9,.3,1.15),opacity .15s}
 html body .rp351.bkrpm{display:block!important;flex-direction:row!important}
-.rp351.on{transform:scale(1);opacity:1}
-.rp351.flip{transform:scale(.55,-.55)}
-.rp351.flip.on{transform:scale(1,-1)}
+.rp351.on{transform:scale(.8);opacity:1}
+.rp351.flip{transform:scale(.45,-.45)}
+.rp351.flip.on{transform:scale(.8,-.8)}
 .rp351 .gl{position:absolute;left:2px;top:2px;width:248px;height:124px;border-radius:124px 124px 0 0;background:color-mix(in srgb,var(--surface,#fff) 62%,transparent);border:1px solid color-mix(in srgb,var(--surface,#fff) 80%,transparent);border-bottom:0;box-shadow:0 10px 26px -10px rgba(10,20,50,.5),inset 0 1px 0 rgba(255,255,255,.5)}
 .rp351 .pv{position:absolute;left:var(--px,126px);top:126px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--surface,#fff);box-shadow:0 1px 4px rgba(10,20,50,.35),0 0 0 4px color-mix(in srgb,var(--surface,#fff) 55%,transparent)}
 html body .rp351 .bkrpb{position:absolute;left:0;top:0;width:252px;height:130px;margin:0;padding:0;border:0;background:none;box-shadow:none;pointer-events:none;color:var(--ink,#111);-webkit-text-fill-color:currentColor;font:inherit;cursor:pointer}
@@ -16170,8 +16170,8 @@ html body .rp351 .bkrpb{position:absolute;left:0;top:0;width:252px;height:130px;
 .rp351 .bkrpb:active .wp{fill:color-mix(in srgb,var(--ac,#5ab4ff) 28%,var(--surface,#fff));stroke:color-mix(in srgb,var(--ac,#5ab4ff) 28%,var(--surface,#fff))}
 .rp351 .bkrpb .lb{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;transform:translate(-50%,-50%);pointer-events:none;font-size:11.5px;font-weight:650;line-height:1;letter-spacing:-.1px;white-space:nowrap;color:var(--ink,#111)}
 .rp351.flip .bkrpb .lb{transform:translate(-50%,-50%) scaleY(-1)}
-.rp351 .bkrpb .lb b{font-size:11.5px;font-weight:650;line-height:1;letter-spacing:-.1px;color:inherit}
-.rp351 .bkrpb .lb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rp351 .bkrpb .lb b{font-size:13px;font-weight:650;line-height:1;letter-spacing:-.1px;color:inherit}
+.rp351 .bkrpb .lb svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 html body .rp351 p{display:none!important}
 </style>
 <script id="b351js">
