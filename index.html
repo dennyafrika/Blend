@@ -16966,7 +16966,7 @@ html body:not(#fz) #s-market .tpme *{-webkit-text-fill-color:currentColor!import
   s.querySelectorAll('.tpme').forEach(function(m){
    m.setAttribute('data-cgskip','');
    m.querySelectorAll('h4,p,small,b').forEach(function(e){e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color');e.style.setProperty('color','#fff','important')});
-   var b=m.querySelector('.tpbtn');if(b){b.style.setProperty('color','#1d4ed8','important');b.style.setProperty('-webkit-text-fill-color','#1d4ed8','important')}
+   var b=m.querySelector('.tpbtn');if(b){b.style.setProperty('color','#fff','important');b.style.setProperty('-webkit-text-fill-color','#fff','important')}
   })}
  var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;fix()})}
  new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
@@ -17220,6 +17220,29 @@ html body:not(#fz) #s-market .tpbtn .b370sp{margin-right:2px;color:#1d4ed8}
 <style id="b370bcss">
 html body:not(#fz) #s-market .b370ct{right:112px!important}
 html body:not(#fz) #s-market .mksearch input{font-size:14px!important}
+</style>
+
+<style id="b371css">
+/* Jobs: no hero card, no search card; just "Create my job profile" and an Alert me switch */
+html body:not(#fz) #s-market .tpme:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:2px 14px 10px!important;overflow:visible!important;border-radius:0!important}
+html body:not(#fz) #s-market .tpme:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5)::before{display:none!important}
+html body:not(#fz) #s-market .tpme h4,html body:not(#fz) #s-market .tpme p,html body:not(#fz) #s-market .tpme .b369ic{display:none!important}
+html body:not(#fz) #s-market .tpme .tpbtn:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){display:flex!important;width:100%;justify-content:center;height:48px!important;border-radius:999px!important;background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;background-image:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:16px!important;box-shadow:0 12px 24px -10px rgba(47,107,255,.6)!important;border:0!important}
+html body:not(#fz) #s-market .tpme .tpbtn svg{stroke:#fff!important}
+html body:not(#fz) #s-market .tpme .tpbtn .b370sp{color:#fff!important}
+html body:not(#fz) #s-market .mkpref:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 14px 10px!important}
+html body:not(#fz) #s-market .mkpref small,html body:not(#fz) #s-market .mkpref>b{display:none!important}
+html body:not(#fz) #s-market .mkpref>div{display:flex!important;flex-direction:column;gap:10px;margin:0!important}
+html body:not(#fz) #s-market .mkpref button[data-m="alert"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){display:flex!important;align-items:center;justify-content:space-between;width:100%;height:52px!important;padding:0 16px!important;border-radius:18px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;font-size:16px!important;font-weight:750!important;box-shadow:0 10px 24px -20px rgba(0,0,0,.5)!important}
+html body:not(#fz) #s-market .mkpref button[data-m="alert"]::before{content:"🔔";margin-right:10px}
+html body:not(#fz) #s-market .mkpref button[data-m="alert"]{gap:0}
+html body:not(#fz) #s-market .mkpref button[data-m="alert"]::after{content:"";flex:none;margin-left:auto;width:50px;height:30px;border-radius:99px;background-color:#c3cad6;background-image:radial-gradient(circle,#fff 0 12px,transparent 13px);background-size:30px 30px;background-repeat:no-repeat;background-position:0 0;box-shadow:inset 0 1px 3px rgba(0,0,0,.25);transition:background-position .2s,background-color .2s}
+html body:not(#fz) #s-market .mkpref button[data-m="alert"][aria-pressed="true"]::after{background-color:#2f6bff;background-position:100% 0}
+</style>
+
+<style id="b371bcss">
+html body:not(#fz) #s-market .mkpref button[data-m="jobprefs"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;height:48px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;font-size:15.5px!important;font-weight:750!important;box-shadow:0 10px 24px -20px rgba(0,0,0,.5)!important}
+html body:not(#fz) #s-market .mkpref button[data-m="jobprefs"] svg{stroke:#2f6bff!important}
 </style>
 
 </body></html>
