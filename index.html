@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='366';
+const BUILD='378';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -17427,6 +17427,7 @@ html body:not(#fz) #s-market .mkcount>button[data-m="postjob"]:not(#n1):not(#n2)
 .sheet:has(.fb) .b379cancel{position:absolute;top:26px;left:20px;z-index:3;background:none;border:0;font:700 15px system-ui;color:var(--ink);padding:8px 4px;cursor:pointer}
 html body:not(#fz) .sheet:has(.fb) .b379cancel{color:var(--glt,var(--ink))!important}
 html body:not(#fz) .sheet.gl338 .fbta:not(#q1):not(.bg){position:relative;border:1px solid var(--line)!important;border-radius:20px!important;background:var(--surface2)!important;padding:12px 14px 40px!important;min-height:190px}
+.b379bt{position:absolute;top:6px;right:22px;font:600 10px system-ui;color:var(--muted)}
 .fbta .b379n{position:absolute;right:14px;bottom:10px;display:flex;align-items:center;gap:8px;font:700 12px system-ui;color:var(--muted)}
 html body:not(#fz) .fbta .b379n{color:var(--muted)!important}
 .fbta .b379n svg{width:22px;height:22px;transform:rotate(-90deg)}
@@ -17444,7 +17445,7 @@ html body:not(#fz) .sheet.gl338 .fbpost:not(#q1):not(#q2):disabled{opacity:.55}
   var f=document.querySelector('.sheet .fb');if(!f)return;
   var sh=f.closest('.sheet');
   if(!sh.querySelector('.b379cancel')){
-   var c=document.createElement('button');c.type='button';c.className='b379cancel';c.textContent='Cancel';c.setAttribute('data-cgskip','1');
+   var c=document.createElement('button');c.type='button';c.className='b379cancel';c.textContent='Cancel';var bt=document.createElement('div');bt.className='b379bt';bt.textContent='Build 378';sh.appendChild(bt);c.setAttribute('data-cgskip','1');
    c.addEventListener('click',function(){var x=sh.querySelector('.fbclose');if(x)x.click()});
    sh.appendChild(c);
   }
