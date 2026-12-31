@@ -17264,9 +17264,9 @@ html body:not(#fz) #s-market .b372row>button[data-m="alert"]::after{width:36px!i
  function fix(){var S=document.getElementById('s-market');if(!S)return;
   var row=S.querySelector('.b372row');var tb=S.querySelector('.tpbtn'),pf=S.querySelector('.mkpref button[data-m="jobprefs"]')||S.querySelector('button[data-m="jobprefs"]'),al=S.querySelector('button[data-m="alert"]');
   if(!row){var me=S.querySelector('.tpme');if(!me||!tb||!pf||!al)return;
-   row=document.createElement('div');row.className='b372row';me.parentNode.insertBefore(row,me);var pj=S.querySelector('button[data-m="postjob"]');row.appendChild(tb);if(pj)row.appendChild(pj);row.appendChild(pf);row.appendChild(al);
+   row=document.createElement('div');row.className='b372row';me.parentNode.insertBefore(row,me);row.appendChild(tb);row.appendChild(pf);row.appendChild(al);
    me.classList.add('b372e');var pr=S.querySelector('.mkpref');pr&&pr.classList.add('b372e')}
-  var pj2=S.querySelector('button[data-m="postjob"]');if(pj2){pj2.style.setProperty('height','36px','important');pj2.style.setProperty('min-height','36px','important')}if(pj2&&pj2.parentNode!==row)row.insertBefore(pj2,row.querySelector('[data-m="jobprefs"]'));var t=row.querySelector('.tpbtn'),p=row.querySelector('[data-m="jobprefs"]'),a=row.querySelector('[data-m="alert"]');
+  var t=row.querySelector('.tpbtn'),p=row.querySelector('[data-m="jobprefs"]'),a=row.querySelector('[data-m="alert"]');
   if(t){setTxt(t,'Create profile');if(!t.hasAttribute('data-cgskip')){t.setAttribute('data-cgskip','');}t.style.setProperty('color','#fff','important');t.style.setProperty('-webkit-text-fill-color','#fff','important')}p&&setTxt(p,'Set');a&&setTxt(a,'Alert');
  }
  var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;fix()})}
@@ -17308,5 +17308,53 @@ html body:not(#fz) #s-market .b372row>.tpbtn:not(#n1):not(#n2):not(#n3):not(#n4)
 <style id="b374ccss">
 html body:not(#fz) #s-market .b372row>button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){height:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;line-height:1!important}
 </style>
+
+<style id="b375css">
+html body:not(#fz) #s-market .b372row{display:none!important}
+html body:not(#fz) #s-market[data-tab="jobs"] .mkloc:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){max-width:104px}
+html body:not(#fz) #s-market .b375plus{display:none;position:absolute;left:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#2f6bff,#22c7e8);color:#fff;-webkit-text-fill-color:#fff;font-style:normal;font-weight:800;font-size:15px;line-height:19px;text-align:center;border:2px solid var(--surface);box-sizing:content-box;box-shadow:0 3px 8px rgba(47,107,255,.5)}
+html body:not(#fz) #s-market .b375plus::before{content:"";position:absolute;inset:-10px}
+html body:not(#fz) #s-market[data-tab="jobs"] .b375plus{display:block}
+html body:not(#fz) #s-market .mkcount>button[data-m="postjob"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){margin-left:auto!important;flex:none;height:30px!important;min-height:30px!important;padding:0 14px!important;border-radius:999px!important;border:0!important;background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;background-image:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:800!important;font-size:13px!important;display:inline-flex!important;align-items:center;gap:4px;box-shadow:0 8px 16px -8px rgba(47,107,255,.7)!important}
+html body:not(#fz) #s-market .mkcount>button[data-m="postjob"] svg{width:14px;height:14px;stroke:#fff!important}
+html body:not(#fz) #s-market .mkcount>.b366f:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){margin-left:4px!important}
+
+html body:not(#fz) #s-market[data-tab="jobs"] .b366r>.b366bell:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){width:auto!important;min-width:38px;height:38px!important;padding:0 8px 0 10px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:7px}
+html body:not(#fz) #s-market[data-tab="jobs"] .b366bell i:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){position:absolute;top:-5px;left:2px;right:auto;width:auto;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;-webkit-text-fill-color:#fff;font-size:10.5px;font-style:normal;font-weight:800;line-height:17px;text-align:center;display:none;border:2px solid var(--surface);box-sizing:content-box}
+html body:not(#fz) #s-market[data-tab="jobs"] .b366bell[data-on="true"] i.has:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){display:block}
+html body:not(#fz) #s-market .b375sw{display:none}
+html body:not(#fz) #s-market[data-tab="jobs"] .b375sw{display:block;flex:none;width:34px;height:20px;border-radius:99px;background-color:#c3cad6;background-image:radial-gradient(circle,#fff 0 7.5px,transparent 8.5px);background-size:20px 20px;background-repeat:no-repeat;background-position:0 0;box-shadow:inset 0 1px 3px rgba(0,0,0,.25);transition:background-position .2s,background-color .2s}
+html body:not(#fz) #s-market[data-tab="jobs"] .b366bell[data-on="true"] .b375sw{background-color:#2f6bff;background-position:100% 0}
+</style>
+
+<script id="b375js">
+(function(){
+ var BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+ function unread(){try{var a=window.__BK.api;return (a.st.notifs||[]).filter(function(n){return !n.read}).length}catch(e){return 0}}
+ function paintN(){var S=document.getElementById('s-market');if(!S)return;var n=S.querySelector('.b366bell i');if(!n)return;var c=unread();var t=c>99?'99+':String(c);if(n.textContent!==t)n.textContent=t;if(n.classList.contains('has')!==(c>0))n.classList.toggle('has',c>0)}
+ function fix(){var S=document.getElementById('s-market');if(!S)return;
+  var bl=S.querySelector('.b366bell'),jobs=S.dataset.tab==='jobs';
+  if(bl){if(!bl.querySelector('.b375sw'))bl.insertAdjacentHTML('beforeend','<span class="b375sw" data-b375="alert"></span>');
+   if(jobs){if(bl.hasAttribute('data-b366'))bl.removeAttribute('data-b366');if(bl.getAttribute('data-b375')!=='bell')bl.setAttribute('data-b375','bell')}
+   else{if(bl.hasAttribute('data-b375'))bl.removeAttribute('data-b375');if(bl.getAttribute('data-b366')!=='bell')bl.setAttribute('data-b366','bell')}}
+  var me=S.querySelector('.b366me');if(me&&!me.querySelector('.b375plus'))me.insertAdjacentHTML('beforeend','<i class="b375plus" data-cgskip="" data-b375="create" aria-label="Create job profile" role="button">+</i>');
+  var al=S.querySelector('button[data-m="alert"]');
+  if(bl&&al){var on=al.getAttribute('aria-pressed')==='true';if(bl.getAttribute('data-on')!==String(on))bl.setAttribute('data-on',on)}
+  var pj=S.querySelector('button[data-m="postjob"]'),cnt=S.querySelector('.mkcount'),f=cnt&&cnt.querySelector('.b366f');
+  if(pj&&cnt&&f&&pj.parentNode!==cnt)cnt.insertBefore(pj,f);
+  paintN();
+ }
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-b375]');if(!b)return;var S=document.getElementById('s-market');if(!S||!S.contains(b))return;
+  e.stopPropagation();e.preventDefault();var k=b.dataset.b375;
+  if(k==='create'){var t=S.querySelector('.tpbtn');t&&t.click();return}
+  var bl=S.querySelector('.b366bell'),on=bl&&bl.getAttribute('data-on')==='true';
+  if(k==='bell'&&on){var a=S.querySelector('[data-m="activity"]');a&&a.click();return}
+  var al=S.querySelector('button[data-m="alert"]');al&&al.click();
+ },true);
+ var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;fix()})}
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+ setInterval(paintN,3000);sched();
+})();
+</script>
 
 </body></html>
