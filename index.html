@@ -17330,7 +17330,7 @@ html body:not(#fz) #s-market[data-tab="jobs"] .b366bell[data-on="true"] .b375sw{
 <script id="b375js">
 (function(){
  var BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
- function unread(){try{var a=window.__BK.api;return (a.st.notifs||[]).filter(function(n){return !n.read}).length}catch(e){return 0}}
+ function unread(){try{return parseInt(localStorage.getItem('b376n')||'0',10)||0}catch(e){return 0}}
  function paintN(){var S=document.getElementById('s-market');if(!S)return;var n=S.querySelector('.b366bell i');if(!n)return;var c=unread();var t=c>99?'99+':String(c);if(n.textContent!==t)n.textContent=t;if(n.classList.contains('has')!==(c>0))n.classList.toggle('has',c>0)}
  function fix(){var S=document.getElementById('s-market');if(!S)return;
   var bl=S.querySelector('.b366bell'),jobs=S.dataset.tab==='jobs';
@@ -17348,12 +17348,46 @@ html body:not(#fz) #s-market[data-tab="jobs"] .b366bell[data-on="true"] .b375sw{
   e.stopPropagation();e.preventDefault();var k=b.dataset.b375;
   if(k==='create'){var t=S.querySelector('.tpbtn');t&&t.click();return}
   var bl=S.querySelector('.b366bell'),on=bl&&bl.getAttribute('data-on')==='true';
-  if(k==='bell'&&on){var a=S.querySelector('[data-m="activity"]');a&&a.click();return}
+  if(on&&e.target.closest&&e.target.closest('.b366bell i.has')){try{localStorage.setItem('b376n','0')}catch(_){}paintN();var jb=S.querySelector('.mkseg [data-k="jobs"]');jb&&jb.click();return}
+  if(!on){try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(_){}}
   var al=S.querySelector('button[data-m="alert"]');al&&al.click();
  },true);
  var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;fix()})}
  new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
  setInterval(paintN,3000);sched();
+})();
+</script>
+
+<style id="b376css">
+html body:not(#fz) #s-market[data-tab="jobs"] .b366bell>svg{display:none!important}
+html body:not(#fz) #s-market[data-tab="jobs"] .b366r>.b366bell:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){padding:0 9px!important}
+html body:not(#fz) #s-market .mkcount>button[data-m="postjob"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){height:26px!important;min-height:26px!important;max-height:26px!important;padding:0 12px!important;font-size:12.5px!important;line-height:1!important}
+</style>
+<script id="b376js">
+(function(){
+ var seen=null;
+ function ld(k,d){try{return JSON.parse(localStorage.getItem(k)||'')}catch(e){return d}}
+ function on(){var b=document.querySelector('#s-market button[data-m="alert"]');if(b){var v=b.getAttribute('aria-pressed')==='true';try{localStorage.setItem('b376on',v?'1':'0')}catch(e){}return v}try{return localStorage.getItem('b376on')==='1'}catch(e){return false}}
+ function jobs(){try{return (window.__BK.api.st.jobs||[]).filter(function(j){return j.open!==false&&!j.flag})}catch(e){return []}}
+ function notify(j){
+  var t=(j.t||j.title||'New job')+(j.co||j.company?' · '+(j.co||j.company):'');
+  try{if(window.Notification&&Notification.permission==='granted')new Notification('New job on Blend',{body:t})}catch(e){}
+  try{window.__BK.api.toast('New job: '+t)}catch(e){}
+ }
+ function tick(){
+  var list=jobs();if(!list.length&&seen===null)return;
+  var ids=list.map(function(j){return j.id});
+  if(seen===null){seen=ld('b376seen',null);if(seen===null){seen=ids;try{localStorage.setItem('b376seen',JSON.stringify(seen))}catch(e){}return}}
+  var fresh=list.filter(function(j){return seen.indexOf(j.id)<0});
+  if(!fresh.length)return;
+  seen=seen.concat(fresh.map(function(j){return j.id}));try{localStorage.setItem('b376seen',JSON.stringify(seen))}catch(e){}
+  if(!on())return;
+  var mine=null;try{mine=window.__BK.api.uid()}catch(e){}
+  fresh=fresh.filter(function(j){return j.by!==mine});if(!fresh.length)return;
+  var n=(parseInt(localStorage.getItem('b376n')||'0',10)||0)+fresh.length;try{localStorage.setItem('b376n',String(n))}catch(e){}
+  fresh.slice(0,3).forEach(notify);
+ }
+ setInterval(tick,15000);setTimeout(tick,4000);
 })();
 </script>
 
