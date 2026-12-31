@@ -17423,5 +17423,47 @@ html body:not(#fz) #s-market .mkcount>button[data-m="postjob"]:not(#n1):not(#n2)
  },true);
 })();
 </script>
+<style id="b379css">
+.sheet:has(.fb) .b379cancel{position:absolute;top:26px;left:20px;z-index:3;background:none;border:0;font:700 15px system-ui;color:var(--ink);padding:8px 4px;cursor:pointer}
+html body:not(#fz) .sheet:has(.fb) .b379cancel{color:var(--glt,var(--ink))!important}
+html body:not(#fz) .sheet.gl338 .fbta:not(#q1):not(.bg){position:relative;border:1px solid var(--line)!important;border-radius:20px!important;background:var(--surface2)!important;padding:12px 14px 40px!important;min-height:190px}
+.fbta .b379n{position:absolute;right:14px;bottom:10px;display:flex;align-items:center;gap:8px;font:700 12px system-ui;color:var(--muted)}
+html body:not(#fz) .fbta .b379n{color:var(--muted)!important}
+.fbta .b379n svg{width:22px;height:22px;transform:rotate(-90deg)}
+.fbta .b379n circle{fill:none;stroke-width:3}
+.fbta .b379n .r0{stroke:var(--line)}
+.fbta .b379n .r1{stroke:#2f6bff;stroke-linecap:round;transition:stroke-dashoffset .15s}
+html body:not(#fz) .sheet.gl338 .fbpost:not(#q1):not(#q2){height:54px!important;border-radius:27px!important;border:0!important;background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:17px!important;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px -8px rgba(47,107,255,.6)!important}
+html body:not(#fz) .sheet.gl338 .fbpost:not(#q1):not(#q2):disabled{opacity:.55}
+.fbpost::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11 21 3l-8 18-2-8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11 21 3l-8 18-2-8z'/%3E%3C/svg%3E") center/contain no-repeat}
+</style>
+<script id="b379js">
+(function(){
+ var MAX=280,C=2*Math.PI*9;
+ function fix(){
+  var f=document.querySelector('.sheet .fb');if(!f)return;
+  var sh=f.closest('.sheet');
+  if(!sh.querySelector('.b379cancel')){
+   var c=document.createElement('button');c.type='button';c.className='b379cancel';c.textContent='Cancel';c.setAttribute('data-cgskip','1');
+   c.addEventListener('click',function(){var x=sh.querySelector('.fbclose');if(x)x.click()});
+   sh.appendChild(c);
+  }
+  var w=f.querySelector('.fbta'),ta=document.getElementById('newText');
+  if(w&&ta&&!w.querySelector('.b379n')){
+   ta.setAttribute('maxlength',MAX);
+   var n=document.createElement('div');n.className='b379n';
+   n.innerHTML='<span class="b379t">0 / '+MAX+'</span><svg viewBox="0 0 24 24"><circle class="r0" cx="12" cy="12" r="9"/><circle class="r1" cx="12" cy="12" r="9" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg>';
+   w.appendChild(n);
+   var up=function(){var l=ta.value.length,t=l+' / '+MAX,e=n.querySelector('.b379t');if(e.textContent!==t)e.textContent=t;n.querySelector('.r1').style.strokeDashoffset=C*(1-l/MAX)};
+   ta.addEventListener('input',up);up();
+  }
+  var g=document.getElementById('goPost');
+  if(g&&g.textContent==='Post')g.textContent='Post to Feed';
+  if(g&&!g.dataset.b379){g.dataset.b379='1';g.setAttribute('data-cgskip','1');g.style.setProperty('color','#fff','important')}
+ }
+ new MutationObserver(function(){fix()}).observe(document.body,{childList:true,subtree:true});
+ fix();
+})();
+</script>
 
 </body></html>
