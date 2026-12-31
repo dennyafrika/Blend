@@ -4772,7 +4772,7 @@ function renderShop(){
 function jobList(){
  const J=M.jobs,q=J.q.trim().toLowerCase();
  const _jr=[...M.myJobs.filter(j=>j.st!=='review'),...JOBS].filter(j=>{
-  if(J.type!=='Any'&&j.type!==J.type)return false;if(J.field!=='Any'&&j.field!==J.field)return false;
+  if(J.type!=='Any'&&!String(J.type).split('|').includes(j.type))return false;if(J.field!=='Any'&&j.field!==J.field)return false;
   if(q&&!(j.t+' '+j.co+' '+j.field).toLowerCase().includes(q))return false;
   if(j.remote)return J.remote||J.scope==='world';
   if(J.scope==='world')return true;
@@ -4790,7 +4790,7 @@ function renderJobs(){
  const J=M.jobs,l=jobList(),pg=pageOf('jobs',JSON.stringify(J)+M.loc,l,10);
  $('#mkbody').innerHTML=`<div class="mkpref"><small>Your job search</small><b>${esc(J.field==='Any'?'Any field':J.field)} · ${esc(J.type==='Any'?'any type':J.type)}<br>${esc(jobScopeText())}${J.remote?' · remote included':''}</b><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mkbtn sm" data-m="jobprefs">${I('filter',16)}Set where and what</button><button class="mkbtn sm ghost" data-m="alert" data-need="get job alerts" aria-pressed="${J.alert}">${J.alert?'Alerts on':'Alert me'}</button></div></div>
  <div class="mkbar"><label class="mksearch">${I('search',18)}<input id="jq" placeholder="Search jobs or companies" value="${esc(J.q)}" autocomplete="off" aria-label="Search jobs"></label><button class="mkbtn ghost" data-m="postjob" data-need="post a job">${I('plus',18)}Post</button></div>
- <div class="cats">${JT.map(t=>`<button class="chip" data-m="jtype" data-k="${t}" aria-pressed="${J.type===t}">${t}</button>`).join('')}</div>
+ <div class="cats">${JT.map(t=>`<button class="chip" data-m="jtype" data-k="${t}" aria-pressed="${t==='Any'?J.type==='Any':String(J.type).split('|').includes(t)}">${t}</button>`).join('')}</div>
  <div class="mkstrip">${I('shield',22)}<span><b>Scam-checked listings</b><small>Real employers never charge to hire you</small></span><button data-m="jflagged">${JFLAG.length} blocked</button></div>
  <div class="mkcount">${l.length} job${l.length===1?'':'s'} match${l.length===1?'es':''}${M.applied.length?` · <button data-m="activity" data-act="apps" style="text-decoration:underline">${M.applied.length} application${M.applied.length===1?'':'s'}</button>`:''}</div>
  ${l.length?pg.items.map(jobCard).join('')+pagerHTML('jobs',pg):`<div class="empty">No jobs match. Try a wider area, another country or Anywhere.</div>`}`;
@@ -5007,7 +5007,7 @@ document.addEventListener('click',e=>{
  case 'sort':M.sort=b.dataset.k;renderShop();break;
  case 'scat':M.svc.cat=b.dataset.c;renderSvc();break;
  case 'ssort':M.svc.sort=b.dataset.k;renderSvc();break;
- case 'jtype':M.jobs.type=b.dataset.k;persist();renderJobs();break;
+ case 'jtype':{const k=b.dataset.k;let cur=M.jobs.type==='Any'?[]:String(M.jobs.type).split('|');if(k==='Any')cur=[];else cur=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k];M.jobs.type=cur.length?cur.join('|'):'Any';persist();renderJobs();break}
  case 'flagged':flagSheet(FLAGGED,'Blocked listings today');break;
  case 'jflagged':flagSheet(JFLAG,'Blocked jobs today');break;
  case 'item':go(()=>viewItem(id));break;
@@ -17264,9 +17264,9 @@ html body:not(#fz) #s-market .b372row>button[data-m="alert"]::after{width:36px!i
  function fix(){var S=document.getElementById('s-market');if(!S)return;
   var row=S.querySelector('.b372row');var tb=S.querySelector('.tpbtn'),pf=S.querySelector('.mkpref button[data-m="jobprefs"]')||S.querySelector('button[data-m="jobprefs"]'),al=S.querySelector('button[data-m="alert"]');
   if(!row){var me=S.querySelector('.tpme');if(!me||!tb||!pf||!al)return;
-   row=document.createElement('div');row.className='b372row';me.parentNode.insertBefore(row,me);row.appendChild(tb);row.appendChild(pf);row.appendChild(al);
+   row=document.createElement('div');row.className='b372row';me.parentNode.insertBefore(row,me);var pj=S.querySelector('button[data-m="postjob"]');row.appendChild(tb);if(pj)row.appendChild(pj);row.appendChild(pf);row.appendChild(al);
    me.classList.add('b372e');var pr=S.querySelector('.mkpref');pr&&pr.classList.add('b372e')}
-  var t=row.querySelector('.tpbtn'),p=row.querySelector('[data-m="jobprefs"]'),a=row.querySelector('[data-m="alert"]');
+  var pj2=S.querySelector('button[data-m="postjob"]');if(pj2){pj2.style.setProperty('height','36px','important');pj2.style.setProperty('min-height','36px','important')}if(pj2&&pj2.parentNode!==row)row.insertBefore(pj2,row.querySelector('[data-m="jobprefs"]'));var t=row.querySelector('.tpbtn'),p=row.querySelector('[data-m="jobprefs"]'),a=row.querySelector('[data-m="alert"]');
   if(t){setTxt(t,'Create profile');if(!t.hasAttribute('data-cgskip')){t.setAttribute('data-cgskip','');}t.style.setProperty('color','#fff','important');t.style.setProperty('-webkit-text-fill-color','#fff','important')}p&&setTxt(p,'Set');a&&setTxt(a,'Alert');
  }
  var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;fix()})}
@@ -17293,5 +17293,20 @@ html body:not(#fz) #s-market .b372row>button[data-m="alert"][aria-pressed="true"
  new MutationObserver(sc).observe(document.body,{childList:true,subtree:true,characterData:true});sc();
 })();
 </script>
+
+<style id="b374css">
+html body:not(#fz) #s-market .b372row>button[data-m="jobprefs"]{display:none!important}
+html body:not(#fz) #s-market .b372row>button[data-m="postjob"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){flex:1 1 0!important;min-width:0;background:var(--surface)!important;background-image:none!important;border:1px solid var(--line)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;height:36px!important;min-height:36px!important;padding:0 8px!important;margin:0!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;font-size:13.5px!important;font-weight:700!important;white-space:nowrap;box-shadow:0 6px 14px -12px rgba(0,0,0,.5)!important}
+html body:not(#fz) #s-market .b372row>button[data-m="postjob"] svg{width:15px;height:15px;stroke:#2f6bff!important}
+</style>
+
+<style id="b374bcss">
+html body:not(#fz) #s-market .b372row>button[data-m="jobprefs"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){display:none!important;width:0!important;padding:0!important;border:0!important;flex:0 0 0!important;margin:0!important}
+html body:not(#fz) #s-market .b372row>.tpbtn:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){flex:1.3 1 0!important;white-space:nowrap}
+</style>
+
+<style id="b374ccss">
+html body:not(#fz) #s-market .b372row>button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){height:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;line-height:1!important}
+</style>
 
 </body></html>
