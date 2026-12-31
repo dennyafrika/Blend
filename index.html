@@ -17080,7 +17080,7 @@ html body:not(#fz) #s-market .mkcard[data-m="prov"] .t .mkpill{background:color-
   if(tab==='svc')S.querySelectorAll('.mkcard[data-m="prov"]').forEach(function(d){var ok=!svo||/ID verified/.test(d.textContent);d.classList.toggle('b366hide',!ok)});
  }
  document.addEventListener('click',function(e){
-  var b=e.target.closest&&e.target.closest('[data-b366]');if(!b)return;var S=document.getElementById('s-market');if(!S||!S.contains(b))return;
+  if(e.target.closest&&e.target.closest('.b375plus'))return;var b=e.target.closest&&e.target.closest('[data-b366]');if(!b)return;var S=document.getElementById('s-market');if(!S||!S.contains(b))return;
   var k=b.dataset.b366;e.stopPropagation();
   if(k==='bell'){var a=S.querySelector('[data-m="activity"]');a&&a.click()}
   else if(k==='me'){try{setTab('me')}catch(_){}}
@@ -17388,6 +17388,39 @@ html body:not(#fz) #s-market .mkcount>button[data-m="postjob"]:not(#n1):not(#n2)
   fresh.slice(0,3).forEach(notify);
  }
  setInterval(tick,15000);setTimeout(tick,4000);
+})();
+</script>
+
+<style id="b377css">
+html body:not(#fz) #s-market .mkcount>button[data-m="postjob"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){height:22px!important;min-height:22px!important;max-height:22px!important;padding:0 11px!important;font-size:12px!important;line-height:1!important}
+</style>
+<script id="b377js">
+(function(){
+ var hist={prev:null,t:0},opened=0,pre=null;
+ var orig=window.setTab;
+ if(typeof orig==='function'&&!orig.__b377){
+  var w=function(t){try{if(typeof S!=='undefined'&&S.tab!==t){hist.prev=S.tab;hist.t=Date.now()}}catch(e){}return orig.apply(this,arguments)};
+  w.__b377=1;window.setTab=w}
+ var pan=document.getElementById('panel');
+ if(pan)new MutationObserver(function(){
+  var open=!pan.hidden;
+  if(open&&pre===null){var cur=null;try{cur=S.tab}catch(e){}
+   pre=(Date.now()-hist.t<1500&&hist.prev)?hist.prev:cur;opened=Date.now()}
+  else if(!open&&pre!==null){var p=pre;pre=null;
+   try{if(p&&S.tab!==p&&hist.t<=opened)window.setTab(p)}catch(e){}}
+ }).observe(pan,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+
+<script id="b378js">
+(function(){
+ /* job profile: the top back arrow steps back one step first, and only leaves from step 1 */
+ document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#panel .dmhead button[aria-label="Back"],#panel .dmhead [data-m="back"]');if(!b)return;
+  var p=document.getElementById('panel');if(!p||!p.querySelector('.tpwiz'))return;
+  var prev=p.querySelector('.tpdock [data-tp="prev"]');
+  if(prev){e.stopPropagation();e.preventDefault();prev.click()}
+ },true);
 })();
 </script>
 
