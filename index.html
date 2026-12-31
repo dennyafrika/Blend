@@ -17245,4 +17245,45 @@ html body:not(#fz) #s-market .mkpref button[data-m="jobprefs"]:not(#n1):not(#n2)
 html body:not(#fz) #s-market .mkpref button[data-m="jobprefs"] svg{stroke:#2f6bff!important}
 </style>
 
+<style id="b372css">
+html body:not(#fz) #s-market .b372row{display:flex;gap:8px;align-items:center;margin:0 14px 10px;flex-wrap:nowrap}
+html body:not(#fz) #s-market .tpme:empty,html body:not(#fz) #s-market .tpme.b372e,html body:not(#fz) #s-market .mkpref.b372e{display:none!important}
+html body:not(#fz) #s-market .b372row>button:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){flex:1 1 auto;width:auto!important;min-width:0;height:36px!important;min-height:36px!important;padding:0 12px!important;margin:0!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;font-size:13.5px!important;font-weight:700!important;white-space:nowrap;box-shadow:0 6px 14px -12px rgba(0,0,0,.5)!important}
+html body:not(#fz) #s-market .b372row>.tpbtn:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){flex:1.25 1 auto;background:linear-gradient(135deg,#2f6bff,#22c7e8)!important;background-image:linear-gradient(135deg,#2f6bff,#22c7e8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;box-shadow:0 8px 18px -8px rgba(47,107,255,.6)!important}
+html body:not(#fz) #s-market .b372row>.tpbtn svg{width:15px;height:15px;stroke:#fff!important}
+html body:not(#fz) #s-market .b372row>.tpbtn .b370sp{display:none}
+html body:not(#fz) #s-market .b372row>button[data-m="jobprefs"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){flex:0 0 auto;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
+html body:not(#fz) #s-market .b372row>button[data-m="jobprefs"] svg{width:15px;height:15px}
+html body:not(#fz) #s-market .b372row>button[data-m="alert"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){flex:0 0 auto;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;justify-content:space-between!important;gap:8px!important;padding:0 8px 0 12px!important}
+html body:not(#fz) #s-market .b372row>button[data-m="alert"]::before{content:none!important}
+html body:not(#fz) #s-market .b372row>button[data-m="alert"]::after{width:36px!important;height:22px!important;margin:0!important;background-size:22px 22px!important;background-image:radial-gradient(circle,#fff 0 8.5px,transparent 9.5px)!important}
+</style>
+<script id="b372js">
+(function(){
+ function setTxt(b,t){var done=false;for(var n=b.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.textContent.trim()){if(n.textContent!==t)n.textContent=t;done=true;break}}if(!done)b.appendChild(document.createTextNode(t))}
+ function fix(){var S=document.getElementById('s-market');if(!S)return;
+  var row=S.querySelector('.b372row');var tb=S.querySelector('.tpbtn'),pf=S.querySelector('.mkpref button[data-m="jobprefs"]')||S.querySelector('button[data-m="jobprefs"]'),al=S.querySelector('button[data-m="alert"]');
+  if(!row){var me=S.querySelector('.tpme');if(!me||!tb||!pf||!al)return;
+   row=document.createElement('div');row.className='b372row';me.parentNode.insertBefore(row,me);row.appendChild(tb);row.appendChild(pf);row.appendChild(al);
+   me.classList.add('b372e');var pr=S.querySelector('.mkpref');pr&&pr.classList.add('b372e')}
+  var t=row.querySelector('.tpbtn'),p=row.querySelector('[data-m="jobprefs"]'),a=row.querySelector('[data-m="alert"]');
+  if(t){setTxt(t,'Create profile');if(!t.hasAttribute('data-cgskip')){t.setAttribute('data-cgskip','');}t.style.setProperty('color','#fff','important');t.style.setProperty('-webkit-text-fill-color','#fff','important')}p&&setTxt(p,'Set');a&&setTxt(a,'Alert');
+ }
+ var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;fix()})}
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});sched();
+})();
+</script>
+
+<style id="b372bcss">
+html body:not(#fz) #s-market .b372row>.tpbtn:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){flex:1 1 0!important;padding:0 8px!important;overflow:hidden}
+html body:not(#fz) #s-market .b372row>button[data-m="alert"]::after{flex:none!important;content:""!important;display:block!important}
+html body:not(#fz) #s-market .b372row>button[data-m="alert"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){flex:none!important;padding:0 7px 0 11px!important}
+html body:not(#fz) #s-market .b372row>button[data-m="jobprefs"]:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5){flex:none!important;padding:0 11px!important}
+</style>
+
+<style id="b372ccss">
+html body:not(#fz) #s-market .b372row>button[data-m="alert"]::after{width:38px!important;height:22px!important;border-radius:99px!important;background-color:#c3cad6!important;background-image:radial-gradient(circle,#fff 0 9px,transparent 10px)!important;background-size:22px 22px!important;background-repeat:no-repeat!important;background-position:0 0!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.25)!important;transition:background-position .2s,background-color .2s}
+html body:not(#fz) #s-market .b372row>button[data-m="alert"][aria-pressed="true"]::after{background-color:#2f6bff!important;background-position:100% 0!important}
+</style>
+
 </body></html>
