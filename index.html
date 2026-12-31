@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='382';
+const BUILD='383';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -17539,6 +17539,18 @@ html body:not(#fz) .fb .fbfs .fbsbtn>span:not(#q1)::before{font-size:12.5px!impo
 .sheet.gl338 .fb .fbwho .fbaud{gap:5px!important}
 .sheet.gl338 .fb .fbaudb,.b379tp,.sheet.gl338 .fb .fbsbtn{font-size:12px!important}
 html body:not(#fz) .fb .fbfs .fbsbtn>span:not(#q1)::before{font-size:12px!important}
+
+html body:not(#fz) .sheet.gl338:has(.fb){-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);border:1px solid rgba(255,255,255,.14)!important}
+html body:not(#fz) .sheet.gl338 .fbmedia:not([hidden]):not(#q1){border:1px solid var(--line);border-radius:22px;background:var(--surface2);padding:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+html body:not(#fz) .sheet.gl338 .fbmedia .fbt:not(#q1){border-radius:16px;overflow:hidden}
+.b379ch button svg{fill:none}
+
+.b379foot .b379ch{gap:4px!important}
+.b379foot .b379ch button{padding:0 7px!important;font-size:11px!important;gap:4px!important}
+.b379foot .b379ch button svg{width:12px!important;height:12px!important}
+.b379foot .b379n{font-size:10.5px!important;gap:4px!important}
+.b379foot .b379n svg{width:17px!important;height:17px!important}
+.b379foot{left:8px!important;right:8px!important;gap:4px!important}
 </style>
 <script id="b379js">
 (function(){
@@ -17548,7 +17560,7 @@ html body:not(#fz) .fb .fbfs .fbsbtn>span:not(#q1)::before{font-size:12px!import
   if(!f.querySelector('.fbdest')||!f.querySelector('.fbaudb')||!f.querySelector('.fbtools2[data-v4]'))return;
   var sh=f.closest('.sheet');
   if(!sh.querySelector('.b379cancel')){
-   var c=document.createElement('button');c.type='button';c.className='b379cancel';c.textContent='Cancel';var bt=document.createElement('div');bt.className='b379bt';bt.textContent='Build 381';sh.appendChild(bt);c.setAttribute('data-cgskip','1');
+   var c=document.createElement('button');c.type='button';c.className='b379cancel';c.textContent='Cancel';var bt=document.createElement('div');bt.className='b379bt';bt.textContent='Build 383';sh.appendChild(bt);c.setAttribute('data-cgskip','1');
    c.addEventListener('click',function(){var x=sh.querySelector('.fbclose');if(x)x.click()});
    sh.appendChild(c);
   }
@@ -17563,7 +17575,7 @@ html body:not(#fz) .fb .fbfs .fbsbtn>span:not(#q1)::before{font-size:12px!import
   }
   if(w&&ta&&!w.querySelector('.b379ch')){
    var ch=document.createElement('div');ch.className='b379ch';
-   ch.innerHTML='<button type="button" data-b379="pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Add place</span></button><button type="button" data-b379="#"><b>#</b><span>Topic</span></button><button type="button" data-b379="@"><b>@</b><span>Tag</span></button>';
+   ch.innerHTML='<button type="button" data-b379="pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Place</span></button><button type="button" data-b379="#"><b>#</b><span class="b379tc">Topic</span></button><button type="button" data-b379="@"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14c2.4.6 3.5 2.6 3.5 5"/></svg><span>Tag People</span></button>';
    w.appendChild(ch);
    ch.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-b379');
     if(k==='pin'){var pb=f.querySelector('.fbic [data-fb="pin"]');if(pb)pb.click();return}
@@ -17580,7 +17592,7 @@ html body:not(#fz) .fb .fbfs .fbsbtn>span:not(#q1)::before{font-size:12px!import
    sel.addEventListener('change',upi);new MutationObserver(upi).observe(sel,{attributes:true});upi();
   }
   var pl=f.querySelector('.b379ch [data-b379="pin"] span'),pv=document.getElementById('pinPlace');
-  if(pl&&pv){var tx=pv.value?pv.value:'Add place';if(pl.textContent!==tx)pl.textContent=tx}
+  if(pl&&pv){var tx=pv.value?pv.value:'Place';if(pl.textContent!==tx)pl.textContent=tx}
 
   var hd=f.querySelector('.fbhead');
   if(hd&&!hd.querySelector('.b379nm')){
@@ -17618,10 +17630,12 @@ html body:not(#fz) .fb .fbfs .fbsbtn>span:not(#q1)::before{font-size:12px!import
   if(inf2&&gp2&&gp2.nextSibling!==inf2)gp2.after(inf2);
 
   var nm2=f.querySelector('.b379nm');
-  if(nm2&&!nm2.querySelector('.b379vt')){
+  var RU={};try{var _a=window.__BK.api;RU=(_a.st.users||{})[_a.uid()]||{}}catch(_){}
+  if(nm2&&!nm2.querySelector('.b379vt')&&(RU.verified||RU.pro)){
    nm2.querySelector('b').insertAdjacentHTML('beforeend','<svg class="b379vt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2f8cff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-   nm2.querySelector('small').insertAdjacentHTML('beforeend','<span class="b379pro" data-cgskip="1">PRO CREATOR</span>');
+   if(RU.pro)nm2.querySelector('small').insertAdjacentHTML('beforeend','<span class="b379pro" data-cgskip="1">PRO CREATOR</span>');
   }
+  var tcl=f.querySelector('.b379tc'),tsel=f.querySelector('.b379tl0');if(tcl&&tsel){var tt=tsel.textContent==='Select Topic'?'Topic':tsel.textContent;if(tcl.textContent!==tt)tcl.textContent=tt}
   var fsp=f.querySelector('.fbsbtn>span');if(fsp){var fn=fsp.textContent.trim();if(fn&&fsp.getAttribute('data-b379f')!==fn)fsp.setAttribute('data-b379f',fn)}
   var tbx=f.querySelector('.fbtools2[data-v4]');
   if(tbx&&!tbx.querySelector('[data-t2=mic]')){
@@ -17654,6 +17668,9 @@ html body:not(#fz) .fb .fbfs .fbsbtn>span:not(#q1)::before{font-size:12px!import
  }
  new MutationObserver(function(){fix()}).observe(document.body,{childList:true,subtree:true});
  fix();
+ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#goPost');if(!g)return;if(g.dataset.b379busy==='1'){e.stopImmediatePropagation();e.preventDefault();return}g.dataset.b379busy='1';setTimeout(function(){g.dataset.b379busy=''},2500)},true);
+ (function(){var o=window.__VFS;var wrap=function(f){return function(){var r=f?f():{};var w=document.querySelector('.b379w');if(w&&w.getAttribute('data-on')==='0')r=Object.assign({},r,{watch:false});return r}};
+  if(o)window.__VFS=wrap(o);else{var v;Object.defineProperty(window,'__VFS',{configurable:true,get:function(){return v},set:function(x){v=wrap(x)}})}})();
 })();
 </script>
 <style id="b382css">
