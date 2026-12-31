@@ -17285,5 +17285,13 @@ html body:not(#fz) #s-market .b372row>button[data-m="jobprefs"]:not(#n1):not(#n2
 html body:not(#fz) #s-market .b372row>button[data-m="alert"]::after{width:38px!important;height:22px!important;border-radius:99px!important;background-color:#c3cad6!important;background-image:radial-gradient(circle,#fff 0 9px,transparent 10px)!important;background-size:22px 22px!important;background-repeat:no-repeat!important;background-position:0 0!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.25)!important;transition:background-position .2s,background-color .2s}
 html body:not(#fz) #s-market .b372row>button[data-m="alert"][aria-pressed="true"]::after{background-color:#2f6bff!important;background-position:100% 0!important}
 </style>
+<script id="b373js">
+(function(){
+ function fx(){var b=document.querySelector('#s-market button[data-m="postjob"]');if(!b)return;
+  for(var n=b.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.textContent.trim()){if(n.textContent.trim()!=='Post a job')n.textContent='Post a job';return}}}
+ var q=0;function sc(){if(q)return;q=requestAnimationFrame(function(){q=0;fx()})}
+ new MutationObserver(sc).observe(document.body,{childList:true,subtree:true,characterData:true});sc();
+})();
+</script>
 
 </body></html>
