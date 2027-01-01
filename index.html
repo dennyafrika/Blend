@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='395';
+const BUILD='396';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -17972,6 +17972,98 @@ html body:not(#fz) .dm .dmrow:not(#q1){background:var(--surface)!important;borde
   document.querySelectorAll('.dm .dmsec').forEach(function(e){if(e.textContent.trim()==='Active now'&&e.textContent!=='Recent')e.textContent='Recent'});
  }
  var busy=0;function all(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{xfix();mfix();dfix()}catch(_){}})}
+ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});all();
+})();
+</script>
+<style id="b396css">
+/* ===== b396: Watch / Clips / Streams to match the reference, every theme ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar{display:flex!important;align-items:center!important;gap:8px!important;padding:10px 14px 8px!important;flex-wrap:nowrap}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .srchbtn{order:0!important;flex:none}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .vsw{order:1!important;flex:1 1 auto!important;min-width:0;max-width:none}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .b396cr{order:2}
+.b396cr,.b396hd .b396cr{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px system-ui;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+.b396cr svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+html body:not(#fz):not(#n1):not(#n2) .b396cr:not(#q1){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
+/* no dot inside the active pill */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .vsw button::before,html body:not(#fz):not(#n1):not(#n2):not(#n3) .b396hd .vsw button::before{display:none!important;content:none!important}
+/* Watch */
+.b396lbl{padding:6px 18px 2px;font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc:not(#q1){margin:6px 14px 16px!important;border:1px solid var(--line)!important;border-radius:22px!important;background:var(--surface)!important;overflow:hidden;position:relative;box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc .thumb:not(#q1){border-radius:0!important;position:relative}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc .vlen:not(#q1){top:10px!important;left:10px!important;right:auto!important;bottom:auto!important;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(10,16,30,.62)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:700 11px system-ui}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc .vlen::before{content:"▶";font-size:8px}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc .vmeta{padding:12px 14px 6px!important}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc .vmeta .t b{font-size:16px!important;color:var(--ink)!important}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc .vmeta .t small{color:var(--muted)!important}
+.b396st{display:flex;gap:8px;padding:2px 14px 14px;flex-wrap:wrap}
+.b396st span{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:600 12px system-ui}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .empty:not(#q1){margin:18px 16px;padding:34px 18px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--muted)}
+/* Clips */
+#pgce.b396p{background:var(--bg)!important;color:var(--ink)!important;overflow:auto}
+#pgce.b396p::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 50% 38%,color-mix(in srgb,var(--ac,#3b9cff) 22%,transparent),transparent 70%)}
+#pgce.b396p>*{position:relative}
+#pgce.b396p>.b396hd+div,#pgce.b396p>.cesrch{display:none!important}
+body:has(#pgce.b396p) .clnew{display:none!important}
+.b396hd{text-align:left}
+#pgce.b396p p{padding:12vh 26px 0!important;text-align:center;opacity:1!important}
+#pgce.b396p .b396ill{display:block;margin:0 auto 6px;width:210px;height:170px}
+#pgce.b396p .cet{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;font:800 26px system-ui!important;display:block;margin-top:6px}
+#pgce.b396p .ces{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;font:500 14px/1.45 system-ui!important;display:block;margin:6px auto 0;max-width:290px}
+#pgce.b396p .b396br{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;margin-top:22px;border:1px solid rgba(255,255,255,.5);border-radius:12px;background:linear-gradient(90deg,#4aa8ff,#35c3f3);color:#062238;-webkit-text-fill-color:#062238;font:800 14px system-ui;box-shadow:0 10px 26px -8px color-mix(in srgb,var(--ac,#3b9cff) 80%,transparent);cursor:pointer}
+#pgce.b396p .b396br svg{width:15px;height:15px;fill:currentColor}
+#pgce.b396p .pgb{display:none!important}
+#pgce.b396p .cefeat{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;padding:26px 14px 24px;position:static}
+#pgce.b396p .cefeat button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px 11px;min-height:112px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+#pgce.b396p .cefeat button b{font:700 13px/1.2 system-ui;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
+#pgce.b396p .cefeat button small{font:500 10.5px/1.3 system-ui;color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important}
+#pgce.b396p .cefeat .ic{width:26px;height:26px;display:block;margin-bottom:6px;color:var(--ac,#3b9cff)!important;-webkit-text-fill-color:var(--ac,#3b9cff)!important}
+#pgce.b396p .cefeat .ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Streams */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .b396cr:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7){margin-left:auto!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .vsw:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6){margin-right:0!important;margin-left:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .b396cr:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6){margin-right:14px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5){padding-left:14px!important;padding-right:14px!important;box-sizing:border-box!important;width:100%!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .vc .vtr:not(#q1):not(#q2){left:auto!important;right:10px!important;top:10px!important;bottom:auto!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .vsw:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8){display:inline-flex!important;width:max-content!important;min-width:max-content!important;max-width:none!important;flex:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #pgce.b396p .cefeat:not(#q1){padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos #pgce.b396p:not(#q1){justify-content:flex-start!important;align-items:stretch!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #pgce.b396p p[data-f]:not(#q1){align-self:center;padding:7vh 26px 0!important;max-width:340px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #pgce.b396p .cefeat:not(#q1){position:static!important;margin-top:auto}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .vsw:not(#q1):not(#q2):not(#q3){display:inline-flex!important;width:max-content!important;max-width:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .vsw button:not(#q1):not(#q2):not(#q3){flex:none!important;width:auto!important;font-size:14px!important;height:32px!important;min-height:0!important;padding:0 9px!important;line-height:1!important;letter-spacing:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .vsw:not(#q1):not(#q2){padding-left:4px!important;padding-right:4px!important;gap:2px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .b396cr span:not(#q1){font-size:14px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .vsw:not(#q1){flex:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .vsw button:not(#q1):not(#q2){padding-left:11px!important;padding-right:11px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .b396cr:not(#q1){padding:0 11px!important;height:36px;gap:4px}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar.b396hd:not(#q1){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 8px!important;position:relative!important;top:0!important;left:0!important;transform:none!important;width:auto!important;backdrop-filter:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .srchbtn:not(#q1){position:static!important;inset:auto!important;transform:none!important;margin:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .vsw:not(#q1){flex:0 1 auto!important;width:auto!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) :is(#s-videos,#pgce) .topbar .b396cr:not(#q1){margin-left:auto!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .uh:not(#q1),html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .lgrid:not(#q1),html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .scroll>div:not(.lrow325):not(.lcats):not(.cats):not(.b396lbl):not(.vc):not(.empty):not(#q1){background:transparent!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .lrow325 .golive .gtag:not(#q1){background:#ffb627!important;border-color:transparent!important;color:#3a2200!important;-webkit-text-fill-color:#3a2200!important}
+</style>
+<script id="b396js">
+(function(){
+ var IC={flame:'<svg viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 2.5 1.5 2.5C12 8 11 5.5 12 3z"/></svg>',cam:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M9 7l1.5-2.5h3L15 7"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>'};
+ var ILL='<svg class="b396ill" viewBox="0 0 210 170" aria-hidden="true" data-cgskip="1"><defs><linearGradient id="b396g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#4a6cf0"/></linearGradient><linearGradient id="b396g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#6f8cff"/></linearGradient></defs><ellipse cx="105" cy="92" rx="92" ry="30" fill="none" stroke="#5ab4ff" stroke-width="2" opacity=".7" transform="rotate(-18 105 92)"/><g transform="rotate(-10 105 90)"><rect x="52" y="64" width="106" height="74" rx="11" fill="url(#b396g1)" opacity=".85" stroke="#d9efff" stroke-width="2.5"/><path d="M52 64l106-4 0 22-106 4z" fill="url(#b396g2)" stroke="#e6f4ff" stroke-width="2.5"/><path d="M70 63l-12 22M94 62l-12 22M118 61l-12 22M142 60l-12 22" stroke="#4a6cf0" stroke-width="7" opacity=".55"/><circle cx="105" cy="112" r="17" fill="#fff" opacity=".2"/><path d="M99 103l18 9-18 9z" fill="#fff" opacity=".9"/></g><path d="M38 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM176 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#bfe3ff"/></svg>';
+ function creatBtn(clip){var b=document.createElement('button');b.type='button';b.className='b396cr';b.setAttribute('data-cgskip','1');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Create</span>';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var t=clip?document.querySelector('[data-cl=open]'):document.querySelector('[data-a=create]');if(t)t.click()});return b}
+ function fmt(n){n=+n||0;return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':''+n}
+ function top(){var s=document.getElementById('s-videos');if(!s)return;var tb=s.querySelector('.topbar');if(tb&&!tb.querySelector('.b396cr'))tb.appendChild(creatBtn(false));
+  var sc=s.querySelector('.scroll'),cats=sc&&sc.querySelector('.cats');
+  if(cats&&!sc.querySelector('.b396lbl'))cats.insertAdjacentHTML('beforebegin','<div class="b396lbl">Featured shows</div>');
+ }
+ function clips(){var pg=document.getElementById('pgce');if(!pg)return;
+  if(!pg.classList.contains('b396p')){pg.classList.add('b396p');pg.style.setProperty('background','var(--bg)','important');pg.style.setProperty('color','var(--ink)','important');
+   var hd=document.createElement('div');hd.className='topbar b396hd';
+   hd.innerHTML='<button class="ib srchbtn" data-s="open" aria-label="Search videos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><div class="vsw"><button data-a="vmode" data-m="watch" aria-pressed="false">Watch</button><button data-a="vmode" data-m="clips" aria-pressed="true">Clips</button><button data-a="vmode" data-m="live" aria-pressed="false">Streams</button></div>';
+   hd.appendChild(creatBtn(true));pg.insertBefore(hd,pg.firstChild);}
+  var p=pg.querySelector('p');if(p&&!p.dataset.b396){p.dataset.b396='1';p.style.removeProperty('opacity');
+   p.innerHTML=ILL+'<span class="cet">No clips yet.</span><span class="ces">Short videos from creators will show up here.<br>Share yours to get started!</span><button type="button" class="b396br" data-cgskip="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z"/></svg>Browse Creators ⚡</button>';
+   p.querySelector('.b396br').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var t=document.createElement('button');t.setAttribute('data-nv','explore');t.style.display='none';document.body.appendChild(t);t.click();t.remove()})}
+  pg.querySelectorAll('.cefeat .ic:not([data-b396])').forEach(function(ic){ic.setAttribute('data-b396','1');var k=ic.parentNode.getAttribute('data-ce');ic.innerHTML=IC[k==='trend'?'flame':k==='rec'?'cam':'up'];ic.style.setProperty('color','var(--ac,#3b9cff)','important');ic.style.setProperty('-webkit-text-fill-color','var(--ac,#3b9cff)','important')});
+  var pb=pg.querySelector('.pgb');if(pb)pb.style.setProperty('display','none','important')}
+ var busy=0;function all(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{top();clips()}catch(_){}})}
  new MutationObserver(all).observe(document.body,{childList:true,subtree:true});all();
 })();
 </script>
