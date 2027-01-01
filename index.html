@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='390';
+const BUILD='391';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -17669,6 +17669,7 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not([data-b3
 html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not([data-b379dk]):has(.fb) .b379ch button[data-b379=ai]:not(#q1):not(#q2):not(#q3):not(#q4){background:linear-gradient(90deg,#27b5ff,#ff4d9d)!important;border:1px solid transparent!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbhead .av:not(#q1):not(#q2):not(#q3){width:38px!important;height:38px!important;min-width:38px!important;border-radius:11px!important;font-size:16px!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) svg:not(#q1):not(#q2):not(#q3),html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) svg *:not(#q1):not(#q2):not(#q3){filter:none!important;-webkit-filter:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not(#q1):not(#q2):has(.fb) textarea#newText::placeholder{color:color-mix(in srgb,currentColor 58%,transparent)!important;-webkit-text-fill-color:color-mix(in srgb,currentColor 58%,transparent)!important;opacity:1!important;font-weight:400!important;font-size:18px!important}
 </style>
 <script id="b379js">
 (function(){
