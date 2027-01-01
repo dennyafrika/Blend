@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='391';
+const BUILD='392';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -17670,6 +17670,18 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not([data-b3
 html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbhead .av:not(#q1):not(#q2):not(#q3){width:38px!important;height:38px!important;min-width:38px!important;border-radius:11px!important;font-size:16px!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) svg:not(#q1):not(#q2):not(#q3),html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) svg *:not(#q1):not(#q2):not(#q3){filter:none!important;-webkit-filter:none!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not(#q1):not(#q2):has(.fb) textarea#newText::placeholder{color:color-mix(in srgb,currentColor 58%,transparent)!important;-webkit-text-fill-color:color-mix(in srgb,currentColor 58%,transparent)!important;opacity:1!important;font-weight:400!important;font-size:18px!important}
+
+/* ===== b379 v8: glossy close button back, Cancel text hidden ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbclose{display:inline-flex!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .b379cancel{display:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbclose:not(#q1):not(#q2):not(#q3){position:absolute!important;top:22px!important;left:14px!important;right:auto!important;z-index:5;width:38px!important;height:38px!important;border-radius:50%!important;align-items:center;justify-content:center;padding:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbclose svg{width:16px!important;height:16px!important;filter:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338[data-b379dk]:has(.fb) .fbclose:not(#q1):not(#q2):not(#q3){background-color:rgba(255,255,255,.08)!important;background-image:linear-gradient(165deg,rgba(255,255,255,.34),rgba(255,255,255,.05) 55%,rgba(255,255,255,.14))!important;border:1px solid rgba(190,210,255,.45)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px -6px rgba(0,0,0,.6)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338[data-b379dk]:has(.fb) .fbclose svg{stroke:#fff!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not([data-b379dk]):has(.fb) .fbclose:not(#q1):not(#q2):not(#q3){background-color:rgba(255,255,255,.6)!important;background-image:linear-gradient(165deg,rgba(255,255,255,.95),rgba(255,255,255,.35) 55%,rgba(225,236,255,.7))!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 0 #fff,0 6px 14px -6px rgba(40,70,140,.35)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not([data-b379dk]):has(.fb) .fbclose svg{stroke:#0f1b33!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not([data-b379dk]):has(.fb) .fbclose:not(#q1):not(#q2):not(#q3) :is(svg,path,line,polyline):not(#q4){stroke:#0f1b33!important;color:#0f1b33!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not([data-b379dk]):has(.fb) .fbclose:not(#q1):not(#q2):not(#q3)::before{color:#0f1b33!important;-webkit-text-fill-color:#0f1b33!important;text-shadow:none!important}
 </style>
 <script id="b379js">
 (function(){
