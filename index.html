@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='384';
+const BUILD='385';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -17582,6 +17582,22 @@ html body:not(#fz) .sheet.gl338:has(.fb) .b379w small{color:#9fb0cc!important}
 html body:not(#fz) .sheet.gl338:has(.fb) .b379w[data-on="1"] i{background:#2fd16b}
 .sheet.gl338:has(.fb) .fbhead .av{box-shadow:0 0 0 3px #0a0f1f,0 0 0 5px #27d3ff,0 0 0 7px #a855f7,0 0 16px rgba(60,170,255,.55)!important}
 html body:not(#fz) .sheet.gl338:has(.fb) .b379nm small{color:#9fb0cc!important}
+
+/* ===== b379 v4 ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb):not(#q1):not(#q2){background:linear-gradient(180deg,rgba(14,22,46,.62),rgba(6,10,26,.80))!important;-webkit-backdrop-filter:blur(22px) saturate(1.35)!important;backdrop-filter:blur(22px) saturate(1.35)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) *,html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) *::before,html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) *::after{text-shadow:none!important;-webkit-text-stroke:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .b379gr{display:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) textarea#newText::placeholder{color:#ff3d8b!important;-webkit-text-fill-color:#ff3d8b!important;opacity:1!important;font-weight:700;font-size:20px}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) textarea#newText{font-size:18px!important;min-height:120px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbta:not(.bg):not(#q1){background:rgba(22,32,60,.42)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbclose:not(#q1):not(#q2){background:rgba(255,255,255,.12)!important;background-image:none!important;border:1px solid rgba(255,255,255,.30)!important;box-shadow:none!important;color:#fff!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbhead .av{border-radius:50%!important;box-shadow:0 0 0 2px #0a1020,0 0 0 4px var(--ac,#27d3ff),0 0 0 6px #a855f7,0 0 14px rgba(120,120,255,.5)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) :is(.fbaudb,.fbsbtn,.b379tp,.b379ch button,.fbtools2 .tb2):not(#q1):not(#q2)::before{filter:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) :is(.fbaudb,.fbsbtn,.b379tp):not(#q1):not(#q2){background:rgba(255,255,255,.05)!important;box-shadow:none!important;border:1px solid rgba(150,180,230,.32)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbtools2:not(#q1){background:rgba(255,255,255,.05)!important;box-shadow:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbtools2 .tb2:not(#q1):not(#q2){width:38px!important;height:38px!important;min-width:38px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.10)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbpost:not(#q1):not(#q2){background:linear-gradient(90deg,var(--ac,#2563ff),color-mix(in srgb,var(--ac,#2563ff) 40%,#18d0f0) 52%,#8b3dff)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbtools2 .aicb:not(#q1):not(#q2){background:linear-gradient(90deg,#22d3ee,var(--ac,#3b82f6) 55%,#ff4fa3)!important}
 </style>
 <script id="b379js">
 (function(){
@@ -17591,7 +17607,7 @@ html body:not(#fz) .sheet.gl338:has(.fb) .b379nm small{color:#9fb0cc!important}
   if(!f.querySelector('.fbdest')||!f.querySelector('.fbaudb')||!f.querySelector('.fbtools2[data-v4]'))return;
   var sh=f.closest('.sheet');
   if(!sh.querySelector('.b379cancel')){
-   var c=document.createElement('button');c.type='button';c.className='b379cancel';c.textContent='Cancel';var bt=document.createElement('div');bt.className='b379bt';bt.textContent='Build 384';sh.appendChild(bt);c.setAttribute('data-cgskip','1');
+   var c=document.createElement('button');c.type='button';c.className='b379cancel';c.textContent='Cancel';var bt=document.createElement('div');bt.className='b379bt';bt.textContent='Build 385';sh.appendChild(bt);c.setAttribute('data-cgskip','1');
    c.addEventListener('click',function(){var x=sh.querySelector('.fbclose');if(x)x.click()});
    sh.appendChild(c);
   }
@@ -17653,7 +17669,7 @@ html body:not(#fz) .sheet.gl338:has(.fb) .b379nm small{color:#9fb0cc!important}
    var A2={};try{A2=(window.__ACCT.get()||{}).pers||{}}catch(_){}
    var hr=new Date().getHours(),gt=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+', '+(A2.h||A2.n||'')+' ✨';
    if(gr.textContent!==gt)gr.textContent=gt;
-   var ph="What's on your mind? Type # or @ to mention…";if(ta.getAttribute('placeholder')!==ph)ta.setAttribute('placeholder',ph);
+   var ph=gt.replace(', '+(A2.h||A2.n||'')+' ✨',', '+(A2.n||A2.h||'')+' ✨');if(ta.getAttribute('placeholder')!==ph)ta.setAttribute('placeholder',ph);
   }
   if(w&&!w.querySelector('.b379foot')){var ft=document.createElement('div');ft.className='b379foot';var c1=w.querySelector('.b379ch'),n1=w.querySelector('.b379n');if(c1&&n1){w.appendChild(ft);ft.appendChild(c1);ft.appendChild(n1)}}
   
