@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='387';
+const BUILD='388';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -17633,6 +17633,26 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338[data-b379dk]
 .b379vt path{fill:#fff!important;stroke:none!important}.b379vt,.b379vt *{color:#fff!important}.b379vt circle{fill:#2f8cff!important}
 html body:not(#fz) .sheet.gl338:has(.fb) textarea#newText::placeholder{font-size:18px!important}
 .b379n svg{display:none!important}
+
+/* ===== b379 v6 ===== */
+html body:not(#fz) #scrim:has(.sheet .fb):not(#q1){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338[data-b379dk]:has(.fb):not(#q1):not(#q2){background:linear-gradient(180deg,rgba(14,22,46,.42),rgba(6,10,26,.58))!important;-webkit-backdrop-filter:blur(20px) saturate(1.3)!important;backdrop-filter:blur(20px) saturate(1.3)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not([data-b379dk]):has(.fb):not(#q1):not(#q2){background:linear-gradient(180deg,rgba(255,255,255,.50),rgba(236,243,255,.62))!important;-webkit-backdrop-filter:blur(20px) saturate(1.3)!important;backdrop-filter:blur(20px) saturate(1.3)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbclose{display:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .b379bt{display:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .lb{padding-left:10px!important;padding-right:10px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fb{padding-left:0!important;padding-right:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbhead{gap:12px 12px!important;margin-bottom:12px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbhead .av{border-radius:18px!important;width:62px!important;height:62px!important;margin:2px 4px 8px 4px!important;flex:none}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbwho{margin-top:4px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbpost:not(#q1):not(#q2){width:100%!important;margin:12px 0 6px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbtools2:not(#q1){display:flex!important;flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-start;gap:7px!important;padding:8px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbtools2 .tb2:not(#q1):not(#q2){order:0!important;flex:none}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbtools2 .aicb:not(#q1):not(#q2){position:static!important;box-shadow:0 0 0 1px rgba(120,220,255,.5)!important;order:99!important;margin-left:auto}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbtools2 .tb2[data-t2=evt],html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:has(.fb) .fbtools2 .tb2[data-t2=cap]{order:0!important}
+/* glossy tabs */
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338[data-b379dk]:has(.fb) :is(.fbaudb,.fbsbtn,.b379tp,.fbtools2 .tb2):not(#q1):not(#q2){background-image:linear-gradient(165deg,rgba(255,255,255,.30),rgba(255,255,255,.05) 55%,rgba(255,255,255,.12))!important;background-color:rgba(255,255,255,.07)!important;border:1px solid rgba(190,210,255,.42)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(255,255,255,.04),0 6px 14px -6px rgba(0,0,0,.6)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3):not(#n4) .sheet.gl338:not([data-b379dk]):has(.fb) :is(.fbaudb,.fbsbtn,.b379tp,.fbtools2 .tb2):not(#q1):not(#q2){background-image:linear-gradient(165deg,rgba(255,255,255,.95),rgba(255,255,255,.35) 55%,rgba(225,236,255,.7))!important;background-color:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -6px 10px rgba(120,150,220,.12),0 6px 14px -6px rgba(40,70,140,.35)!important}
 </style>
 <script id="b379js">
 (function(){
@@ -17643,7 +17663,7 @@ html body:not(#fz) .sheet.gl338:has(.fb) textarea#newText::placeholder{font-size
   var sh=f.closest('.sheet');
   try{var bc=getComputedStyle(document.body).backgroundColor||'',mm=bc.match(/[\d.]+/g)||[],L=1;if(mm.length>=3){var v=mm.slice(0,3).map(Number);if(/^color\(/.test(bc))v=v.map(function(x){return x*255});L=(0.299*v[0]+0.587*v[1]+0.114*v[2])/255}var dk=L<0.45;if(sh.hasAttribute('data-b379dk')!==dk){if(dk)sh.setAttribute('data-b379dk','1');else sh.removeAttribute('data-b379dk')}}catch(_){}
   if(!sh.querySelector('.b379cancel')){
-   var c=document.createElement('button');c.type='button';c.className='b379cancel';c.textContent='Cancel';var bt=document.createElement('div');bt.className='b379bt';bt.textContent='Build 387';sh.appendChild(bt);c.setAttribute('data-cgskip','1');
+   var c=document.createElement('button');c.type='button';c.className='b379cancel';c.textContent='Cancel';c.setAttribute('data-cgskip','1');
    c.addEventListener('click',function(){var x=sh.querySelector('.fbclose');if(x)x.click()});
    sh.appendChild(c);
   }
