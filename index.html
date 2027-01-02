@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='417';
+const BUILD='418';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18737,5 +18737,34 @@ html body:not(#fz):not(#n1):not(#n2) .b417 .bar input:focus-visible,html body:no
 <style id="b417fcss">
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag>.srchbtn,html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .srchbtn{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 </style>
+<style id="b418css">
+/* ===== b418: smoother post icons, slimmer pills, 1.5mm between posts ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .post:not(#q1):not(#q2):not(#q3){margin-top:5.7px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .seg.nv3+.post:not(#q1):not(#q2):not(#q3):not(#q4){margin-top:12px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act:not(#q1):not(#q2):not(#q3){height:28px!important;padding:0 5px!important;gap:3px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts{gap:3px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act svg:not(#q1):not(#q2){width:15px!important;height:15px!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important;fill:none}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act:not(.lk) svg:not(#q1){color:var(--ink)!important;stroke:var(--ink)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act.lk[aria-pressed=true] svg:not(#q1){fill:#ef4458!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act.sv[aria-pressed=true] svg:not(#q1){fill:var(--ink)!important}
+</style>
+<script id="b418js">
+(function(){
+ var P={
+  lk:'<path d="M12 20.3s-7.6-4.6-9.2-9.5C1.8 7.7 3.6 4.8 6.6 4.8c1.9 0 3.5 1 4.4 2.6l1 1.5 1-1.5c.9-1.6 2.5-2.6 4.4-2.6 3 0 4.8 2.9 3.8 6-1.6 4.9-9.2 9.5-9.2 9.5z"/>',
+  cm:'<path d="M20.5 11.5a8 7.3 0 0 1-11.7 6.4L4 19l1.2-3.9A8 7.3 0 1 1 20.5 11.5z"/>',
+  rp:'<path d="M17 3.5l3 3-3 3"/><path d="M4 11V9.5a3 3 0 0 1 3-3h13"/><path d="M7 20.5l-3-3 3-3"/><path d="M20 13v1.5a3 3 0 0 1-3 3H4"/>',
+  sv:'<path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/>',
+  sh:'<path d="M12 15V3.5"/><path d="M7.5 8L12 3.5 16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'
+ };
+ function kind(a){if(a.classList.contains('lk'))return'lk';if(a.classList.contains('sv'))return'sv';var d=a.getAttribute('data-a')||'';if(d==='share')return'sh';if(d==='fmt')return null;if(/comment/.test(d))return'cm';if(/repost|rp/.test(d))return'rp';return null}
+ function fix(){document.querySelectorAll('.post .acts .act').forEach(function(a){
+  var k=kind(a);if(!k)return;var s=a.querySelector('svg');if(!s)return;
+  if(s.getAttribute('data-b418')===k)return;
+  s.setAttribute('viewBox','0 0 24 24');s.innerHTML=P[k];s.setAttribute('data-b418',k)})}
+ var busy=0;function all(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{fix()}catch(e){}})}
+ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});all();
+})();
+</script>
 
 </body></html>
