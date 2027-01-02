@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='426';
+const BUILD='427';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18942,7 +18942,7 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .vsw button:not(#q1):not
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar .vsw:not(#q1):not(#q2){position:relative;top:-1px}
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar .srchbtn:not(#q1):not(#q2){margin-top:1.5px!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar .b396cr:not(#q1):not(#q2){margin-top:1.5px!important;margin-right:0!important}
-html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .clmute:not(#q1):not(#q2){right:13px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .clmute:not(#q1):not(#q2){right:10px!important}
 /* hide on scroll */
 #s-videos.b422h .topbar{max-height:0!important;opacity:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden!important;pointer-events:none!important;border-width:0!important}
 #s-videos .reeltag>*{transition:opacity .22s ease,transform .22s ease}
