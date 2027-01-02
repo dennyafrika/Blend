@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='409';
+const BUILD='410';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18528,19 +18528,19 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .tools .tool:not(#q1):not(
 <style id="b409css">
 /* ===== b409: post action pills like the picture + more transparent bottom bar ===== */
 html body:not(#fz):not(#n1):not(#n2):not(#n3) nav#nav:not(#q1):not(#q2):not(#q3){background:color-mix(in srgb,var(--surface) 34%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important;border-color:color-mix(in srgb,var(--line) 60%,transparent)!important;box-shadow:0 10px 26px -14px rgba(0,0,0,.35)!important}
-html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts:not(#q1):not(#q2){display:flex!important;align-items:center!important;gap:5px!important;padding:6px 8px 10px!important;flex-wrap:nowrap}
-html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act:not(#q1):not(#q2):not(#q3){flex:none!important;display:inline-flex!important;align-items:center!important;gap:5px!important;height:33px!important;min-width:0!important;padding:0 9px!important;border-radius:999px!important;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;background:color-mix(in srgb,var(--surface) 86%,transparent)!important;box-shadow:0 4px 12px -8px rgba(30,60,130,.45)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;font:500 13px system-ui!important;filter:none!important}
-.post .acts .act svg{width:16px!important;height:16px!important;flex:none}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts:not(#q1):not(#q2){display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;padding:6px 8px 10px!important;flex-wrap:nowrap}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act:not(#q1):not(#q2):not(#q3){flex:none!important;display:inline-flex!important;align-items:center!important;gap:3px!important;height:30px!important;min-width:0!important;padding:0 6px!important;border-radius:999px!important;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;background:color-mix(in srgb,var(--surface) 86%,transparent)!important;box-shadow:0 4px 12px -8px rgba(30,60,130,.45)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;font:500 12px system-ui!important;filter:none!important}
+.post .acts .act svg{width:14px!important;height:14px!important;flex:none}
 .post .acts .act.lk svg{color:#ef4458!important;stroke:#ef4458!important}
 .post .acts .act.lk[aria-pressed=true] svg{fill:#ef4458!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act[data-a=fmt]:not(#q1):not(#q2):not(#q3):not(#q4){display:none!important}
-.post .acts .sp{flex:1 1 0!important;min-width:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .sp:not(#q1):not(#q2):not(#q3){display:block!important;flex:1 1 0!important;min-width:8px!important}
 .post .acts .act.sv{order:3}
 .post .acts .act[data-a=share]{order:4}
 .post .acts .act.sv::after{content:"Save"}
 .post .acts .act.sv[aria-pressed=true]::after{content:"Saved"}
 .post .acts .act[data-a=share]::after{content:"Share"}
-@media(max-width:380px){html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act:not(#q1):not(#q2):not(#q3){padding:0 7px!important;font-size:12px!important;gap:4px!important}}
+@media(max-width:380px){html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act:not(#q1):not(#q2):not(#q3){padding:0 5px!important;font-size:11px!important;gap:3px!important}}
 </style>
 
 </body></html>
