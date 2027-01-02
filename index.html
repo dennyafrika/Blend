@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='423';
+const BUILD='424';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15809,7 +15809,7 @@ new MutationObserver(()=>{if(!rn)rn=requestAnimationFrame(rename)}).observe(docu
    if(cats&&uh&&row&&cats.previousElementSibling!==row){row.insertAdjacentElement('afterend',cats)}
    const grid=sc.querySelector('.lgrid'),n=grid?[...grid.querySelectorAll('.lcard')].filter(x=>x.style.display!=='none').length:0;
    let none=sc.querySelector('.lnone325');
-   if(!n){if(!none&&grid)grid.insertAdjacentHTML('beforebegin','<p class="lnone325">No one is live right now. Check back soon, or tap Go stream to be the first.</p>')}
+   if(!n){if(!none&&grid)grid.insertAdjacentHTML('beforebegin','<p class="lnone325">No one is live right now. Check back soon, or tap + to be the first.</p>')}
    else if(none)none.remove();
   }catch(e){}
   return r}
@@ -16401,7 +16401,7 @@ html body #s-videos .lnone325 .lnb svg{width:20px!important;height:20px!importan
    if(!ps){var g=b.querySelector('.gl');if(g)g.innerHTML=BC;b.insertAdjacentHTML('beforeend','<i class="gtag">GIFTS ENABLED</i>');}
    b.insertAdjacentHTML('beforeend','<em class="gbtn">'+(ps?'Schedule →':'Go Live →')+'</em>')});
   var n=sc.querySelector('.lnone325');
-  if(n&&!n.dataset.d357){n.dataset.d357='1';n.innerHTML=ILL+'<span class="lnt">No one is live right now</span><span class="lns">Check back soon, or tap Go stream to be the first.</span><button class="lnb" type="button" data-n357="1">'+CAM+'<span>Go stream now</span></button>'}}
+  if(n&&!n.dataset.d357){n.dataset.d357='1';n.innerHTML=ILL+'<span class="lnt">No one is live right now</span><span class="lns">Check back soon, or tap + to be the first.</span><button class="lnb" type="button" data-n357="1">'+CAM+'<span>Go stream now</span></button>'}}
  function sch(){if(!busy){busy=1;requestAnimationFrame(dec)}}
  new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-n357]');if(!b)return;e.preventDefault();e.stopPropagation();var g=document.querySelector('#s-videos .golive:not(.psent)');if(g)g.click()},true);
@@ -19018,6 +19018,10 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .lcats .chip[aria-presse
 </script>
 <style id="b423bcss">
 #s-videos .lnone325 .lnb,#s-videos .lnone325 [data-n357]{display:none!important}
+</style>
+<style id="b424css">
+/* Streams: the two big cards are gone (the round + opens Go stream / Private session). Kept in the page, just not shown. */
+#s-videos .lrow325{display:none!important}
 </style>
 
 </body></html>
