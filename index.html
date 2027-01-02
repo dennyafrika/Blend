@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='422';
+const BUILD='423';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -15389,7 +15389,7 @@ function open(){
   else if(k==='cancel'){clear();showChoice();if(!stream)startCam()}});
  facing='user';
  const go=startCam();
- countdown('Get ready',()=>{const n=$('.note');if(n&&!stream){n.hidden=false;n.textContent='Allow the camera when your phone asks.'}Promise.race([go,new Promise(r=>setTimeout(r,2500))]).then(()=>{const n2=$('.note');if(n2&&stream)n2.hidden=true;showChoice()})},false);
+ showChoice();setTimeout(()=>{const n=$('.note');if(n&&!stream){n.hidden=false;n.textContent='Allow the camera when your phone asks.'}},700);go.then(()=>{const n2=$('.note');if(n2&&stream)n2.hidden=true});
  const x=$('[data-c=x]');x&&x.focus()}
 let seen=false;window.__c322will=()=>!!window.__want322&&!seen&&!ov&&!bypass;
 setInterval(()=>{const g=document.querySelector('#s-videos .golive:not(.psent)');const vis=!!(g&&g.offsetParent!==null);
@@ -18993,5 +18993,31 @@ html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .vacts:not(
  new MutationObserver(all).observe(document.body,{childList:true,subtree:true});all();
 })();
 </script>
+<style id="b423css">
+/* ===== b423: Streams categories under the top bar, no emojis, smooth pills ===== */
+#s-videos .lcats .chip::after,#s-videos .lcats .chip[data-c]::after{content:none!important;display:none!important}
+#s-videos .scroll:has(.lcats){display:flex!important;flex-direction:column}
+#s-videos .scroll:has(.lcats)>.lcats{order:-1}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .lcats:not(#q1){display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 14px 12px!important;margin:0!important;scroll-snap-type:none}
+#s-videos .lcats::-webkit-scrollbar{display:none}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .lcats .chip:not(#q1):not(#q2){flex:none;height:36px!important;padding:0 12px!important;border-radius:999px!important;font:650 13.5px system-ui!important;letter-spacing:.01em;display:inline-flex!important;align-items:center;justify-content:center;background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 96%,#fff),color-mix(in srgb,var(--surface2,#eef) 90%,transparent))!important;border:1px solid color-mix(in srgb,var(--ac,#5ab4ff) 26%,var(--line,rgba(120,140,170,.35)))!important;color:var(--ink,#111)!important;-webkit-text-fill-color:var(--ink,#111)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 4px 12px -6px color-mix(in srgb,var(--ac,#5ab4ff) 45%,transparent)!important;transition:transform .12s ease,box-shadow .2s ease}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .lcats .chip:not(#q1):not(#q2):active{transform:scale(.96)}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .lcats .chip[aria-pressed="true"]:not(#q1):not(#q2){background:linear-gradient(180deg,#56b0ff 0,#2f7fe6 100%)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 8px 18px -6px color-mix(in srgb,var(--ac,#5ab4ff) 80%,transparent)!important}
+</style>
+<script id="b423js">
+(function(){
+ /* the round + on Streams opens the camera / Go stream page at once */
+ document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#s-videos .topbar .b396cr');if(!b)return;
+  var l=document.querySelector('#s-videos .vsw [data-m=live]');
+  if(!l||l.getAttribute('aria-pressed')!=='true')return;
+  var g=document.querySelector('#s-videos .golive:not(.psent)');if(!g)return;
+  e.preventDefault();e.stopImmediatePropagation();g.click()
+ },true);
+})();
+</script>
+<style id="b423bcss">
+#s-videos .lnone325 .lnb,#s-videos .lnone325 [data-n357]{display:none!important}
+</style>
 
 </body></html>
