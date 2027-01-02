@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='415';
+const BUILD='416';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18647,6 +18647,23 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rcap .b400fo:not(
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.b415rm');if(!b)return;e.preventDefault();e.stopPropagation();var c=b.closest('.rcap'),o=c.classList.toggle('b415open');b.textContent=o?'Show less':'Read more';b.setAttribute('aria-expanded',String(o));if(!o){var p=c.querySelector('p');if(p)p.scrollTop=0}},true);
  var busy=0;function all(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{fix()}catch(e){}})}
  new MutationObserver(all).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',all);setInterval(all,1500);
+})();
+</script>
+<style id="b416css">
+/* ===== b416: profile photo moves next to @handle; ratings bar a little longer ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .b400who .avb:not(#q1):not(#q2):not(#q3){position:static!important;display:block!important;flex:none;width:32px!important;height:32px!important;margin:0 2px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .b400who .avb .av:not(#q1):not(#q2):not(#q3),html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .b400who .avb .av img:not(#q1):not(#q2):not(#q3){width:32px!important;height:32px!important;min-width:0!important;font-size:14px!important;border-radius:50%!important;box-shadow:0 0 0 2px #4aa8ff!important}
+#s-videos .reel .b400who .avb .plus{display:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel:not(#q1):not(#q2):not(#q3):not(#q4){max-width:175px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel .rtrow:not(#q1):not(#q2):not(#q3):not(#q4){padding:3px 14px 3px 9px!important}
+</style>
+<script id="b416js">
+(function(){
+ function fix(){document.querySelectorAll('#s-videos .reel').forEach(function(r){
+  var a=r.querySelector('.rail .avb'),w=r.querySelector('.rcap .b400who');
+  if(a&&w){w.insertBefore(a,w.firstChild)}})}
+ var busy=0;function all(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{fix()}catch(e){}})}
+ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});setInterval(all,1500);
 })();
 </script>
 
