@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='414';
+const BUILD='415';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18629,5 +18629,25 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel .rts:not(#
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel .rts button:not(#q1):not(#q2):not(#q3):not(#q4){font-size:12px!important;width:13px!important;min-width:13px!important;height:18px!important;min-height:18px!important;padding:0!important;line-height:1!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel .rtt:not(#q1):not(#q2):not(#q3):not(#q4){font-size:10px!important;white-space:nowrap}
 </style>
+<style id="b415css">
+/* ===== b415: two-line captions with Read more, thinner Follow ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rcap p:not(#q1):not(#q2):not(#q3){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0!important;word-break:break-word}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rcap.b415open p:not(#q1):not(#q2):not(#q3){display:block!important;-webkit-line-clamp:unset;max-height:min(38vh,340px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:6px;scrollbar-width:thin}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rcap.b415open:not(#q1):not(#q2):not(#q3){padding:12px 12px 10px!important;margin-left:-10px;border-radius:20px;background:rgba(8,14,30,.42);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14)}
+.b415rm{all:unset;cursor:pointer;display:block;width:fit-content;margin-top:6px;padding:3px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;-webkit-text-fill-color:#fff;font:600 12px system-ui}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rcap .b400fo:not(#q1):not(#q2):not(#q3){height:26px!important;min-height:0!important;padding:0 12px!important;font-size:13px!important;line-height:1!important;display:inline-flex!important;align-items:center}
+</style>
+<script id="b415js">
+(function(){
+ function fix(){document.querySelectorAll('#s-videos .reel .rcap').forEach(function(c){
+  var p=c.querySelector('p');if(!p)return;var b=c.querySelector('.b415rm'),open=c.classList.contains('b415open');
+  if(!open){if(!p.clientHeight)return;var over=p.scrollHeight>p.clientHeight+2;
+   if(over&&!b){b=document.createElement('button');b.type='button';b.className='b415rm';b.textContent='Read more';b.setAttribute('aria-expanded','false');p.insertAdjacentElement('afterend',b)}
+   else if(!over&&b)b.remove()}})}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.b415rm');if(!b)return;e.preventDefault();e.stopPropagation();var c=b.closest('.rcap'),o=c.classList.toggle('b415open');b.textContent=o?'Show less':'Read more';b.setAttribute('aria-expanded',String(o));if(!o){var p=c.querySelector('p');if(p)p.scrollTop=0}},true);
+ var busy=0;function all(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{fix()}catch(e){}})}
+ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',all);setInterval(all,1500);
+})();
+</script>
 
 </body></html>
