@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='410';
+const BUILD='411';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18512,6 +18512,14 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .tools .tool:not(#q1):not(
 #s-home .tools .tool.live::before{content:"";width:12px;height:12px;border-radius:50%;background:#ef5a36;flex:none}
 #s-home .tools .tool svg{stroke:currentColor!important;width:14px!important;height:14px!important;flex:none}
 </style>
+<style id="b411css">
+/* ===== b411: tighter gaps on Home ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .stories:not(#q1):not(#q2):not(#q3){padding-bottom:0!important;margin-bottom:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .seg.nv3:not(#q1):not(#q2):not(#q3){margin-top:5.7px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .tools:not(#q1):not(#q2):not(#q3){padding-top:3px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .post:not(#q1):not(#q2):not(#q3){margin-top:3.8px!important;margin-bottom:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .seg.nv3+.post:not(#q1):not(#q2):not(#q3):not(#q4){margin-top:12px!important}
+</style>
 <script id="b405js">
 (function(){
  function set(e,o){for(var k in o){var v=o[k];if(e.style.getPropertyValue(k)!==v||e.style.getPropertyPriority(k)!=='important')e.style.setProperty(k,v,'important')}}
@@ -18520,7 +18528,7 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-home .tools .tool:not(#q1):not(
   if(s){set(s,{'height':'auto','min-height':'0px','align-items':'stretch'});s.querySelectorAll('button').forEach(function(b){set(b,{'height':'31px','min-height':'0px','font-size':'14.5px','border-radius':'999px','padding-top':'0px','padding-bottom':'0px'})})}
   var t=document.querySelector('#s-home .tools');
   if(t){set(t,{'margin-left':'14px','margin-right':'14px'});var cs=getComputedStyle(t),pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,ch=t.querySelectorAll('.tool');if(ch.length){set(ch[0],{'margin-left':(-pl)+'px'});set(ch[ch.length-1],{'margin-right':(-pr)+'px'})}}
-  if(t)t.querySelectorAll('.tool').forEach(function(b){set(b,{'height':'34px','min-height':'0px','font-size':'clamp(10.5px,3.1vw,12.5px)','padding-left':'6px','padding-right':'6px','padding-top':'0px','padding-bottom':'0px','border-radius':'999px'})})}
+  if(t)t.querySelectorAll('.tool').forEach(function(b){set(b,{'height':'28px','min-height':'0px','font-size':'clamp(10.5px,3.1vw,12.5px)','padding-left':'6px','padding-right':'6px','padding-top':'0px','padding-bottom':'0px','border-radius':'999px'})})}
  var busy=0;new MutationObserver(function(){if(busy)return;busy=1;setTimeout(function(){busy=0;try{fix()}catch(e){}},120)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
  fix();
 })();
