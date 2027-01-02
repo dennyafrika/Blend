@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='412';
+const BUILD='414';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18594,6 +18594,40 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .clmute:n
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .vsw:not(#q1):not(#q2):not(#q3):not(#q4){flex:none!important;width:auto!important;min-width:0!important;margin:0 auto!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .vsw button:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6){flex:none!important;width:auto!important;min-width:0!important;padding:0 14px!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .srchbtn:not(#q1):not(#q2):not(#q3):not(#q4){min-height:40px!important;max-height:40px!important;height:40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;aspect-ratio:1/1!important;padding:0!important}
+</style>
+<style id="b413css">
+/* ===== b413: Clips caption + rail icons polish ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rcap:not(#q1):not(#q2):not(#q3){bottom:calc(env(safe-area-inset-bottom,0px) + 78px)!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rcap small:not(#q1):not(#q2):not(#q3){width:fit-content!important;max-width:100%;gap:6px!important;padding:4px 10px!important;border-radius:10px!important;font-size:11.5px!important;margin-top:8px!important;white-space:nowrap}
+#s-videos .reel .rcap small svg{width:13px!important;height:13px!important;flex:none}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rail .rb svg:not(#q1):not(#q2):not(#q3):not(#q4){width:22px!important;height:22px!important;padding:8px!important;stroke-linecap:round;stroke-linejoin:round}
+.clmute .b413i{display:block;width:20px;height:20px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.clmute{font-size:0!important}
+.clmute[data-b413=on] .b413i{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z' fill='black'/%3E%3Cpath d='M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E")}
+.clmute[data-b413=off] .b413i{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z' fill='black'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E")}
+</style>
+<script id="b413js">
+(function(){
+ var P={
+  like:'<path d="M12 20.3S4.3 15.8 4.3 10.1A4.2 4.2 0 0 1 12 7.7a4.2 4.2 0 0 1 7.7 2.4c0 5.7-7.7 10.2-7.7 10.2z"/>',
+  comments:'<path d="M20 11.8a7.6 7.6 0 0 1-11 6.8L4.3 19.7l1.2-4.1A7.6 7.6 0 1 1 20 11.8z"/>',
+  save:'<path d="M7.2 4.2h9.6a1 1 0 0 1 1 1v14.6L12 15.6l-5.8 4.2V5.2a1 1 0 0 1 1-1z"/>',
+  share:'<path d="M14 5.2l6.2 6.1L14 17.4v-3.6c-4.1 0-7 1.4-9.2 5 .6-5.4 3.6-8.9 9.2-9.5z"/>',
+  note:'<path d="M9.5 17.5V6.2l9-1.7v11.3"/><circle cx="7" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16" cy="15.8" r="2.5" fill="currentColor"/>'};
+ function put(svg,key){if(!svg||svg.getAttribute('data-b413')===key)return;svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.9');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.innerHTML=P[key];svg.setAttribute('data-b413',key)}
+ function fix(){
+  document.querySelectorAll('#s-videos .reel .rail .rb').forEach(function(b){var a=b.getAttribute('data-a'),k=a==='like'?'like':a==='comments'?'comments':a==='save'?'save':a==='share'?'share':null;if(k)put(b.querySelector('svg'),k)});
+  document.querySelectorAll('#s-videos .reel .rcap small svg').forEach(function(s){put(s,'note')});
+  document.querySelectorAll('#s-videos .clmute').forEach(function(m){var t=m.textContent;if(!/[🔇🔊]/.test(t))return;m.setAttribute('data-b413',/🔇/.test(t)?'off':'on');m.innerHTML='<i class="b413i"></i>'})}
+ var busy=0;new MutationObserver(function(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{fix()}catch(e){}})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<style id="b413bcss">
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel:not(#q1):not(#q2):not(#q3):not(#q4){width:fit-content!important;max-width:150px!important;padding:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel .rtrow:not(#q1):not(#q2):not(#q3):not(#q4){padding:3px 8px!important;gap:4px!important;min-height:0!important;flex-wrap:nowrap!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel .rts:not(#q1):not(#q2):not(#q3):not(#q4){gap:0!important;display:inline-flex!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel .rts button:not(#q1):not(#q2):not(#q3):not(#q4){font-size:12px!important;width:13px!important;min-width:13px!important;height:18px!important;min-height:18px!important;padding:0!important;line-height:1!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel .rtt:not(#q1):not(#q2):not(#q3):not(#q4){font-size:10px!important;white-space:nowrap}
 </style>
 
 </body></html>
