@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='411';
+const BUILD='412';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18549,6 +18549,51 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .sp:not(#q1):not(#q2):
 .post .acts .act.sv[aria-pressed=true]::after{content:"Saved"}
 .post .acts .act[data-a=share]::after{content:"Share"}
 @media(max-width:380px){html body:not(#fz):not(#n1):not(#n2):not(#n3) .post .acts .act:not(#q1):not(#q2):not(#q3){padding:0 5px!important;font-size:11px!important;gap:3px!important}}
+</style>
+<style id="b412css">
+/* ===== b412: Clips screen tidy-up (match picture, glass look) ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .b400cl:not(#q1):not(#q2){display:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rail .rb[data-cl=del]:not(#q1):not(#q2):not(#q3){display:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .b400disc:not(#q1):not(#q2){display:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .srchbtn:not(#q1):not(#q2):not(#q3),html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .clmute:not(#q1):not(#q2):not(#q3){width:40px!important;height:40px!important;min-width:0!important;margin:0!important;border-radius:50%!important;background:color-mix(in srgb,#0a1226 40%,transparent)!important;background-image:none!important;border:1px solid rgba(120,200,255,.55)!important;box-shadow:0 0 12px rgba(60,160,255,.35)!important;filter:none!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff!important;-webkit-text-fill-color:#fff!important;display:grid!important;place-items:center;font-size:16px;order:0}
+#s-videos .reel .reeltag .clmute{order:2!important}
+#s-videos .reel .reeltag .srchbtn svg{stroke:#fff!important;filter:none!important;width:20px!important;height:20px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rtreel:not(#q1):not(#q2):not(#q3){width:fit-content!important;max-width:220px;background:rgba(10,18,38,.22)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important;border-radius:11px!important}
+#s-videos .reel .rtreel .rtrow{padding:4px 9px!important;gap:5px!important;font-size:11.5px}
+#s-videos .reel .rtreel .rts{gap:0!important}
+#s-videos .reel .rtreel .rts [data-rtv]{width:17px!important;min-width:0!important;height:18px!important;padding:0!important;font-size:14px!important}
+#s-videos .reel .rtreel .rts svg{width:14px!important;height:14px!important}
+#s-videos .reel .rtreel .rtt{font-size:11.5px!important;white-space:nowrap}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rail .rb svg:not(#q1):not(#q2):not(#q3){width:20px!important;height:20px!important;padding:9px!important;border:0!important;background:rgba(10,18,38,.2)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:none!important}
+#s-videos .reel .rail{gap:8px!important}
+#s-videos .reel .rail .rb{font-size:12px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .rcap:not(#q1):not(#q2):not(#q3){bottom:calc(env(safe-area-inset-bottom,0px) + 99px)!important}
+.b412del{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:6px;color:#ff6b6b!important;-webkit-text-fill-color:#ff6b6b!important;border-color:#ff6b6b88!important}
+</style>
+<script id="b412js">
+(function(){
+ var api=function(){return window.__BK&&window.__BK.api};
+ function sheet(){var l=document.querySelector('[data-dsx=link]');if(!l)return;var box=l.parentNode;if(box.querySelector('[data-dsx=del]'))return;
+  var h=window.__dsH,a=api();if(!h||!a||!h.d||h.d.uid!==a.uid())return;if(h.col!=='clips'&&!(document.querySelector('[data-wu=del]')))return;
+  var b=document.createElement('button');b.type='button';b.className='mkbtn b412del';b.setAttribute('data-dsx','del');b.textContent='Delete';box.appendChild(b)}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dsx=del]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var h=window.__dsH,a=api();try{if(typeof closeSheet==='function')closeSheet()}catch(_){}
+  if(!h||!a)return;
+  if(h.col==='clips'){if(!confirm('Delete this clip for everyone?'))return;a.guard(function(){return a.col('clips').doc(h.d.id).delete()}).then(function(){window.toast&&toast('Clip deleted')})}
+  else{var d=document.querySelector('[data-wu=del]');if(d)d.click()}
+ },true);
+ var busy=0;new MutationObserver(function(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{sheet()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="b412bcss">
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag:not(#q1):not(#q2):not(#q3){justify-content:center!important;min-height:40px}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .srchbtn:not(#q1):not(#q2):not(#q3){position:absolute!important;left:0;top:0}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .clmute:not(#q1):not(#q2):not(#q3){position:absolute!important;right:0;top:0}
+</style>
+<style id="b412ccss">
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .vsw:not(#q1):not(#q2):not(#q3):not(#q4){flex:none!important;width:auto!important;min-width:0!important;margin:0 auto!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .vsw button:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6){flex:none!important;width:auto!important;min-width:0!important;padding:0 14px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .reeltag .srchbtn:not(#q1):not(#q2):not(#q3):not(#q4){min-height:40px!important;max-height:40px!important;height:40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;aspect-ratio:1/1!important;padding:0!important}
 </style>
 
 </body></html>
