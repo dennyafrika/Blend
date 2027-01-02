@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='421';
+const BUILD='422';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18934,5 +18934,64 @@ html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .vacts .vap
 <style id="b419ccss">
 @media (max-width:378px){html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .vacts .vap:is([data-a=share],[data-a=vlater]):not(#q1):not(#q2) span{display:none!important}}
 </style>
+<style id="b422css">
+/* ===== b422: one identical header on Watch / Clips / Streams, hides on scroll; compact glossy video cards ===== */
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar:not(#q1):not(#q2){padding-left:14px!important;padding-right:14px!important;gap:0!important;transition:max-height .28s ease,opacity .22s ease,padding .28s ease;max-height:80px}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .vsw:not(#q1):not(#q2):not(#q3){width:246px!important;min-width:246px!important;max-width:246px!important;box-sizing:border-box!important;display:flex!important;justify-content:space-between!important;flex:none!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .vsw button:not(#q1):not(#q2){flex:1 1 0!important;min-width:0!important;padding-left:0!important;padding-right:0!important;text-align:center;justify-content:center}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar .vsw:not(#q1):not(#q2){position:relative;top:-1px}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar .srchbtn:not(#q1):not(#q2){margin-top:1.5px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar .b396cr:not(#q1):not(#q2){margin-top:1.5px!important;margin-right:0!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .clmute:not(#q1):not(#q2){right:14px!important}
+/* hide on scroll */
+#s-videos.b422h .topbar{max-height:0!important;opacity:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden!important;pointer-events:none!important;border-width:0!important}
+#s-videos .reeltag>*{transition:opacity .22s ease,transform .22s ease}
+#s-videos.b422h .reeltag>*:not(.rtreel):not(.b417){opacity:0!important;transform:translateY(-16px);pointer-events:none!important}
+#s-videos.b422h .reeltag>.b417{opacity:0;transform:translateY(-16px);pointer-events:none}
+#s-videos .reeltag>.b417{transition:opacity .22s ease,transform .22s ease}
+
+/* compact video cards: about three fit on screen */
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397]:not(#q1){margin:4px 16px 8px!important;border-radius:20px!important}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .thumb:not(#q1):not(#q2){aspect-ratio:353/208!important}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397]:not(.b397f1) .thumb:not(#q1):not(#q2):not(#q3){aspect-ratio:353/208!important}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i:not(#q1):not(#q2){padding:46px 12px 9px!important}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .b397t:not(#q1):not(#q2){font-size:17px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .b397s:not(#q1):not(#q2){display:none!important}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .b419d:not(#q1):not(#q2){-webkit-line-clamp:1;margin-top:2px;font-size:12.5px}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .b397c:not(#q1):not(#q2){margin-top:5px;gap:7px}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .b397c .av:not(#q1):not(#q2){width:24px!important;height:24px!important;min-width:24px!important;--s:24px!important;font-size:11px!important}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .b397n:not(#q1):not(#q2){flex-direction:row;align-items:baseline;gap:6px;font-size:12px}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .b397n small:not(#q1):not(#q2){font-size:11.5px}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .b397f:not(#q1):not(#q2){margin-top:6px;padding-top:6px}
+.b422cat{position:absolute;left:88px;top:10px;z-index:3;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,#0a1226 55%,transparent);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;-webkit-text-fill-color:#fff;font:700 11px system-ui;letter-spacing:.03em}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b419live:not(#q1){top:42px}
+/* finer, glossy action pills */
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .vacts .vap:not(#q1):not(#q2):not(#q3){height:28px!important;padding:0 9px!important;gap:5px!important;font:600 12px system-ui!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.30) 0,rgba(255,255,255,.10) 52%,rgba(255,255,255,.05) 100%)!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.14),0 3px 10px rgba(0,0,0,.28)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .vacts .vap svg:not(#q1):not(#q2){width:14px!important;height:14px!important;stroke-width:1.7!important}
+html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .vacts:not(#q1):not(#q2):not(#q3){gap:5px!important}
+</style>
+<script id="b422js">
+(function(){
+ var sv=function(){return document.getElementById('s-videos')};
+ var last=new WeakMap();
+ function set(h){var s=sv();if(!s)return;if(s.classList.contains('b422h')!==h)s.classList.toggle('b422h',h)}
+ document.addEventListener('scroll',function(e){
+  var t=e.target;if(!t||t.nodeType!==1)return;var s=sv();if(!s||!s.contains(t))return;
+  var ok=t.matches&&(t.matches('.scroll')||t.querySelector(':scope>.reel'));if(!ok)return;
+  var y=t.scrollTop,p=last.has(t)?last.get(t):0;last.set(t,y);var d=y-p;
+  if(y<24){set(false);return}
+  if(d>6)set(true);else if(d<-6)set(false)
+ },true);
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-a=vmode]'))setTimeout(function(){set(false)},30)},true);
+ function cats(){document.querySelectorAll('#s-videos .vc[data-b397]').forEach(function(c){var th=c.querySelector('.thumb');if(!th)return;var v;try{v=VIDS.find(function(x){return x.id===c.getAttribute('data-vid')})}catch(_){}
+  var t=(v&&v.cat)||'';var e=th.querySelector('.b422cat');if(!t){if(e)e.remove();return}
+  if(!e){e=document.createElement('span');e.className='b422cat';th.appendChild(e)}if(e.textContent!==t)e.textContent=t})}
+ function sp(e,k,v){if(e.style.getPropertyValue(k)!==v||e.style.getPropertyPriority(k)!=='important')e.style.setProperty(k,v,'important')}
+ function bar(){document.querySelectorAll('#s-videos .topbar .b396cr').forEach(function(c){sp(c,'margin-right','0')});document.querySelectorAll('#s-videos .vsw').forEach(function(w){sp(w,'width','246px');sp(w,'min-width','246px');sp(w,'max-width','246px');sp(w,'flex','none');sp(w,'box-sizing','border-box');sp(w,'display','flex');sp(w,'justify-content','space-between');
+   w.querySelectorAll('button').forEach(function(b){sp(b,'flex','1 1 0');sp(b,'min-width','0');sp(b,'width','auto');sp(b,'padding-left','0');sp(b,'padding-right','0');sp(b,'justify-content','center');sp(b,'text-align','center')})})}
+ var busy=0;function all(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{cats();bar()}catch(e){}})}
+ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});all();
+})();
+</script>
 
 </body></html>
