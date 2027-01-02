@@ -14165,7 +14165,7 @@ html body:not(#fz) :focus-visible{outline:2.5px solid var(--ac,#5ab4ff)!importan
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
 const say=m=>{try{toast(m)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BUILD='424';
+const BUILD='425';
 /* ---------- offline banner ---------- */
 const bar=document.createElement('div');bar.id='offb';bar.hidden=true;bar.setAttribute('role','status');bar.textContent='You are offline. Some things will wait.';document.body.appendChild(bar);
 const net=()=>{const off=navigator.onLine===false;if(!off&&!bar.hidden)say('Back online');bar.hidden=!off};
@@ -18942,7 +18942,7 @@ html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .vsw button:not(#q1):not
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar .vsw:not(#q1):not(#q2){position:relative;top:-1px}
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar .srchbtn:not(#q1):not(#q2){margin-top:1.5px!important}
 html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .topbar .b396cr:not(#q1):not(#q2){margin-top:1.5px!important;margin-right:0!important}
-html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .clmute:not(#q1):not(#q2){right:14px!important}
+html body:not(#fz):not(#n1):not(#n2):not(#n3) #s-videos .reel .clmute:not(#q1):not(#q2){right:21px!important}
 /* hide on scroll */
 #s-videos.b422h .topbar{max-height:0!important;opacity:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden!important;pointer-events:none!important;border-width:0!important}
 #s-videos .reeltag>*{transition:opacity .22s ease,transform .22s ease}
@@ -18987,7 +18987,7 @@ html body:not(#fz):not(#n1):not(#n2) #s-videos .vc[data-b397] .b397i .vacts:not(
   var t=(v&&v.cat)||'';var e=th.querySelector('.b422cat');if(!t){if(e)e.remove();return}
   if(!e){e=document.createElement('span');e.className='b422cat';th.appendChild(e)}if(e.textContent!==t)e.textContent=t})}
  function sp(e,k,v){if(e.style.getPropertyValue(k)!==v||e.style.getPropertyPriority(k)!=='important')e.style.setProperty(k,v,'important')}
- function bar(){document.querySelectorAll('#s-videos .topbar .b396cr').forEach(function(c){sp(c,'margin-right','0')});document.querySelectorAll('#s-videos .vsw').forEach(function(w){sp(w,'width','246px');sp(w,'min-width','246px');sp(w,'max-width','246px');sp(w,'flex','none');sp(w,'box-sizing','border-box');sp(w,'display','flex');sp(w,'justify-content','space-between');
+ function bar(){document.querySelectorAll('#s-videos .topbar .b396cr').forEach(function(c){sp(c,'margin-right','7px')});document.querySelectorAll('#s-videos .topbar .vsw').forEach(function(w){sp(w,'margin-left','7px')});document.querySelectorAll('#s-videos .vsw').forEach(function(w){sp(w,'width','246px');sp(w,'min-width','246px');sp(w,'max-width','246px');sp(w,'flex','none');sp(w,'box-sizing','border-box');sp(w,'display','flex');sp(w,'justify-content','space-between');
    w.querySelectorAll('button').forEach(function(b){sp(b,'flex','1 1 0');sp(b,'min-width','0');sp(b,'width','auto');sp(b,'padding-left','0');sp(b,'padding-right','0');sp(b,'justify-content','center');sp(b,'text-align','center')})})}
  var busy=0;function all(){if(busy)return;busy=1;requestAnimationFrame(function(){busy=0;try{cats();bar()}catch(e){}})}
  new MutationObserver(all).observe(document.body,{childList:true,subtree:true});all();
